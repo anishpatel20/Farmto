@@ -27,7 +27,7 @@ function App() {
     <BrowserRouter>
       <Navbar/>
 
-      <main className='flex-1 min-h-[420px]'>
+      <main className='flex-1 min-h-[325px]'>
       <Routes> 
         <Route path="/" element={<Home/>}></Route>
          <Route path="/marketplace" element={<Marketplace />} />
