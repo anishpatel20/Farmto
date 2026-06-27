@@ -1,0 +1,53 @@
+import {BrowserRouter,Routes,Route} from 'react-router-dom';
+import { useState } from 'react'
+import './App.css'
+
+
+import Navbar from './layouts/navbar'
+import Footer from './layouts/footer.jsx';
+
+//
+
+// pages
+import Home from './pages/home/Home.jsx'
+import Marketplace from './pages/marketplace/marketplace.jsx';
+import WasteMarketplace from './pages/addWasteFeed/addWasteFeed.jsx';
+import AddProduct from './pages/addProduct/addproduct.jsx';
+import AddWasteFeed from './pages/addWasteFeed/addWasteFeed.jsx';
+import ProductDetail from './pages/productDetail/productDetail.jsx';
+
+import Login from './pages/login/login.jsx';
+import Register from './pages/register/register.jsx';
+import NotFound from './notFound.jsx';
+
+function App() {
+
+  return (
+
+    <BrowserRouter>
+      <Navbar/>
+
+      <main className='flex-1 min-h-[420px]'>
+      <Routes> 
+        <Route path="/" element={<Home/>}></Route>
+         <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/waste-marketplace" element={<WasteMarketplace />} />
+          <Route path="/add-product" element={<AddProduct />} />
+          <Route path="/add-waste-feed" element={<AddWasteFeed />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+
+        <Route path="/login" element={<Login/>}></Route>
+        <Route path="/register" element={<Register/>}></Route>
+
+        <Route path='*' element={<NotFound/>}></Route>
+
+      </Routes>
+      </main>
+
+      <Footer/>
+    </BrowserRouter>
+  )
+}
+
+
+export default App
