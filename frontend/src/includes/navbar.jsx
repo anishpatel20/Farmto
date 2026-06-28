@@ -6,11 +6,9 @@ import Logo from '../components/logo';
 
 export default function Navbar() {
     return (
-        <div className="h-28 w-full ">
             <nav className="
-            fixed top-4 left-5 right-5 z-50
-            h-20 w-90%  
-            rounded-lg 
+            fixed top-0 left-0 right-0 z-50
+            h-20 w-100%  
             text-white
             flex place-items-center 
             nav-bar 
@@ -37,12 +35,13 @@ export default function Navbar() {
                         </Link>
 
                         <Link to="">
-                            <button className="border-2 border-black-500 w-30 rounded-lg">Get Started</button>
+                            
+                            <button className="border-2 border-black-500 w-30 rounded-lg">Get Started </button>
+                            
                         </Link>
                         {/* <Link to="/contact">Contact</Link> */}
                     </nav>
                 </div>
             </nav>
-        </div>
     );
 }   
