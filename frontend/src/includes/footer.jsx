@@ -5,8 +5,8 @@ import Footer_link from "../components/footer_link";
 
 export default function Footer() {
     return (
-        <footer className="w-full  ">
-            <div className="bg-green-900 text-white h-70  w-[97.5%] mx-auto  rounded-lg bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950  " 
+        <footer className="w-full">
+            <div className="bg-green-900 text-white h-70  w-[100%] mx-auto bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950  " 
             style={{ boxShadow: "5px 5px 12px black" }}>
 
                 <div className=" grid grid-cols-5 p-5">

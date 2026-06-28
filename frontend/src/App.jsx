@@ -3,15 +3,15 @@ import { useState } from 'react'
 import './App.css'
 
 
-import Navbar from './layouts/navbar'
-import Footer from './layouts/footer.jsx';
+import Navbar from './includes/navbar.jsx'
+import Footer from './includes/footer.jsx';
 
 //
 
 // pages
 import Home from './pages/home/Home.jsx'
 import Marketplace from './pages/marketplace/marketplace.jsx';
-import WasteMarketplace from './pages/addWasteFeed/addWasteFeed.jsx';
+import WasteMarketplace from './pages/wasteMarketplace/wasterMarketplace.jsx';
 import AddProduct from './pages/addProduct/addproduct.jsx';
 import AddWasteFeed from './pages/addWasteFeed/addWasteFeed.jsx';
 import ProductDetail from './pages/productDetail/productDetail.jsx';
@@ -27,7 +27,7 @@ function App() {
     <BrowserRouter>
       <Navbar/>
 
-      <main className='flex-1 min-h-[325px]'>
+      <main className='flex-1 min-h-[443px] mt-20'>
       <Routes> 
         <Route path="/" element={<Home/>}></Route>
          <Route path="/marketplace" element={<Marketplace />} />
