@@ -9,7 +9,7 @@ export default function Footer() {
             <div className="bg-green-900 text-white h-70  w-[100%] mx-auto bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950  " 
             style={{ boxShadow: "5px 5px 12px black" }}>
 
-                <div className=" grid grid-cols-5 p-5">
+                <div className="grid grid-cols-5 p-5">
                     <div className="">
                         <Logo/>
                         <p className="text-[13px] pl-4 pt-2 ">

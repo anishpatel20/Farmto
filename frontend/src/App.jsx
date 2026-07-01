@@ -16,8 +16,8 @@ import AddProduct from './pages/addProduct/addproduct.jsx';
 import AddWasteFeed from './pages/addWasteFeed/addWasteFeed.jsx';
 import ProductDetail from './pages/productDetail/productDetail.jsx';
 
-import Login from './pages/login/login.jsx';
-import Register from './pages/register/register.jsx';
+import Login from './pages/auth/login/login.jsx';
+import Register from './pages/auth/register/register.jsx';
 import NotFound from './notFound.jsx';
 
 function App() {
@@ -36,8 +36,8 @@ function App() {
           <Route path="/add-waste-feed" element={<AddWasteFeed />} />
           <Route path="/product/:id" element={<ProductDetail />} />
 
-        <Route path="/login" element={<Login/>}></Route>
-        <Route path="/register" element={<Register/>}></Route>
+        <Route path="/auth/login" element={<Login/>}></Route>
+        <Route path="/auth/register" element={<Register/>}></Route>
 
         <Route path='*' element={<NotFound/>}></Route>
 
