@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "lucide-animated";
 
 export default function(){
     return(
-        <div className="h-screen bg-cover bg-center flex justify-start  "
+        <div className="h-screen bg-cover bg-center flex justify-start mt-[-70px]"
         style={{ opacity:0.9 , backgroundImage: `url(${bgi})` }}>
             <title>Home Page</title>
             <div className="bg-gradient-to-r from-black from-0% via-transparent via-100% to-transparent to-100%">
@@ -26,7 +26,7 @@ export default function(){
                 
                 <div className="mt-10 flex gap-6">
                     <Link to={"/marketplace"}>
-                    <div className="text-white h-10 border bg-green-600 w-50  flex justify-center items-center rounded-xl " style={{ boxShadow: "5px 5px 12px black" }}>
+                    <div className="text-white h-10 bg-green-600 w-50  flex justify-center items-center rounded-xl " style={{ boxShadow: "5px 5px 12px black" }}>
                         <p>Explore Marketplace  </p>
                         <ArrowRightIcon/>
                     </div>
