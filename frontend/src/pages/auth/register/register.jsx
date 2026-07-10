@@ -1,27 +1,78 @@
 import Logo from "../../../components/logo";
 import login_bgi from '../../../assets/login_bgi.png';
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { registerSchema } from "../../../Validation/registerSchema";
+
+
 
 export default function register() {
 
-    let [Formdata, SetFormdata] = useState({ fullname: "", phone_number: "", email: "", password: "", confirm_password: "" });
-    let [Role, SetRole] = useState("farmer");
+    const {
+        register,
+        handleSubmit,
+        watch,
+        setValue,
+        setError,
+        formState: { errors, isSubmitting },
+    } = useForm({
+        resolver: zodResolver(registerSchema),
+        defaultValues: {
+            role: "farmer",
+            fullname: "",
+            phone_number: "",
+            email: "",
+            password: "",
+            confirm_password: "",
+            remember: false,
+        },
+    });
 
-    let handleChange = (event) => {
-        event.preventDefault();
-        SetFormdata((currentData) => {
-            return { ...currentData, [event.target.name]: event.target.value };
-        });
-    }
 
-    let handleRoleChange = (event) => {
-        event.preventDefault();
-        SetRole(event.target.value);
-    }
+
+    const currentRole = watch("role");// farmer or buyer 
+
+
+    const [serverError, SetServerError] = useState("");
+    const navigate = useNavigate();
+
+
+
+    const onSubmit = async (data) => {
+        SetServerError("");
+        const { confirm_password, ...payload } = data;
+        try {
+            const response = await fetch("http://your-api-url/api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                if (errorData.field) {
+                    setError(errorData.field, { type: "manual", message: errorData.message });
+                } else {
+                    SetServerError(errorData.message || "Registration failed");
+                }
+                return;
+            }
+
+            navigate("/auth/login");
+        } catch (err) {
+            SetServerError("Something went wrong. Please try again.");
+        }
+    };
+
+
+
 
     return (
-        <div className="h-screen bg-cover bg-center flex justify-start mt-[-70px]" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
+        <div className="min-h-screen bg-cover bg-center flex justify-start mt-[-70px]" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
             <div className=" grid grid-cols-12 gap-4 w-full bg-gradient-to-r from-black from-0% via-transparent via-50% to-transprant to-100% ">
                 <div className=" ml-10 mt-30 col-span-4">
                     <p className="text-green-700 rounded-lg  p-1 mt-20 border w-85 ">SUSTAINABLE AGRICULTURE PLATFORM</p>
@@ -39,10 +90,12 @@ export default function register() {
 
                 <div className="col-span-3">
                 </div>
+
+
                 {/* <div></div> */}
                 {/* <div></div> */}
 
-                <div className="col-span-5 rounded-4xl bg-white ml-7 h-[88%] mt-19 mr-15 flex flex-col items-center p-5" style={{ boxShadow: "5px 5px 12px black" }}>
+                <div className="col-span-5 rounded-4xl bg-white ml-7 w-[90%] min-h-[88%] mt-19 mr-15 flex flex-col items-center p-5" style={{ boxShadow: "5px 5px 12px black" }}>
 
                     <div className="text-center">
                         <h1 className="text-3xl font-semibold">Create Account</h1>
@@ -52,25 +105,28 @@ export default function register() {
 
 
 
-                    <form action="" className="mt-5">
+                    <form onSubmit={handleSubmit(onSubmit)} className="mt-5">
 
                         <div className="flex justify-between">
-                            <button className={`h-12 w-[45%] mb-3 rounded-xl border transition-all duration-300
-                                    ${Role === "farmer"
+                            <button type="button" className={`h-12 w-[45%] mb-3 rounded-xl border transition-all duration-300
+                                    ${currentRole === "farmer"
                                     ? "border-green-600 bg-green-50 text-green-700 shadow-md"
                                     : "border-gray-300 hover:border-green-400"
                                 }`}
-                                value="farmer" onClick={handleRoleChange}>
+                                onClick={() => setValue("role", "farmer", { shouldValidate: true })}>
                                 🌾Farmer
                             </button>
 
-                            <button className={`h-12 w-[45%] rounded-xl border transition-all duration-300
-                                    ${Role === "buyer"
+                            <button type="button" className={`h-12 w-[45%] rounded-xl border transition-all duration-300
+                                    ${currentRole === "buyer"
                                     ? "border-green-600 bg-green-50 text-green-700 shadow-md"
                                     : "border-gray-300 hover:border-green-400"
-                                }`} 
-                                value="buyer" onClick={handleRoleChange}>🛒Buyer</button>
+                                }`}
+                                onClick={() => setValue("role", "buyer", { shouldValidate: true })}>
+                                🛒Buyer
+                            </button>
                         </div>
+                        {errors.role && <p className="text-red-600 text-sm mb-2">{errors.role.message}</p>}
 
 
                         <div className="grid grid-cols-2  gap-4 mb-2">
@@ -81,30 +137,31 @@ export default function register() {
                                     type="text"
                                     placeholder="Enter your full name"
                                     id="fullname" name="fullname"
-                                    value={Formdata.fullname}
-                                    onChange={handleChange}
+                                    {...register("fullname")}
+
                                     className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
+                                <span className="overflow-x-auto whitespace-nowrap">
+                                    
+                                    {errors.fullname && <p className="text-red-600 text-sm mt-1">{errors.fullname.message}</p>}
+                                </span>
                             </span>
 
 
                             <span>
-
-
                                 <label htmlFor="phone_number" className="block text-left mt-2"> <i className="fa-solid fa-phone"></i>Phone Number</label>
                                 <input
                                     type="text"
                                     placeholder="Enter your phone number"
                                     id="phone_number" name="phone_number"
-                                    value={Formdata.phone_number}
-                                    onChange={handleChange}
+                                    {...register("phone_number")}
                                     className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
+                                
+                                {errors.phone_number && <p className="text-red-600 text-sm mt-1">{errors.phone_number.message}</p>}
+                                
                             </span>
-
-
                         </div>
-
 
 
                         <label htmlFor="email" className=""> <i className="fa-solid fa-envelope"></i> Email Address</label>
@@ -113,41 +170,46 @@ export default function register() {
                             type="email"
                             placeholder="Please enter your email"
                             id="email" name="email"
-                            value={Formdata.email}
-                            onChange={handleChange}
+                            {...register("email")}
                             className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1 mb-2" />
 
-                        <br />
+                        {errors.email && <p className="text-red-600 text-sm mb-2">{errors.email.message}</p>}
+                            
+
+                        {/* <br /> */}
 
                         <i class="fa-solid fa-lock"></i>
                         <label htmlFor="password">Password</label>
                         <input type="password"
                             name="password" id="password"
                             placeholder="Enter your password"
-                            value={Formdata.password}
-                            onChange={handleChange}
+                            {...register("password")}
                             className="border rounded-lg w-[100%] ml-[-10px] h-10 p-5 mt-1" />
+                        {errors.password && <p className="text-red-600 text-sm mt-1">{errors.password.message}</p>}
 
-                        <br />
+                        {/* <br /> */}
 
 
                         <label htmlFor="confirm_password" className="block text-left mt-2"><i class="fa-solid fa-lock"></i>Confirm Password</label>
                         <input type="password"
                             name="confirm_password" id="confirm_password"
                             placeholder="Confirm your password"
-                            value={Formdata.confirm_password}
-                            onChange={handleChange}
+                            {...register("confirm_password")}
                             className="border rounded-lg w-[100%] ml-[-10px] h-10 p-5 mt-1" />
+                        {errors.confirm_password && <p className="text-red-600 text-sm mt-1">{errors.confirm_password.message}</p>}
 
 
-
-
-                        <input type="checkbox" name="remember" id="remember" className="mt-2" />
+                        <input type="checkbox" id="remember" {...register("remember")} className="mt-2" />
                         <label htmlFor="remember" className="mt-2 ml-1 text-sm">I agree to the Terms & Conditions and Privacy Policy</label>
-                        <br />
+                        {errors.remember && <p className="text-red-600 text-sm mt-1">{errors.remember.message}</p>}
+                        {/* <br /> */}
 
+                        {serverError && <p className="text-red-600 text-sm mt-2 text-center">{serverError}</p>}
 
-                        <button className="w-[90%] border h-15 rounded-2xl mt-3 bg-green-700 text-white">Create Account</button>
+                        <button type="submit" disabled={isSubmitting} className="w-[90%] border h-15 rounded-2xl mt-3 bg-green-700 text-white disabled:opacity-60">
+                            {isSubmitting ? "Creating Account..." : "Create Account"}
+                        </button>
+
                     </form>
 
                     <div className="mt-5">
@@ -155,7 +217,7 @@ export default function register() {
                     </div>
 
                     <p>Already have an account?</p>
-                    <Link to={"/auth/login"} className="text-green-600">Login</Link>
+                    <Link to={"/auth/login"} className="text-green-700">Login</Link>
 
                 </div>
             </div>
