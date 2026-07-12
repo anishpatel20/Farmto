@@ -133,7 +133,9 @@ export default function Login() {
                             <label htmlFor="remember" className="text-sm">Remember Me</label>
                         </div>
 
+
                         <p className="text-red-600 text-sm text-center h-5 -mt-2 ">{serverError}</p>
+
 
                         <button
                             type="submit"

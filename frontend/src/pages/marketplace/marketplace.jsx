@@ -1,7 +1,196 @@
-export default function Marketplace(){
-    return(
-        <div>
-            MarketPlace
+import login_bgi from '../../assets/login_bgi.png';
+import { useState } from "react";
+import { SearchIcon, UserIcon, TruckIcon, CircleDollarSignIcon, BoxesIcon } from "lucide-animated";
+
+import { categories } from "../../constants/categories";
+import { locations } from "../../constants/location";
+import { sortOptions } from "../../constants/sortOptions";
+
+import ProductCard from '../../components/ProductCard';
+
+import rice_img from '../../assets/rice.png';
+import { products } from "../../data/product";
+
+const product = {
+  title:"Farm Fresh Tomatoes",
+  description: "Fresh from farm",
+  price: 28,
+  city: "Nashik",
+  state: "Maharashtra",
+  image: rice_img,
+};
+
+export default function Marketplace() {
+
+    const [search, setSearch] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("All");
+    const [location, setLocation] = useState("All Locations");
+    const [sortBy, setSortBy] = useState("Newest");
+
+    return (
+        <div className="">
+
+            {/* Hero Section , search bar and features */}
+
+            <div className="w-full h-115 bg-cover bg-center flex justify-end" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
+                <div className="flex flex-col items-start justify-center h-full w-[50%] text-white p-10 ">
+                    <h1 className="text-4xl font-semibold mb-2">
+                        Marketplace
+                    </h1>
+
+                    <p className="text-lg">Buy fresh produce directly from local verified farmers</p>
+
+                    <div className="mt-4 w-full bg-white rounded-lg p-2 flex  text-black focus-within:ring-2 focus-within:ring-blue-500 transition-all duration-300 ">
+                        <SearchIcon className="text-gray-500 ml-4 py-2" size={22} />
+
+                        {/* Search */}
+                        <form className="flex justify-between w-full" onSubmit={(e) => e.preventDefault()}>
+                            <input
+                                type="text"
+                                value={search}
+                                placeholder="Search for fresh produce, vegetables, fruits, grains, and more..."
+                                onChange={(e) => setSearch(e.target.value)}
+                                className="w-full px-4 py-2 rounded-lg focus:outline-none  "
+                            />
+
+                            <button type="submit" className="bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600">
+                                Search
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+                    <div className="mt-6 w-full max-w-5xl rounded-2xl bg-black-950 border border-green-800 backdrop-blur-md h-20 flex items-center justify-between px-6 ">
+                        <span className="flex items-center justify-center h-full gap-4 text-white text-sm font-semibold">
+                            <span >
+                                <BoxesIcon className='text-green-400' />
+                            </span>
+                            <span className="flex flex-col items-start justify-center text-sm ">
+                                <p>100% Fresh</p>
+                                <p>Farm to you</p>
+                            </span>
+                        </span>
+
+
+                        <span className="flex items-center justify-center h-full gap-4 text-white text-sm font-semibold">
+                            <span >
+                                <UserIcon className='text-green-400' />
+                            </span>
+                            <span className="flex flex-col items-start justify-center text-sm ">
+                                <p>Verified Farmers</p>
+                                <p>Trusted & reliable</p>
+                            </span>
+                        </span>
+
+                        <span className="flex items-center justify-center h-full gap-4 text-white text-sm font-semibold">
+                            <span >
+                                <CircleDollarSignIcon className='text-green-400' />
+                            </span>
+                            <span className="flex flex-col items-start justify-center text-sm ">
+                                <p>Fair Prices</p>
+                                <p>Best value for money</p>
+                            </span>
+                        </span>
+
+
+                        <span className="flex items-center justify-center h-full gap-4 text-white text-sm font-semibold">
+                            <span >
+                                <TruckIcon className='text-green-400' />
+                            </span>
+                            <span className="flex flex-col items-start justify-center text-sm ">
+                                <p>100% Fresh</p>
+                                <p>Farm to you</p>
+                            </span>
+                        </span>
+
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div className="w-full " >
+
+                    {/* Filters */}
+                <div className="flex flex-row  gap-1 bg-green-100">
+                    {/* filters by categories */}
+                    <div className=" flex ml-10 mt-5 items-center gap-4 overflow-x-auto w-full h-20 rounded-lg p-2 ">
+                        {
+                            categories.map((category) => (
+                                <button
+                                    key={category}
+                                    onClick={() => setSelectedCategory(category)}
+                                    className={`px-6 py-2 rounded-full font-medium transition-all duration-300
+                                    ${selectedCategory === category ? "bg-green-100 text-green-700 border-2 border-green-600"
+                                            : "bg-white border border-gray-300 hover:border-green-500"}`}
+                                >
+                                    {category}
+                                </button>
+                            ))
+                        }
+
+                    </div>
+
+                    {/* fliers by location and sort by date */}
+                    <div className="flex gap-5 items-center mr-15">
+
+                        {/* location */}
+                        <div className="flex flex-col">
+                            <label className="mb-1 ml-3 font-medium text-gray-700">Location</label>
+
+                            <select 
+                                value={location}
+                                onChange={(e) => setLocation(e.target.value)}
+                                className="w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                            >
+
+                                {
+                                    locations.map((location) => (
+                                        <option key={location} value={location}>
+                                            {location}
+                                        </option>
+                                    ))
+                                }
+                            </select>
+                        </div>
+
+                        {/* sort by */}
+                        <div className="flex flex-col">
+                            <label className="mb-1 ml-3 font-medium text-gray-700">Sort By</label>
+
+                            <select 
+                                value={sortBy}
+                                onChange={(e) => setSortBy(e.target.value)}
+                                className="w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                            >
+
+                                {
+                                    sortOptions.map((option) => (
+                                        <option key={option} value={option}>
+                                            {option}
+                                        </option>
+                                    ))
+                                }
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {/* Listings */}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+                    {products.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                    ))}
+
+                </div>
+            </div>
         </div>
     );
 }
