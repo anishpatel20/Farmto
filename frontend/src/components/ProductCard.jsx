@@ -1,0 +1,34 @@
+import { MapPinIcon } from "lucide-animated";
+export default function ProductCard({ product }) {
+    const { image, title, price, city, state, description } = product;
+
+    return (
+        <div className="w-80 h-140 mt-5 border border-gray-300 rounded-lg  ml-5  flex flex-col justify-between hover:shadow-lg transition-shadow duration-300">
+
+            <img src={image} alt={title} className="w-full min-h-60 object-cover rounded-t-lg" />
+
+            <div  className="p-4 flex flex-col justify-between h-full">
+                <h3 className="text-lg font-bold">{title}</h3>
+                <p className="text-gray-600 ">{description}</p>
+
+                {/* toFixed(2) use for , after point only two point show */}
+                <span className="flex items-center py-2 text-lg">
+                    <p className="text-green-600 font-semibold">&#8377;{price.toFixed(2)}</p>
+                    <p>/Kg</p>
+                </span>
+
+                <p className="flex items-center text-gray-500 text-sm gap-1">
+                    <MapPinIcon className="inline-block " />
+                    {city}, {state}
+                </p>
+
+                <div className="p-2">
+                    <button type="button" className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5">
+                        🛒Add to Cart
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    );
+}

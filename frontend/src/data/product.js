@@ -1,0 +1,148 @@
+import tomato from "../assets/tomato.png";
+import apple from "../assets/apple.png";
+import potato from "../assets/potato.png";
+import onion from "../assets/onion.png";
+import carrot from "../assets/carrot.png";
+import spinach from "../assets/spinach.png";
+import mango from "../assets/mango.png";
+import banana from "../assets/banana.png";
+import wheat from "../assets/wheat.png";
+import rice from "../assets/rice.png";
+import coriander from "../assets/coriander.png";
+import chili from "../assets/chili.png";
+
+
+export const products = [
+  {
+    id: 1,
+    title: "Fresh Tomatoes",
+    description: "Fresh and juicy tomatoes from local farms.",
+    category: "Vegetables",
+    price: 30,
+    city: "Ahmedabad",
+    state: "Gujarat",
+    rating: 4.8,
+    image: tomato,
+  },
+  {
+    id: 2,
+    title: "Organic Apples",
+    description: "Organic apples from Himachal orchards.",
+    category: "Fruits",
+    price: 120,
+    city: "Surat",
+    state: "Gujarat",
+    rating: 4.6,
+    image: apple,
+  },
+  {
+    id: 3,
+    title: "Farm Potatoes",
+    description: "Freshly harvested potatoes rich in nutrients.",
+    category: "Vegetables",
+    price: 25,
+    city: "Rajkot",
+    state: "Gujarat",
+    rating: 4.5,
+    image: potato,
+  },
+  {
+    id: 4,
+    title: "Red Onions",
+    description: "Premium quality onions directly from farmers.",
+    category: "Vegetables",
+    price: 35,
+    city: "Vadodara",
+    state: "Gujarat",
+    rating: 4.7,
+    image: onion,
+  },
+  {
+    id: 5,
+    title: "Organic Carrots",
+    description: "Crunchy organic carrots with natural sweetness.",
+    category: "Vegetables",
+    price: 45,
+    city: "Anand",
+    state: "Gujarat",
+    rating: 4.9,
+    image: carrot,
+  },
+  {
+    id: 6,
+    title: "Fresh Spinach",
+    description: "Leafy green spinach packed with vitamins.",
+    category: "Vegetables",
+    price: 20,
+    city: "Bhavnagar",
+    state: "Gujarat",
+    rating: 4.4,
+    image: spinach,
+  },
+  {
+    id: 7,
+    title: "Alphonso Mangoes",
+    description: "Sweet and delicious Alphonso mangoes.",
+    category: "Fruits",
+    price: 180,
+    city: "Junagadh",
+    state: "Gujarat",
+    rating: 5.0,
+    image: mango,
+  },
+  {
+    id: 8,
+    title: "Fresh Bananas",
+    description: "Naturally ripened bananas from local farms.",
+    category: "Fruits",
+    price: 60,
+    city: "Navsari",
+    state: "Gujarat",
+    rating: 4.6,
+    image: banana,
+  },
+  {
+    id: 9,
+    title: "Premium Wheat",
+    description: "High-quality wheat suitable for daily use.",
+    category: "Grains",
+    price: 55,
+    city: "Mehsana",
+    state: "Gujarat",
+    rating: 4.7,
+    image: wheat,
+  },
+  {
+    id: 10,
+    title: "Basmati Rice",
+    description: "Long-grain aromatic basmati rice.",
+    category: "Grains",
+    price: 95,
+    city: "Gandhinagar",
+    state: "Gujarat",
+    rating: 4.8,
+    image: rice,
+  },
+  {
+    id: 11,
+    title: "Fresh Coriander",
+    description: "Fresh coriander leaves harvested this morning.",
+    category: "Herbs",
+    price: 15,
+    city: "Surendranagar",
+    state: "Gujarat",
+    rating: 4.5,
+    image: coriander,
+  },
+  {
+    id: 12,
+    title: "Green Chilies",
+    description: "Spicy green chilies grown naturally.",
+    category: "Others",
+    price: 40,
+    city: "Morbi",
+    state: "Gujarat",
+    rating: 4.3,
+    image: chili,
+  },
+];
