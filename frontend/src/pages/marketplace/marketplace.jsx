@@ -1,4 +1,5 @@
 import login_bgi from '../../assets/login_bgi.png';
+import { Link } from 'react-router-dom';
 import { useState } from "react";
 import { SearchIcon, UserIcon, TruckIcon, CircleDollarSignIcon, BoxesIcon } from "lucide-animated";
 
@@ -12,12 +13,12 @@ import rice_img from '../../assets/rice.png';
 import { products } from "../../data/product";
 
 const product = {
-  title:"Farm Fresh Tomatoes",
-  description: "Fresh from farm",
-  price: 28,
-  city: "Nashik",
-  state: "Maharashtra",
-  image: rice_img,
+    title: "Farm Fresh Tomatoes",
+    description: "Fresh from farm",
+    price: 28,
+    city: "Nashik",
+    state: "Maharashtra",
+    image: rice_img,
 };
 
 export default function Marketplace() {
@@ -105,7 +106,6 @@ export default function Marketplace() {
                             </span>
                         </span>
 
-
                     </div>
                 </div>
 
@@ -113,9 +113,9 @@ export default function Marketplace() {
 
 
 
-            <div className="w-full " >
+            <div className="w-full">
 
-                    {/* Filters */}
+                {/* Filters */}
                 <div className="flex flex-row  gap-1 bg-green-100">
                     {/* filters by categories */}
                     <div className=" flex ml-10 mt-5 items-center gap-4 overflow-x-auto w-full h-20 rounded-lg p-2 ">
@@ -142,7 +142,7 @@ export default function Marketplace() {
                         <div className="flex flex-col">
                             <label className="mb-1 ml-3 font-medium text-gray-700">Location</label>
 
-                            <select 
+                            <select
                                 value={location}
                                 onChange={(e) => setLocation(e.target.value)}
                                 className="w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
@@ -162,7 +162,7 @@ export default function Marketplace() {
                         <div className="flex flex-col">
                             <label className="mb-1 ml-3 font-medium text-gray-700">Sort By</label>
 
-                            <select 
+                            <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value)}
                                 className="w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
@@ -185,8 +185,11 @@ export default function Marketplace() {
                 {/* Listings */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
+                    {/* Card Design */}
                     {products.map((product) => (
-                        <ProductCard key={product.id} product={product} />
+                        <Link to={`/product/${product.id}`}>
+                            <ProductCard key={product.id} product={product} />
+                        </Link>
                     ))}
 
                 </div>

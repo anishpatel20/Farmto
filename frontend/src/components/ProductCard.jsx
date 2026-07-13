@@ -9,7 +9,8 @@ export default function ProductCard({ product }) {
 
             <div  className="p-4 flex flex-col justify-between h-full">
                 <h3 className="text-lg font-bold">{title}</h3>
-                <p className="text-gray-600 ">{description}</p>
+                
+                <div className="text-gray-600 overflow-y-auto ">{description}</div>
 
                 {/* toFixed(2) use for , after point only two point show */}
                 <span className="flex items-center py-2 text-lg">
