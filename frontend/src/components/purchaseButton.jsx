@@ -1,0 +1,34 @@
+import { CartIcon,ZapIcon } from "lucide-animated";
+export default function PurchaseButton() {
+
+    return (
+        <div className="flex gap-4 mt-10 mb-10">
+            <button className="
+            flex justify-center items-center w-1/3 h-14 rounded-xl
+                text-white
+                font-semibold
+                bg-green-600
+                hover:bg-green-700 
+                transition-all
+                duration-300">
+                <CartIcon/>Add to Cart
+            </button>
+
+            <button className="
+            flex items-center justify-center gap-2
+                w-1/3
+                h-14
+                rounded-xl
+                border-2
+                border-green-600
+                font-semibold
+                text-green-700
+                hover:bg-green-50
+                shadow-lg
+                transition-all
+                duration-300">
+                    <ZapIcon/> Buy Now
+            </button>
+        </div>
+    );
+}

@@ -16,7 +16,7 @@ export const products = [
   {
     id: 1,
     title: "Fresh Tomatoes",
-    description: "Fresh and juicy tomatoes from local farms.",
+    description: "Fresh and juicy tomatoes from local farms its very good for health .",
     category: "Vegetables",
     price: 30,
     city: "Ahmedabad",
