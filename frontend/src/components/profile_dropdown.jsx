@@ -1,0 +1,45 @@
+
+import Menuitem from "./Menuitems";
+import { Link } from 'react-router-dom';
+
+import { UserIcon, HeartIcon, BoxIcon, CartIcon, IndianRupeeIcon, RocketIcon, SettingsIcon, LogoutIcon } from "lucide-animated";
+
+export default function Profile_Dropdown({ user }) {
+    return (
+        <div className="absolute right-0 top-12 w-80  rounded-2xl bg-white shadow-2xl border border-gray-200 overflow-hidden px-2">
+            <div>
+                <div className="flex flex-cols items-center py-2 px-3">
+                    <img src={user.image} alt="Profile Img" className="h-22 w-22 rounded-[50%] object-cover" />
+                    <div className="text-black px-3 py-5">
+                        <p className="text-xl font-bold">{user.name}</p>
+                        <p className="text-green-500 text-sm"><i className="fa-solid fa-leaf"></i> Farmer Account</p>
+                    </div>
+
+                </div>
+
+                <Menuitem icon={UserIcon} text="My Profile" danger={false} />
+                <Menuitem icon={BoxIcon} text="My Order" danger={false} />
+                <Menuitem icon={HeartIcon} text="Wishlist" danger={false} />
+                <Menuitem icon={CartIcon} text="Cart" danger={false} />
+
+                <Link to="/seller">
+                    <div className="flex flex-cols justify-between items-center px-3 bg-green-100 text-green-500 border border-green-300 rounded-lg cursor-pointer">
+                        <IndianRupeeIcon />
+                        <span className="py-2">
+                            <p className="font-semibold text-lg">
+                                Become a Seller
+                            </p>
+                            <p className="text-green-400 text-sm -mt-2">
+                                start selling your produce
+                            </p>
+                        </span>
+                        <RocketIcon />
+                    </div>
+                </Link>
+
+                <Menuitem icon={SettingsIcon} text="Settings" danger={false} />
+                <Menuitem icon={LogoutIcon} text="Log Out" danger={true} />
+            </div>
+        </div>
+    );
+}   

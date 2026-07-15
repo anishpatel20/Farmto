@@ -1,46 +1,103 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
-import { CartIcon, SearchIcon, ChevronDownIcon, ArrowRightIcon } from 'lucide-animated';
-
+import { CartIcon, SearchIcon, ChevronDownIcon, ArrowRightIcon} from 'lucide-animated';
+import { useState,useEffect,useRef} from 'react';
+import Profile_Dropdown from '../components/profile_dropdown';
 import Logo from '../components/logo';
 
+import photo from '../assets/photo.png'
+
 export default function Navbar() {
+    const [showProfile, setShowProfile] = useState(false);
+    const profileRef = useRef(null);
+
+    const user = {
+        name:"Anish",
+        image:photo
+    };
+
+
+// this handle when user can click anywhere in page where Profile DropDown is open it can close it 
+    useEffect(() => {
+
+        function handleClickOutside(event) {
+
+            if (
+                profileRef.current &&
+                !profileRef.current.contains(event.target)
+            ) {
+                setShowProfile(false);
+            }
+
+        }
+
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener(
+                "mousedown",
+                handleClickOutside
+            );
+        };
+
+    }, []);
+
+
     return (
-            <nav className="
+        <nav className="
             fixed top-0 left-0 right-0 z-50
             h-20 w-100%  
             text-white
             flex place-items-center 
             nav-bar 
-            bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950" 
+            bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950"
             style={{ boxShadow: "5px 5px 12px black" }}>
 
-                <Link to="/">
-                    <Logo />
-                </Link>
+            <Link to="/">
+                <Logo />
+            </Link>
 
-                <div>
-                    <nav className="flex gap-10 text-lg font-normal ml-80 ">
-                        <Link to="/"> Home  </Link>
-                        {/* <ChevronDownIcon/>  */}
-                        <Link to="/marketplace">MarketPlace </Link>
-                        <Link to="/waste-marketplace"> Waster To Market</Link>
-                        <Link to="/about">About Us</Link>
-                        <Link to="/cart">
-                            <CartIcon />
-                        </Link>
+            <div>
+                <nav className="flex gap-10 items-center text-lg font-normal ml-80 ">
+                    <Link to="/"> Home  </Link>
+                    {/* <ChevronDownIcon/>  */}
+                    <Link to="/marketplace">MarketPlace </Link>
+                    <Link to="/waste-marketplace"> Waster To Market</Link>
+                    <Link to="/about">About Us</Link>
+                    <Link to="/cart">
+                        <CartIcon />
+                    </Link>
 
-                        <Link to="/auth/login">
-                            <button className="border-2 border-black-500 w-20 rounded-lg">Login</button>
-                        </Link>
+                    <Link to="/auth/login">
+                        <button className="border-2 border-white w-22 rounded-lg ">Login <i class="fa-solid fa-arrow-right-to-bracket"></i> </button>
+                    </Link>
 
-                        <Link to="">
-                            <button className="border-2 border-black-500 w-30 rounded-lg">Get Started </button>
-                        </Link>
+                    <Link to="">
+                        <button className="border-2 border-black-500 w-30 rounded-lg">Get Started </button>
+                    </Link>
 
-                        {/* <Link to="/contact">Contact</Link> */}
-                    </nav>
-                </div>
-            </nav>
+
+            {/* Profile image , DropDown Menu */}
+                    <div 
+                    className="relative"
+                    ref={profileRef}>
+
+                        <img
+                            src={user.image}
+                            alt=""
+                            onClick={()=> setShowProfile(!showProfile)}
+                            className=" h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition" 
+                        />
+                        {showProfile && (
+                            <Profile_Dropdown user={user}/>
+                        )
+                        }
+
+                    </div>
+                    {/* <Link to="/contact">Contact</Link> */}
+                </nav>
+                {/* {console.log(showProfile)} */}
+            </div>
+        </nav>
     );
 }   

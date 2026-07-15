@@ -9,17 +9,17 @@ import { sortOptions } from "../../constants/sortOptions";
 
 import ProductCard from '../../components/ProductCard';
 
-import rice_img from '../../assets/rice.png';
+// import rice_img from '../../assets/rice.png';
 import { products } from "../../data/product";
 
-const product = {
-    title: "Farm Fresh Tomatoes",
-    description: "Fresh from farm",
-    price: 28,
-    city: "Nashik",
-    state: "Maharashtra",
-    image: rice_img,
-};
+// const product = {
+//     title: "Farm Fresh Tomatoes",
+//     description: "Fresh from farm",
+//     price: 28,
+//     city: "Nashik",
+//     state: "Maharashtra",
+//     image: rice_img,
+// };
 
 export default function Marketplace() {
 

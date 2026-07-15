@@ -15,11 +15,11 @@ export default function ProductDetail() {
     return (
 
         <div className="grid grid-cols-12">
-            <div className="col-span-5 px-10 py-10">
-                <img src={product.image} alt={product.title} className="h-100 w-150 object-cover rounded-4xl shadow-2xl shadow-black" />
+            <div className="col-span-6 px-10 py-10 flex items-center justify-center">
+                <img src={product.image} alt={product.title} className="h-100 w-150 object-cover rounded-4xl shadow-2xl shadow-black hover:h-101 hover:w-151" />
             </div>
 
-            <div className="col-span-7 mt-10">
+            <div className="col-span-6 mt-10">
                 <div className="mb-5">
                     <ProductBages icon={MapPinIcon} text="Farm items" />
                 </div>
