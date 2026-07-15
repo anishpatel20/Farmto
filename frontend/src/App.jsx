@@ -15,6 +15,7 @@ import WasteMarketplace from './pages/wasteMarketplace/wasterMarketplace.jsx';
 import AddProduct from './pages/addProduct/addproduct.jsx';
 import AddWasteFeed from './pages/addWasteFeed/addWasteFeed.jsx';
 import ProductDetail from './pages/productDetail/productDetail.jsx';
+import Seller from './pages/seller/seller.jsx';
 
 import Login from './pages/auth/login/login.jsx';
 import Register from './pages/auth/register/register.jsx';
@@ -34,6 +35,7 @@ function App() {
           <Route path="/waste-marketplace" element={<WasteMarketplace />} />
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/add-waste-feed" element={<AddWasteFeed />} />
+          <Route path="/seller" element={<Seller />} />
           <Route path="/product/:id" element={<ProductDetail />} />
 
         <Route path="/auth/login" element={<Login/>}></Route>

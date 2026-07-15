@@ -1,4 +1,4 @@
-// import { Icon } from "lucide-react";
+
 
 export default function ProductBages({icon:Icon,text}) {
     return (
