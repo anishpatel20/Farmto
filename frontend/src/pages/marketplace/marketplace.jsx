@@ -187,8 +187,8 @@ export default function Marketplace() {
 
                     {/* Card Design */}
                     {products.map((product) => (
-                        <Link to={`/product/${product.id}`}>
-                            <ProductCard key={product.id} product={product} />
+                        <Link key={product.id} to={`/product/${product.id}`}>
+                            <ProductCard product={product} />
                         </Link>
                     ))}
 

@@ -13,15 +13,15 @@ export default function ProductCard({ product }) {
                 <div className="text-gray-600 overflow-y-auto ">{description}</div>
 
                 {/* toFixed(2) use for , after point only two point show */}
-                <span className="flex items-center py-2 text-lg">
-                    <p className="text-green-600 font-semibold">&#8377;{price.toFixed(2)}</p>
-                    <p>/Kg</p>
-                </span>
+                <div className="flex items-center py-2 text-lg">
+                    <span className="text-green-600 font-semibold">&#8377;{price.toFixed(2)}</span>
+                    <span>/Kg</span>
+                </div>
 
-                <p className="flex items-center text-gray-500 text-sm gap-1">
+                <div className="flex items-center text-gray-500 text-sm gap-1">
                     <MapPinIcon className="inline-block " />
-                    {city}, {state}
-                </p>
+                    <span>{city}, {state}</span>
+                </div>
 
                 <div className="p-2">
                     <button type="button" className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5">
