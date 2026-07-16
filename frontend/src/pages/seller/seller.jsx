@@ -32,11 +32,11 @@ export default function Seller() {
                     <div className="flex gap-10 text-lg ml-10">
                 
                     <Link to={"/add-product"}>
-                    <button type="button" className="text-white bg-gray-900 py-7 px-10 rounded-2xl hover:bg-gray-800 "> <i class="fa-solid fa-plus"></i> Add Fresh product </button>
+                    <button type="button" className="text-white bg-gray-900 py-7 px-10 rounded-2xl hover:bg-gray-800 "> <i className="fa-solid fa-plus"></i> Add Fresh product </button>
                     </Link>
 
                     <Link to={"/add-waste-feed"}>
-                    <button type="button" className="text-green-800 py-7 px-10 bg-white rounded-2xl font-semibold hover:bg-green-100"> <i class="fa-solid fa-plus"></i> Add Waste Listing</button>
+                    <button type="button" className="text-green-800 py-7 px-10 bg-white rounded-2xl font-semibold hover:bg-green-100"> <i className="fa-solid fa-plus"></i> Add Waste Listing</button>
                      </Link>
                     </div>
                 </div>

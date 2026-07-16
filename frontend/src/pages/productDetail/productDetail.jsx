@@ -1,14 +1,16 @@
 import { useParams } from "react-router-dom";
-import { products } from "../../data/product";
 import ProductBages from "../../components/productBadges";
-import {MapPinIcon, CircleCheckIcon, SyringeIcon, AtomIcon, ShieldCheckIcon } from "lucide-animated";
+import { MapPinIcon, CircleCheckIcon, SyringeIcon, AtomIcon, ShieldCheckIcon } from "lucide-animated";
 import QuantitySelector from "../../components/QuantitySelector";
 import PurchaseButton from "../../components/purchaseButton";
 import { useState } from "react";
+import { products } from "../../data/product";
+
+
 
 export default function ProductDetail() {
-
     const { id } = useParams();
+
     const product = products.find((product) => product.id === parseInt(id));
     const [quantity, setQuantity] = useState(1);
     console.log(product);
@@ -69,7 +71,7 @@ export default function ProductDetail() {
                     setQuantity={setQuantity}
                 />
 
-                <PurchaseButton/>
+                <PurchaseButton />
             </div>
 
 
@@ -77,3 +79,4 @@ export default function ProductDetail() {
         </div>
     );
 }
+

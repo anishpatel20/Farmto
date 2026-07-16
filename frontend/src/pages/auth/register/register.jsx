@@ -178,7 +178,7 @@ export default function register() {
 
                         {/* <br /> */}
 
-                        <i class="fa-solid fa-lock"></i>
+                        <i className="fa-solid fa-lock"></i>
                         <label htmlFor="password">Password</label>
                         <input type="password"
                             name="password" id="password"
@@ -190,7 +190,7 @@ export default function register() {
                         {/* <br /> */}
 
 
-                        <label htmlFor="confirm_password" className="block text-left mt-2"><i class="fa-solid fa-lock"></i>Confirm Password</label>
+                        <label htmlFor="confirm_password" className="block text-left mt-2"><i className="fa-solid fa-lock"></i>Confirm Password</label>
                         <input type="password"
                             name="confirm_password" id="confirm_password"
                             placeholder="Confirm your password"
