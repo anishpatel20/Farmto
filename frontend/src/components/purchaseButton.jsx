@@ -11,7 +11,7 @@ export default function PurchaseButton() {
                 hover:bg-green-700 
                 transition-all
                 duration-300">
-                <CartIcon/>Add to Cart
+                <CartIcon/>&nbsp;Add to Cart
             </button>
 
             <button className="

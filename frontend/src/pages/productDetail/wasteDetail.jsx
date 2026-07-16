@@ -58,7 +58,6 @@ export default function WasteDetail() {
                         <p>Product not found</p>
                     )}
 
-               
 
                  <div className="flex gap-4 mt-7">
                                     <ProductBages icon={CircleCheckIcon} text="100% Organic" />
