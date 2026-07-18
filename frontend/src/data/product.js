@@ -1,15 +1,15 @@
-import tomato from "../assets/tomato.png";
-import apple from "../assets/apple.png";
-import potato from "../assets/potato.png";
-import onion from "../assets/onion.png";
-import carrot from "../assets/carrot.png";
-import spinach from "../assets/spinach.png";
-import mango from "../assets/mango.png";
-import banana from "../assets/banana.png";
-import wheat from "../assets/wheat.png";
-import rice from "../assets/rice.png";
-import coriander from "../assets/coriander.png";
-import chili from "../assets/chili.png";
+import tomato from "../assets/fresh/tomato.png";
+import apple from "../assets/fresh/apple.png";
+import potato from "../assets/fresh/potato.png";
+import onion from "../assets/fresh/onion.png";
+import carrot from "../assets/fresh/carrot.png";
+import spinach from "../assets/fresh/spinach.png";
+import mango from "../assets/fresh/mango.png";
+import banana from "../assets/fresh/banana.png";
+import wheat from "../assets/fresh/wheat.png";
+import rice from "../assets/fresh/rice.png";
+import coriander from "../assets/fresh/coriander.png";
+import chili from "../assets/fresh/chili.png";
 
 
 export const products = [
