@@ -72,7 +72,7 @@ export default function Navbar() {
                         <button className="border-2 border-white w-22 rounded-lg ">Login <i className="fa-solid fa-arrow-right-to-bracket"></i> </button>
                     </Link>
 
-                    <Link to="">
+                    <Link to="/getStart">
                         <button className="border-2 border-black-500 w-30 rounded-lg">Get Started </button>
                     </Link>
 
