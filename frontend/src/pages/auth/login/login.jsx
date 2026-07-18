@@ -13,7 +13,6 @@ import { loginSchema } from "../../../Validation/loginSchema";
 
 export default function Login() {
 
-
     const {
         register,
         handleSubmit,

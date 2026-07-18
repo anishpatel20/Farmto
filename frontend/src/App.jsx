@@ -16,8 +16,11 @@ import AddProduct from './pages/addProduct/addproduct.jsx';
 import AddWasteFeed from './pages/addWasteFeed/addWasteFeed.jsx';
 import ProductDetail from './pages/productDetail/productDetail.jsx';
 import WasteDetail from './pages/productDetail/wasteDetail.jsx';
-
 import Seller from './pages/seller/seller.jsx';
+import About from './pages/About/about.jsx';
+import GetStart from './pages/Getstart/getStart.jsx';
+
+import ScrollToTop from './components/ScrollToTop.jsx';
 
 import Login from './pages/auth/login/login.jsx';
 import Register from './pages/auth/register/register.jsx';
@@ -30,6 +33,10 @@ function App() {
     <BrowserRouter>
       <Navbar/>
 
+      {/* // Automatically scroll to the top whenever the route changes. */}
+      <ScrollToTop/>
+
+
       <main className='flex-1 min-h-[443px] mt-20'>
       <Routes> 
         <Route path="/" element={<Home/>}></Route>
@@ -38,6 +45,8 @@ function App() {
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/add-waste-feed" element={<AddWasteFeed />} />
           <Route path="/seller" element={<Seller />} />
+          <Route path="/getStart" element={<GetStart/>}/>
+          <Route path="/about" element={<About/>}/>
           <Route path="/product/:id" element={<ProductDetail/>}/>
           <Route path="/product/waste/:id" element={<WasteDetail/>}/>
           
