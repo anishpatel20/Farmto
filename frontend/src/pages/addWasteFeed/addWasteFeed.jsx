@@ -1,7 +1,8 @@
-export default function AddWasteFeed(){
+
+export default function AddWasteProduct(){
     return(
         <div>
-            AddWasteFeed
+            
         </div>
     );
 }

@@ -26,8 +26,10 @@ export default function AddProduct() {
             priceType: "fixed",
 
             state: "",
+            district: "",
             city: "",
             area: "",
+            landmark:"",
             pincode: "",
 
             agree: false
@@ -202,7 +204,7 @@ export default function AddProduct() {
 
                         <div className="flex items-center gap-3 mt-7">
                             <div className="h-10 w-10 flex items-center justify-center bg-green-700 text-white rounded-[50%]">2</div>
-                            <p className="text-lg font-bold ">Pricing & Location</p>
+                            <p className="text-lg font-bold ">Pricing </p>
                         </div>
 
 
@@ -272,8 +274,13 @@ export default function AddProduct() {
                         </div>
 
 
+                        <div className="flex items-center gap-3 mt-7">
+                            <div className="h-10 w-10 flex items-center justify-center bg-green-700 text-white rounded-[50%]">3</div>
+                            <p className="text-lg font-bold ">Location & Address</p>
+                        </div>
 
-                        <div className="grid grid-cols-4 mt-7">
+
+                        <div className="grid grid-cols-3 gap-4 mt-7">
                             <div>
 
                                 <label htmlFor="state" className="block font-semibold">State</label>
@@ -288,6 +295,23 @@ export default function AddProduct() {
                                 />
                                 <p className="mt-1 text-sm text-red-600">{errors.state?.message}</p>
                             </div>
+
+
+                            <div>
+                                <label htmlFor="district" className="block font-semibold">District</label>
+                                <input
+                                    placeholder="Enter the district"
+                                    name="district"
+                                    id="district"
+                                    {...register("district", {
+                                        required: "district required"
+                                    })}
+                                    className="border rounded-lg w-[90%] ml-[-10px] h-10 pl-5 mt-1"
+                                />
+                                <p className="mt-1 text-sm text-red-600">{errors.district?.message}</p>
+                            </div>
+
+
 
                             <div>
                                 <label htmlFor="city" className="block font-semibold">City</label>
@@ -318,6 +342,21 @@ export default function AddProduct() {
                                 <p className="mt-1 text-sm text-red-600">{errors.area?.message}</p>
                             </div>
 
+
+                            <div>
+                                <label htmlFor="landmark" className="block font-semibold">Landmark</label>
+                                <input
+                                    placeholder="Enter the landmark/Store or house no/name"
+                                    name="landmark"
+                                    id="landmark"
+                                    {...register("landmark", {
+                                        required: "landmark required"
+                                    })}
+                                    className="border rounded-lg w-[90%] ml-[-10px] h-10 pl-5 mt-1"
+                                />
+                                <p className="mt-1 text-sm text-red-600">{errors.landmark?.message}</p>
+                            </div>
+
                             <div>
                                 <label htmlFor="" className="block font-bold">Pincode</label>
                                 <input type="number" name="pincode" id="pincode"
@@ -330,14 +369,14 @@ export default function AddProduct() {
                                             message: "Invalid pincode"
                                         }
                                     })}
-                                    className="border rounded-lg w-[50%] ml-[-10px] h-10 pl-5 mt-1"
+                                    className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
                             </div>
                         </div>
 
 
                         <div className="flex items-center gap-3 mt-7">
-                            <div className="h-10 w-10 flex items-center justify-center bg-green-700 text-white rounded-[50%]">3</div>
+                            <div className="h-10 w-10 flex items-center justify-center bg-green-700 text-white rounded-[50%]">4</div>
                             <p className="text-lg font-bold ">Photos</p>
                         </div>
 
@@ -561,8 +600,8 @@ export default function AddProduct() {
                             <p className="font-semibold">Need Help?</p>
                             <p className="text-sm text-gray-600">Our support team is here to help</p>
                             <Link to={"/contact"}>
-                            
-                            <button type="button " className="h-10 border-1 border-green-700 rounded-lg p-2 text-green-700 mt-3 "> <i class="fa-regular fa-headphones"></i> Contact Support</button>
+
+                                <button type="button " className="h-10 border-1 border-green-700 rounded-lg p-2 text-green-700 mt-3 "> <i class="fa-regular fa-headphones"></i> Contact Support</button>
                             </Link>
                         </span>
 
@@ -572,3 +611,5 @@ export default function AddProduct() {
         </div>
     );
 }
+
+
