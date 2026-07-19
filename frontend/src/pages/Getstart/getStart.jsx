@@ -82,9 +82,11 @@ export default function GetStart() {
                                 <p className="flex pb-1" ><CircleCheckIcon size={20} className="text-blue-600"/> &nbsp; Secure payments</p>
                                 <p className="flex pb-1" ><CircleCheckIcon size={20} className="text-blue-600"/> &nbsp; Reliable delivery</p>
                             </div>
-                            <Link to={"/seller"}>
+                            
+                            <Link to={"/marketplace"}>
                                 <button type="button" className="w-[80%] bg-blue-800 text-white h-10 my-5 rounded-xl hover:bg-blue-700 flex gap-2 items-center justify-center"> Continue as Buyer <ArrowRightIcon/></button>
                             </Link>
+
                         </div>
                     </div>
                 </div>
