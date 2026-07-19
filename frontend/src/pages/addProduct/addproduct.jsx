@@ -274,11 +274,15 @@ export default function AddProduct() {
                         </div>
 
 
+
                         <div className="flex items-center gap-3 mt-7">
                             <div className="h-10 w-10 flex items-center justify-center bg-green-700 text-white rounded-[50%]">3</div>
                             <p className="text-lg font-bold ">Location & Address</p>
                         </div>
 
+
+
+                        {/* Loction and Address section  */}
 
                         <div className="grid grid-cols-3 gap-4 mt-7">
                             <div>
