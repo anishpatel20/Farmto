@@ -23,13 +23,13 @@ export default function Profile_Dropdown({ user }) {
                 <Menuitem icon={CartIcon} text="Cart" danger={false} />
 
                 <Link to="/seller">
-                    <div className="flex flex-cols justify-between items-center px-3 bg-green-100 text-green-500 border border-green-300 rounded-lg cursor-pointer">
+                    <div className="flex flex-cols justify-between items-center px-3 bg-green-100 text-green-500 border border-green-300 rounded-lg cursor-pointer border border-green-700">
                         <IndianRupeeIcon />
                         <span className="py-2">
                             <p className="font-semibold text-lg">
                                 Become a Seller
                             </p>
-                            <p className="text-green-400 text-sm -mt-2">
+                            <p className="text-green-400 text-sm mt-1  ">
                                 start selling your produce
                             </p>
                         </span>

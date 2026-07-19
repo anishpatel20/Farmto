@@ -133,6 +133,7 @@ export default function register() {
                             <span>
 
                                 <label htmlFor="fullname" className="block text-left mt-2"> <i className="fa-solid fa-user"></i>Full Name</label>
+
                                 <input
                                     type="text"
                                     placeholder="Enter your full name"
@@ -141,10 +142,12 @@ export default function register() {
 
                                     className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
+                                
                                 <span className="overflow-x-auto whitespace-nowrap">
                                     
                                     {errors.fullname && <p className="text-red-600 text-sm mt-1">{errors.fullname.message}</p>}
                                 </span>
+
                             </span>
 
 
