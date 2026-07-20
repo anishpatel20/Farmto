@@ -1,37 +1,43 @@
 const mongoose = require("mongoose");
-const { type } = require("node:os");
-const schema = mongoose.Schema;
 
-const userSchema = new schema({
-    name:{
-        type:String,
+const userSchema = new mongoose.Schema(
+  {
+    fullName: {
+      type: String,
+      required: [true, "Full name is required"],
+      trim: true,
     },
-
-    email:{
-        type:String,
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
-
-    role:{
-        type:String,
-        enum:["farmer","buyer","admin"],
-
+    password: {
+      type: String,
+      required: [true, "Password is required"],
+      minlength: 6,
     },
-
-    phone:{
-        type:Number,
+    role: {
+      type: String,
+      enum: ["buyer", "farmer"],
+      default: "buyer",
     },
-
-    profileimage:{
-        type:String,
+    phone: {
+      type: String,
+      default: "",
     },
+    profileImage: {
+      type: String,
+      default: "",
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
-    address:{
-        type:String,
-    }
-
-
-});
-
-const User = mongoose.model("User","userSchema");
+const User = mongoose.model("User", userSchema);
 module.exports = User;
 
