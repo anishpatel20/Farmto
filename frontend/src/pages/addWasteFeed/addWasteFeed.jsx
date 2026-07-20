@@ -3,6 +3,7 @@ import { PlusIcon, CloudUploadIcon, SendIcon, FlameIcon } from "lucide-animated"
 import { useState } from "react";
 import IconDetail from "../../components/icon_with_detail";
 import { Link } from "react-router-dom";
+import wasteToValue from "../../assets/waste_to_value.jpeg"
 
 
 export default function AddWasteFeed() {
@@ -74,6 +75,12 @@ export default function AddWasteFeed() {
         data.images = images.map((image) => image.file);
 
         console.log(data);
+
+        reset();
+
+        // Clear uploaded images
+        setImages([]);
+
 
         // Later:
         // Call your backend API here
@@ -325,8 +332,8 @@ export default function AddWasteFeed() {
                         </div>
 
 
-                                
-                            
+
+
                         {/* {Pickup / Delivery Options} */}
 
                         <label className="block font-semibold mb-2 mt-3">
@@ -363,8 +370,8 @@ export default function AddWasteFeed() {
                                     {/* its like a radio btn , when user click its blink */}
                                     <div
                                         className={`h-5 w-5 rounded-full border-2 flex items-center justify-center ${currentPickupOption === "pickup"
-                                                ? "border-green-600"
-                                                : "border-gray-400"
+                                            ? "border-green-600"
+                                            : "border-gray-400"
                                             }`}
                                     >
                                         {currentPickupOption === "pickup" && (
@@ -404,8 +411,8 @@ export default function AddWasteFeed() {
                                     {/* its like a radio btn , when user click its blink */}
                                     <div
                                         className={`h-5 w-5 rounded-full border-2 flex items-center justify-center ${currentPickupOption === "delivery"
-                                                ? "border-green-600"
-                                                : "border-gray-400"
+                                            ? "border-green-600"
+                                            : "border-gray-400"
                                             }`}
                                     >
                                         {currentPickupOption === "delivery" && (
@@ -736,7 +743,7 @@ export default function AddWasteFeed() {
 
                 </div>
 
-                <div className="bg-green-100 p-7 shadow-[1px_1px_2px_black] rounded-lg mt-15">
+                <div className="bg-green-100 p-7 shadow-[1px_1px_2px_black] rounded-lg mt-5">
                     <div className="flex items-center gap-4 ">
                         <span className="mb-5">
                             <i className="fa-regular fa-user text-3xl text-green-700"></i>
@@ -752,6 +759,10 @@ export default function AddWasteFeed() {
                         </span>
 
                     </div>
+                </div>
+
+                <div className="bg-green-100 shadow-[1px_1px_2px_black] rounded-lg m-5 ">
+                    <img src={wasteToValue} alt="" className="w-full rounded-xl"/>
                 </div>
             </div>
         </div>

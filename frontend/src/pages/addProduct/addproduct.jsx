@@ -69,6 +69,10 @@ export default function AddProduct() {
 
         console.log(data);
 
+         reset();
+
+    // Clear uploaded images
+        setImages([]);
         // Later:
         // Call your backend API here
     };
