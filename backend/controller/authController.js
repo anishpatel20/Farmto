@@ -1,8 +1,14 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs"); // password encryption
-const { registerSchema } = require("../validation/registerValidation");
+const { registerSchema, loginSchema } = require("../validation/dataValidation");
 
 
+//JWT authentication
+const generateToken = require("../utils/generateToken");
+
+
+
+//Registration api
 module.exports.registerUser = async (req, res) => {
     try {
 
@@ -16,7 +22,7 @@ module.exports.registerUser = async (req, res) => {
             });
         }
 
-        const { fullname, email, password, role, phone_number } = req.body;
+        const { fullName, email, password, role, phone } = req.body;
 
         const existingUser = await User.findOne({ email }); // we can check email is already exist or not 
 
@@ -32,11 +38,11 @@ module.exports.registerUser = async (req, res) => {
 
         //create new user
         const newUser = await User.create({
-            fullName: fullname,    // i required to write this because in the mongodb we can store the key as camelCase
+            fullName,    // i required to write this because in the mongodb we can store the key as camelCase
             email,
             password: hashedPassword,
             role,
-            phone: phone_number,
+            phone,
         });
 
 
@@ -44,9 +50,9 @@ module.exports.registerUser = async (req, res) => {
             message: "User registered successfully",
             user: {
                 id: newUser._id,
-                fullname: newUser.fullname,
+                fullName: newUser.fullName,
                 email: newUser.email,
-                phone_number: newUser.phone_number,
+                phone: newUser.phone,
                 role: newUser.role,
             },
         });
@@ -63,3 +69,97 @@ module.exports.registerUser = async (req, res) => {
     }
 };
 
+
+
+
+// Login Api 
+module.exports.loginUser = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // using joi we can check whether some values are missing or not;
+        const { error } = loginSchema.validate(req.body);
+
+        if (error) {
+            return res.status(400).json({
+                field: error.details[0].path[0],
+                message: error.details[0].message,
+            });
+        }
+
+        // Find user
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: "Email already exists",
+            });
+        }
+
+        // Compare password
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (!isMatch) {
+            return res.status(401).json({
+                field: "password",
+                message: "Invalid email or password",
+            });
+        }
+
+
+        // Generate JWT
+        const token = generateToken(user._id);
+
+
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000, // 1 days
+        });
+
+        // Success response
+        res.status(200).json({
+            success: true,
+            message: "Login successful",
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email,
+                role: user.role,
+            },
+        });
+
+    }
+    catch (err) {
+        console.log(err);
+        res.status(500).json({
+            message: "Server Error",
+        });
+    }
+}
+
+
+//LogOut
+module.exports.logoutUser = (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+    });
+
+    res.status(200).json({
+        success: true,
+        message: "Logged out successfully",
+    });
+}
+
+
+//test
+module.exports.getMe = async (req, res) => {
+    res.status(200).json({
+        user: req.user,
+    });
+};

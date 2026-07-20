@@ -25,7 +25,7 @@ export default function register() {
         resolver: zodResolver(registerSchema),
         defaultValues: {
             role: "farmer",
-            fullname: "",
+            fullName: "",
             phone_number: "",
             email: "",
             password: "",
@@ -151,36 +151,36 @@ export default function register() {
                         <div className="grid grid-cols-2  gap-4 mb-2">
                             <span>
 
-                                <label htmlFor="fullname" className="block text-left mt-2"> <i className="fa-solid fa-user"></i>Full Name</label>
+                                <label htmlFor="fullName" className="block text-left mt-2"> <i className="fa-solid fa-user"></i>Full Name</label>
 
                                 <input
                                     type="text"
                                     placeholder="Enter your full name"
-                                    id="fullname" name="fullname"
-                                    {...register("fullname")}
+                                    id="fullName" name="fullName"
+                                    {...register("fullName")}
 
                                     className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
 
                                 <span className="overflow-x-auto whitespace-nowrap">
 
-                                    {errors.fullname && <p className="text-red-600 text-sm mt-1">{errors.fullname.message}</p>}
+                                    {errors.fullName && <p className="text-red-600 text-sm mt-1">{errors.fullName.message}</p>}
                                 </span>
 
                             </span>
 
 
                             <span>
-                                <label htmlFor="phone_number" className="block text-left mt-2"> <i className="fa-solid fa-phone"></i>Phone Number</label>
+                                <label htmlFor="phone" className="block text-left mt-2"> <i className="fa-solid fa-phone"></i>Phone Number</label>
                                 <input
                                     type="text"
                                     placeholder="Enter your phone number"
-                                    id="phone_number" name="phone_number"
-                                    {...register("phone_number")}
+                                    id="phone" name="phone"
+                                    {...register("phone")}
                                     className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
 
-                                {errors.phone_number && <p className="text-red-600 text-sm mt-1">{errors.phone_number.message}</p>}
+                                {errors.phone && <p className="text-red-600 text-sm mt-1">{errors.phone.message}</p>}
 
                             </span>
                         </div>

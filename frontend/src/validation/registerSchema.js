@@ -6,13 +6,13 @@ export const registerSchema = z.object({
         errorMap: () => ({ message: "Please select a role" }),
     }),
 
-    fullname: z
+    fullName: z
         .string()
         .min(1, "Full name is required")
         .min(3, "Full name must be at least 3 characters ")
         .max(50, "Full name is too long"),
 
-    phone_number: z
+  phone: z
         .string()
         .min(1, "Phone number is required")
         .regex(/^[0-9]{10}$/, "Enter a valid 10-digit phone number"),
