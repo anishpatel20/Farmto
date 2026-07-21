@@ -9,6 +9,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../../../Validation/loginSchema";
 import api from "../../../api/axios";
 
+//now login funtion is written into context/AuthContext.jsc 
+import { useAuth } from "../../../context/AuthContext";
+
 export default function Login() {
 
     const {
@@ -28,19 +31,18 @@ export default function Login() {
     const [serverError, SetServerError] = useState("");
     const navigate = useNavigate();
 
+
+    const { login } = useAuth();// we login through context
+
     const onSubmit = async (data) => {
         SetServerError("");
         const { remember, ...payload } = data;
         try {
-            const response = await api.post("/auth/login", payload);
-
-            console.log(response.data);
-
+            await login(payload); // goes through context now, so user state updates
+            
             // No localStorage.setItem("token", ...)
             navigate("/");
-
-
-
+            
         } catch (error) {
             if (error.response) {
                 const errorData = error.response.data;

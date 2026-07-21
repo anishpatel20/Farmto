@@ -3,7 +3,9 @@ import Logo from "../components/logo";
 import { FacebookIcon,TwitterIcon,InstagramIcon,LinkedinIcon,YoutubeIcon ,ChevronRightIcon } from "lucide-animated";
 import Footer_link from "../components/footer_link";
 
+
 export default function Footer() {
+
     return (
         <footer className="w-full">
             <div className="bg-green-900 text-white h-70  w-[100%] mx-auto bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950  " 
