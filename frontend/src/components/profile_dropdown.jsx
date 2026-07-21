@@ -1,18 +1,37 @@
-
 import Menuitem from "./Menuitems";
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+
+import { useAuth } from "../context/AuthContext";// for LogOUt 
 
 import { UserIcon, HeartIcon, BoxIcon, CartIcon, IndianRupeeIcon, RocketIcon, SettingsIcon, LogoutIcon } from "lucide-animated";
 
-export default function Profile_Dropdown({ user }) {
+export default function Profile_Dropdown({image }) {
+
+    const navigate = useNavigate();
+
+    const { logout,user} = useAuth();
+    const displayName = user?.fullName || "Guest";
+    const role = user?.role || "Guest";
+
+    //handle Logout
+    const handleLogout = async () => {
+        await logout();// in the api folder there logout fun is writtern
+        navigate("/auth/login");// Redirect to login page
+    };
+
+
+
     return (
-        <div className="absolute right-0 top-12 w-80  rounded-2xl bg-white shadow-2xl border border-gray-200 overflow-hidden px-2">
+        <div
+            className="absolute right-0 top-12 w-80 rounded-2xl bg-white shadow-2xl border border-gray-200 overflow-hidden px-2"
+            onClick={(e) => e.stopPropagation()}
+        >
             <div>
                 <div className="flex flex-cols items-center py-2 px-3">
-                    <img src={user.image} alt="Profile Img" className="h-22 w-22 rounded-[50%] object-cover" />
+                    <img src={image} alt="Profile Img" className="h-22 w-22 rounded-[50%] object-cover" />
                     <div className="text-black px-3 py-5">
-                        <p className="text-xl font-bold">{user.name}</p>
-                        <p className="text-green-500 text-sm"><i className="fa-solid fa-leaf"></i> Farmer Account</p>
+                        <p className="text-xl font-bold">{displayName}</p>
+                        <p className="text-green-500 text-sm"><i className="fa-solid fa-leaf"></i> {role}</p>
                     </div>
 
                 </div>
@@ -38,7 +57,11 @@ export default function Profile_Dropdown({ user }) {
                 </Link>
 
                 <Menuitem icon={SettingsIcon} text="Settings" danger={false} />
-                <Menuitem icon={LogoutIcon} text="Log Out" danger={true} />
+                {/* when user is logged in then only logout btn show */}
+                {user &&
+                <Menuitem icon={LogoutIcon} text="Log Out" danger={true} onClick={handleLogout} />
+                }
+
             </div>
         </div>
     );

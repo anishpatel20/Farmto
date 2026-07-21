@@ -1,23 +1,29 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
-import { CartIcon, SearchIcon, ChevronDownIcon, ArrowRightIcon} from 'lucide-animated';
-import { useState,useEffect,useRef} from 'react';
+import { CartIcon, SearchIcon, ChevronDownIcon, ArrowRightIcon } from 'lucide-animated';
+import { useState, useEffect, useRef } from 'react';
 import Profile_Dropdown from '../components/profile_dropdown';
 import Logo from '../components/logo';
+import { useAuth } from '../context/AuthContext';
 
 import photo from '../assets/photo.png'
 
+
 export default function Navbar() {
+
+  
+
     const [showProfile, setShowProfile] = useState(false);
     const profileRef = useRef(null);
+    const { user, logout } = useAuth();
 
-    const user = {
-        name:"Anish",
-        image:photo
-    };
+    // const user = {
+    //     name: "Anish",
+    //     image: photo
+    // };
 
 
-// this handle when user can click anywhere in page where Profile DropDown is open it can close it 
+    // this handle when user can click anywhere in page where Profile DropDown is open it can close it 
     useEffect(() => {
 
         function handleClickOutside(event) {
@@ -77,21 +83,28 @@ export default function Navbar() {
                     </Link>
 
 
-            {/* Profile image , DropDown Menu */}
-                    <div 
-                    className="relative"
-                    ref={profileRef}>
+                    {/* Profile image , DropDown Menu */}
+                    <div
+                        className="relative"
+                        ref={profileRef}>
 
-                        <img
-                            src={user.image}
-                            alt=""
-                            onClick={()=> setShowProfile(!showProfile)}
-                            className=" h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition" 
-                        />
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setShowProfile((prev) => !prev);
+                            }}
+                            className="rounded-full p-0 border-0 bg-transparent"
+                        >
+                            <img
+                                src={photo}
+                                alt="Profile"
+                                className="h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition"
+                            />
+                        </button>
                         {showProfile && (
-                            <Profile_Dropdown user={user}/>
-                        )
-                        }
+                            <Profile_Dropdown image={photo} />
+                        )}
 
                     </div>
                     {/* <Link to="/contact">Contact</Link> */}

@@ -8,6 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { registerSchema } from "../../../Validation/registerSchema";
 
+import api from "../../../api/axios";
+
 
 
 export default function register() {
@@ -23,7 +25,7 @@ export default function register() {
         resolver: zodResolver(registerSchema),
         defaultValues: {
             role: "farmer",
-            fullname: "",
+            fullName: "",
             phone_number: "",
             email: "",
             password: "",
@@ -33,12 +35,11 @@ export default function register() {
     });
 
 
-    
+
 
 
 
     const currentRole = watch("role");// farmer or buyer 
-
 
     const [serverError, SetServerError] = useState("");
     const navigate = useNavigate();
@@ -47,29 +48,44 @@ export default function register() {
 
     const onSubmit = async (data) => {
         SetServerError("");
-        const { confirm_password, ...payload } = data;
-        try {
-            const response = await fetch("http://your-api-url/api/register", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload),
-            });
 
-            if (!response.ok) {
-                const errorData = await response.json();
-                if (errorData.field) {
-                    setError(errorData.field, { type: "manual", message: errorData.message });
-                } else {
-                    SetServerError(errorData.message || "Registration failed");
-                }
-                return;
-            }
+        // Remove confirm_password before sending
+        // Takes out (extracts) confirm_password.
+        // Puts everything else into a new object called payload.
+        const { confirm_password,remember, ...payload } = data;
+
+        try {
+            const response = await api.post("/auth/register", payload);
+            // await api.post("/auth/register", payload);
+            console.log(response.data);
 
             navigate("/auth/login");
-        } catch (err) {
-            SetServerError("Something went wrong. Please try again.");
+
+        } catch (error) {
+
+            if (error.response) {
+
+                const errorData = error.response.data;
+
+                if (errorData.field) {
+                    setError(errorData.field, {
+                        type: "manual",
+                        message: errorData.message,
+                    });
+                } 
+                else 
+                    {
+                    SetServerError(errorData.message || "Registration failed");
+                }
+
+            } 
+            else
+            {
+                SetServerError("Something went wrong. Please try again.");
+            }
         }
     };
+
 
 
 
@@ -135,37 +151,37 @@ export default function register() {
                         <div className="grid grid-cols-2  gap-4 mb-2">
                             <span>
 
-                                <label htmlFor="fullname" className="block text-left mt-2"> <i className="fa-solid fa-user"></i>Full Name</label>
+                                <label htmlFor="fullName" className="block text-left mt-2"> <i className="fa-solid fa-user"></i>Full Name</label>
 
                                 <input
                                     type="text"
                                     placeholder="Enter your full name"
-                                    id="fullname" name="fullname"
-                                    {...register("fullname")}
+                                    id="fullName" name="fullName"
+                                    {...register("fullName")}
 
                                     className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
-                                
+
                                 <span className="overflow-x-auto whitespace-nowrap">
-                                    
-                                    {errors.fullname && <p className="text-red-600 text-sm mt-1">{errors.fullname.message}</p>}
+
+                                    {errors.fullName && <p className="text-red-600 text-sm mt-1">{errors.fullName.message}</p>}
                                 </span>
 
                             </span>
 
 
                             <span>
-                                <label htmlFor="phone_number" className="block text-left mt-2"> <i className="fa-solid fa-phone"></i>Phone Number</label>
+                                <label htmlFor="phone" className="block text-left mt-2"> <i className="fa-solid fa-phone"></i>Phone Number</label>
                                 <input
                                     type="text"
                                     placeholder="Enter your phone number"
-                                    id="phone_number" name="phone_number"
-                                    {...register("phone_number")}
+                                    id="phone" name="phone"
+                                    {...register("phone")}
                                     className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1"
                                 />
-                                
-                                {errors.phone_number && <p className="text-red-600 text-sm mt-1">{errors.phone_number.message}</p>}
-                                
+
+                                {errors.phone && <p className="text-red-600 text-sm mt-1">{errors.phone.message}</p>}
+
                             </span>
                         </div>
 
@@ -180,7 +196,7 @@ export default function register() {
                             className="border rounded-lg w-[100%] ml-[-10px] h-10 pl-5 mt-1 mb-2" />
 
                         {errors.email && <p className="text-red-600 text-sm mb-2">{errors.email.message}</p>}
-                            
+
 
                         {/* <br /> */}
 

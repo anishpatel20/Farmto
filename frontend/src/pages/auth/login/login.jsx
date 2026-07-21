@@ -7,9 +7,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { loginSchema } from "../../../Validation/loginSchema";
+import api from "../../../api/axios";
 
-
-
+//now login funtion is written into context/AuthContext.jsc 
+import { useAuth } from "../../../context/AuthContext";
 
 export default function Login() {
 
@@ -30,34 +31,35 @@ export default function Login() {
     const [serverError, SetServerError] = useState("");
     const navigate = useNavigate();
 
+
+    const { login } = useAuth();// we login through context
+
     const onSubmit = async (data) => {
         SetServerError("");
+        const { remember, ...payload } = data;
         try {
-            const response = await fetch("http://your-api-url/api/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data),
-            });
+            await login(payload); // goes through context now, so user state updates
+            
+            // No localStorage.setItem("token", ...)
+            navigate("/");
+            
+        } catch (error) {
+            if (error.response) {
+                const errorData = error.response.data;
 
-            if (!response.ok) {
-                const errorData = await response.json();
                 if (errorData.field) {
-                    setError(errorData.field, { type: "manual", message: errorData.message });
+                    setError(errorData.field, {
+                        type: "manual",
+                        message: errorData.message,
+                    });
                 } else {
-                    SetServerError(errorData.message || "Invalid email or password");
+                    SetServerError(errorData.message);
                 }
-                return;
+            } 
+            else
+                 {
+                SetServerError("Something went wrong. Please try again.");
             }
-
-            const result = await response.json();
-
-            // store token/session however your app expects, e.g.:
-            // localStorage.setItem("token", result.token);
-            // navigate("/dashboard");
-
-
-        } catch (err) {
-            SetServerError("Something went wrong. Please try again.");
         }
     };
 
@@ -105,9 +107,8 @@ export default function Login() {
                                 placeholder="Please enter your email"
                                 id="email"
                                 {...register("email")}
-                                className={`border rounded-xl w-full h-12 px-4 outline-none focus:ring-2 focus:ring-green-600 transition ${
-                                    errors.email ? "border-red-600" : "border-black-900"
-                                }`}
+                                className={`border rounded-xl w-full h-12 px-4 outline-none focus:ring-2 focus:ring-green-600 transition ${errors.email ? "border-red-600" : "border-black-900"
+                                    }`}
                             />
                             <p className="text-red-600 text-sm h-5 mt-1 truncate">{errors.email?.message}</p>
                         </div>
@@ -120,9 +121,8 @@ export default function Login() {
                                 id="password"
                                 placeholder="Enter your password"
                                 {...register("password")}
-                                className={`border rounded-xl w-full h-12 px-4 outline-none focus:ring-2 focus:ring-green-600 transition ${
-                                    errors.password ? "border-red-600" : "border-black-900"
-                                }`}
+                                className={`border rounded-xl w-full h-12 px-4 outline-none focus:ring-2 focus:ring-green-600 transition ${errors.password ? "border-red-600" : "border-black-900"
+                                    }`}
                             />
                             <p className="text-red-600 text-sm h-5 mt-1 truncate">{errors.password?.message}</p>
                         </div>

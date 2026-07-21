@@ -29,12 +29,6 @@ const CropSchema = new schema({
         enum:["A","B","C"]
     },
 
-    unit: {
-        type: String,
-        enum: ["kg", "quintal", "ton"],
-        default: "kg"
-    },
-
     pricePerUnit:{
 
         type:Number,
