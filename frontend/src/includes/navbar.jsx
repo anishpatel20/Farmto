@@ -88,16 +88,23 @@ export default function Navbar() {
                         className="relative"
                         ref={profileRef}>
 
-                        <img
-                            src={photo}
-                            alt=""
-                            onClick={() => setShowProfile(!showProfile)}
-                            className=" h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition"
-                        />
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setShowProfile((prev) => !prev);
+                            }}
+                            className="rounded-full p-0 border-0 bg-transparent"
+                        >
+                            <img
+                                src={photo}
+                                alt="Profile"
+                                className="h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition"
+                            />
+                        </button>
                         {showProfile && (
-                            <Profile_Dropdown user={user} image={photo} />
-                        )
-                        }
+                            <Profile_Dropdown image={photo} />
+                        )}
 
                     </div>
                     {/* <Link to="/contact">Contact</Link> */}

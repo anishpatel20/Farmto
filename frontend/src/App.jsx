@@ -1,7 +1,7 @@
-import {BrowserRouter,Routes,Route} from 'react-router-dom';
-import { useState } from 'react'
-import './App.css'
-
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import './App.css';
+import PrivateRoute from "./components/PrivateRoute"; // due to this only logged in user can visit some page
+import Toast from "./components/Toast"; //pop , when buyer will try to seller page acces
 
 import Navbar from './includes/navbar.jsx'
 import Footer from './includes/footer.jsx';
@@ -26,41 +26,64 @@ import Login from './pages/auth/login/login.jsx';
 import Register from './pages/auth/register/register.jsx';
 import NotFound from './notFound.jsx';
 
-function App() {
+import { useAuth } from './context/AuthContext.jsx';
 
+
+function App() {
   return (
 
     <BrowserRouter>
-      <Navbar/>
+      <Navbar />
+      <Toast />
 
       {/* // Automatically scroll to the top whenever the route changes. */}
-      <ScrollToTop/>
+      <ScrollToTop />
 
 
       <main className='flex-1 min-h-[443px] mt-20'>
-      <Routes> 
-        <Route path="/" element={<Home/>}></Route>
-         <Route path="/marketplace" element={<Marketplace />} />
+        <Routes>
+          <Route path="/" element={<Home />}></Route>
+          <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/waste-marketplace" element={<WasteMarketplace />} />
-          <Route path="/add-product" element={<AddProduct />} />
-          <Route path="/add-waste-feed" element={<AddWasteFeed />} />
-          <Route path="/seller" element={<Seller />} />
-          <Route path="/getStart" element={<GetStart/>}/>
-          <Route path="/about" element={<About/>}/>
-          <Route path="/product/:id" element={<ProductDetail/>}/>
-          <Route path="/product/waste/:id" element={<WasteDetail/>}/>
-          
-    
 
-        <Route path="/auth/login" element={<Login/>}></Route>
-        <Route path="/auth/register" element={<Register/>}></Route>
+          <Route path="/add-product" element={
 
-        <Route path='*' element={<NotFound/>}></Route>
+              // due to role="farmer" only seller can visit this page
+              <PrivateRoute role="farmer"> 
+                <AddProduct />
+              </PrivateRoute>
+            } />
 
-      </Routes>
+          <Route path="/add-waste-feed" element={
+             <PrivateRoute role="farmer"> 
+                <AddWasteFeed />
+              </PrivateRoute>
+            } />
+
+          <Route path="/seller" element={
+                <PrivateRoute role="farmer">
+                  {/* now seller page is access by logged in user , else redirect to login page */}
+                <Seller />   
+                </PrivateRoute>
+              } />
+
+
+          <Route path="/getStart" element={<GetStart />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/product/waste/:id" element={<WasteDetail />} />
+
+
+
+          <Route path="/auth/login" element={<Login />}></Route>
+          <Route path="/auth/register" element={<Register />}></Route>
+
+          <Route path='*' element={<NotFound />}></Route>
+
+        </Routes>
       </main>
 
-      <Footer/>
+      <Footer />
     </BrowserRouter>
   )
 }

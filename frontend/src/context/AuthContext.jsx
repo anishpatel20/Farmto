@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);  // inside this user data will store
     const [loading, setLoading] = useState(true);
 
-    console.log(user);
+    // console.log(user);      // for testing 
 
     // Runs once when the app starts.
     useEffect(() => {
@@ -31,7 +31,6 @@ export const AuthProvider = ({ children }) => {
         catch (error) {
             setUser(null);
         }
-
         finally {
             setLoading(false);
         }
@@ -44,15 +43,21 @@ export const AuthProvider = ({ children }) => {
         return response.data;
     };
 
+
     //Logout APi 
     const logout = async () => {
-        try {
+        try 
+        {
             await api.post("/auth/logout");
         }
-        catch (error) {
+
+        catch (error) 
+        {
             console.error("Logout request failed:", error);
         } 
-        finally {
+        
+        finally 
+        {
             setUser(null);
         }
     };

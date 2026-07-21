@@ -6,8 +6,6 @@ const { registerSchema, loginSchema } = require("../validation/dataValidation");
 //JWT authentication
 const generateToken = require("../utils/generateToken");
 
-
-
 //Registration api
 module.exports.registerUser = async (req, res) => {
     try {
@@ -56,17 +54,15 @@ module.exports.registerUser = async (req, res) => {
                 role: newUser.role,
             },
         });
-
-
-
         console.log("Received register data:", req.body);
-
-
     }
-    catch (error) {
+
+    catch (error) 
+    {
         console.log(error);
         res.status(500).json({ message: "Server error" });
     }
+
 };
 
 
