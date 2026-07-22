@@ -2,8 +2,9 @@ import { useForm } from "react-hook-form";
 import { PlusIcon, CloudUploadIcon, SendIcon, FlameIcon } from "lucide-animated";
 import { useState } from "react";
 import IconDetail from "../../components/icon_with_detail";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../../api/axios";
+import { useToast } from "../../context/ToastContext";
 
 
 export default function AddProduct() {
@@ -40,6 +41,9 @@ export default function AddProduct() {
 
     const [images, setImages] = useState([]);
     const [imageError, setImageError] = useState("");
+    const navigate = useNavigate();
+    const { showToast } = useToast();
+
 
     const handleImageUpload = (e) => {
         // e.target.files is a FileList, not a normal array.
@@ -193,11 +197,20 @@ export default function AddProduct() {
             );
 
 
-            console.log(response.data);
+            // console.log(response.data);
+            
+            showToast(
+                "Product added successfully"
+            );
+
 
             reset();
             setImages([]);
             setImageError("");
+
+            setTimeout(() => {
+                navigate("/marketplace");
+            }, 1000);
             //after submit all images url , form data will clear
 
         } catch (error) {
@@ -605,7 +618,7 @@ export default function AddProduct() {
                                     )}
                                 </div>
                             </div>
-                             <p className="mt-1 text-sm text-red-600">{imageError}</p>
+                            <p className="mt-1 text-sm text-red-600">{imageError}</p>
                         </div>
 
                         <div className="mt-5 flex items-center justify-between">

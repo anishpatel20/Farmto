@@ -15,7 +15,7 @@ export default function QuantitySelector({ quantity, setQuantity }) {
   return (
     <div className="mt-6">
       <h3 className="text-md font-medium  mb-3">
-        Quantity
+        Quantity / MinimunOrder
       </h3>
 
       <div className="flex items-center border border-gray-300 rounded-lg w-fit overflow-hidden">

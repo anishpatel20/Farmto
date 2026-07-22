@@ -1,32 +1,58 @@
 import login_bgi from '../../assets/login_bgi.png';
 import { Link } from 'react-router-dom';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SearchIcon, UserIcon, TruckIcon, CircleDollarSignIcon, BoxesIcon } from "lucide-animated";
-
 import { categories } from "../../constants/categories";
 import { locations } from "../../constants/location";
 import { sortOptions } from "../../constants/sortOptions";
-
 import ProductCard from '../../components/ProductCard';
 
 // import rice_img from '../../assets/rice.png';
-import { products } from "../../data/product";
+// import { products } from "../../data/product";
 
-// const product = {
-//     title: "Farm Fresh Tomatoes",
-//     description: "Fresh from farm",
-//     price: 28,
-//     city: "Nashik",
-//     state: "Maharashtra",
-//     image: rice_img,
-// };
+import api from "../../api/axios";
+
+
+
 
 export default function Marketplace() {
-
     const [search, setSearch] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [location, setLocation] = useState("All Locations");
     const [sortBy, setSortBy] = useState("Newest");
+
+    // Products from backend
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const response = await api.get(
+                    "/fresh-products"
+                );
+                // console.log(response);
+                setProducts(
+                    response.data.products
+                );
+            }
+            catch (error) {
+                console.log(error);
+                setError(
+                    "Unable to load products"
+                );
+            }
+            finally {
+                setLoading(false);
+            }
+        };
+        fetchProducts();
+
+    }, []);
+
+
 
     return (
         <div className="">
@@ -184,10 +210,22 @@ export default function Marketplace() {
 
                 {/* Listings */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    { loading &&
+                        <p>
+                            Loading products...
+                        </p>
+                    }
+
+                    {error &&
+                    <p className="text-red-600">
+                        {error}
+                    </p>
+                    }
+                    
 
                     {/* Card Design */}
                     {products.map((product) => (
-                        <Link key={product.id} to={`/product/${product.id}`}>
+                        <Link key={product._id} to={`/product/${product._id}`}>
                             <ProductCard product={product} />
                         </Link>
                     ))}

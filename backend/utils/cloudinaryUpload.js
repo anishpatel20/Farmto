@@ -13,11 +13,11 @@ const uploadToCloudinary = (file)=>{
             (error,result)=>{
 
                 if(error){
-                    console.log("🔥 Cloudinary Error:", error);
+                    // console.log("🔥 Cloudinary Error:", error);
                     reject(error);
                 }
                 else{
-                    console.log("✅ Cloudinary Success:", result);
+                    // console.log("✅ Cloudinary Success:", result);
 
                     resolve(result);
                 }
