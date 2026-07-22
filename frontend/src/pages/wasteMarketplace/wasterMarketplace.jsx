@@ -7,7 +7,9 @@ import { categories } from "../../constants/categories";
 import { locations } from "../../constants/location";
 import { sortOptions } from "../../constants/sortOptions";
 
-import ProductCard from '../../components/ProductCard';
+// import ProductCard from '../../components/ProductCard';
+import WasteProductCard from '../../components/wasteProductCard';
+
 
 // import rice_img from '../../assets/rice.png';
 import { wasteProducts } from "../../data/waste";
@@ -194,7 +196,7 @@ export default function WasteMarketplace() {
                     {/* Card Design */}
                     {wasteProducts.map((product) => (
                         <Link key={product.id} to={`/product/waste/${product.id}`}>
-                            <ProductCard product={product} />
+                            <WasteProductCard product={product} />
                         </Link>
                     ))}
 

@@ -1,63 +1,141 @@
 const mongoose = require("mongoose");
-const { type } = require("node:os");
 const schema = mongoose.Schema;
 
-const CropSchema = new schema({
-    cropName:{
-        type:String,
+const productSchema = new schema({
+
+    // Farmer who added product
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     },
-    description: {
+
+    productName: {
         type: String,
-        default: ""
+        required: true,
+        trim: true
     },
 
     category: {
         type: String,
         enum: [
-            "vegetable",
-            "fruit",
-            "grain",
-            "leafy",
-            "dairy-feed",
-            "other"
+            "Vegetables",
+            "Fruits",
+            "Grains"
         ],
-        default: "vegetable"
+        required: true
+    },
+    quantity: {
+        type: Number,
+        required: true,
+        min: 1
+    },
+    harvestDate: {
+        type: Date,
+        required: true
     },
 
-    quality:{
-        type:String,
-        enum:["A","B","C"]
+    expiryDate: {
+        type: Date,
+        required: true
     },
 
-    pricePerUnit:{
-
-        type:Number,
-    },
-    harvestDate:{
-
-        type:Date,
-    },
-
-    expiryDate:{
-        type:Date
-    },
-
-    freshnessStatus: {
+    description: {
         type: String,
-        enum: ["fresh", "medium", "expiring"],
-        default: "fresh"
+        required: true,
+        maxlength: 500
+    },
+    // Pricing
+    price: {
+        type: Number,
+        required: true,
+        min: 1
     },
 
-    status:{
-        type:String,
-        enum:["active","Sold","expired"]
+    minimumOrder: {
+        type: Number,
+        required: true,
+        min: 1
     },
-    
-    image:{
-        type:String,
-    }
 
-}); 
+    priceType: {
+        type: String,
+        enum: [
+            "fixed",
+            "negotiable"
+        ],
+        default: "fixed"
+    },
+    // Product status managed by system
+    status: {
+        type: String,
+        enum: [
+            "available",
+            "sold",
+            "expired"
+        ],
+        default: "available"
+    },
 
-const Crop = mongoose.model("Crop","CropSchema");
-module.exports = Crop;
+
+    // Location
+
+    state: {
+        type: String,
+        required: true
+    },
+
+    district: {
+        type: String,
+        required: true
+    },
+
+    city: {
+        type: String,
+        required: true
+    },
+
+    area: {
+        type: String,
+        required: true
+    },
+
+    landmark: {
+        type: String,
+        required: true
+    },
+
+    pincode: {
+        type: String,
+        required: true
+    },
+
+    // Images from Cloudinary
+    images: [
+        {
+            url: String,
+            filename: String
+        }
+    ],
+
+
+},
+    {
+        timestamps: true
+    },
+
+
+);
+
+//MongoDB can search faster. Add Index For Search
+productSchema.index({
+    productName: "text",
+    description: "text"
+});
+
+
+const FreshProduct = mongoose.model(
+    "FreshProduct",
+    productSchema
+);
+module.exports = FreshProduct;

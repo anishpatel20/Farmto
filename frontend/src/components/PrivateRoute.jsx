@@ -9,7 +9,7 @@ const PrivateRoute = ({ children, role }) => {
     const { showToast } = useToast();
 
 
-
+    //after render all , this useEffect will execute
     useEffect(() => {
 
         if (!loading && user && role && user.role !== role) {
@@ -18,9 +18,7 @@ const PrivateRoute = ({ children, role }) => {
                 "This page is only available for farmers/Sellers.",
                 "error"
             );
-
         }
-
     }, [loading, user, role]);
 
 

@@ -11,16 +11,13 @@ import photo from '../assets/photo.png'
 
 export default function Navbar() {
 
-  
+
 
     const [showProfile, setShowProfile] = useState(false);
     const profileRef = useRef(null);
     const { user, logout } = useAuth();
 
-    // const user = {
-    //     name: "Anish",
-    //     image: photo
-    // };
+
 
 
     // this handle when user can click anywhere in page where Profile DropDown is open it can close it 
@@ -75,7 +72,7 @@ export default function Navbar() {
                     </Link>
 
                     <Link to="/auth/login">
-                        <button className="border-2 border-white w-22 rounded-lg ">Login <i className="fa-solid fa-arrow-right-to-bracket"></i> </button>
+                        <button className="border-2 border-white w-22 rounded-lg hover:bg-green-500">Login <i className="fa-solid fa-arrow-right-to-bracket"></i> </button>
                     </Link>
 
                     <Link to="/getStart">
@@ -84,29 +81,38 @@ export default function Navbar() {
 
 
                     {/* Profile image , DropDown Menu */}
-                    <div
-                        className="relative"
-                        ref={profileRef}>
 
-                        <button
-                            type="button"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setShowProfile((prev) => !prev);
-                            }}
-                            className="rounded-full p-0 border-0 bg-transparent"
-                        >
-                            <img
-                                src={photo}
-                                alt="Profile"
-                                className="h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition"
-                            />
-                        </button>
-                        {showProfile && (
-                            <Profile_Dropdown image={photo} />
+                    {/* when user is logged in then show profile img else , register btn  */}
+                    {user ?   
+                        <div
+                            className="relative"
+                            ref={profileRef}>
+
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setShowProfile((prev) => !prev);
+                                }}
+                                className="rounded-full p-0 border-0 bg-transparent "
+                            >
+                                <img
+                                    src={photo}
+                                    alt="Profile"
+                                    className="h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition"
+                                />
+                            </button>
+                            {(showProfile && <Profile_Dropdown image={photo} />)}
+                        </div>
+                        : (
+                            <Link to={"/auth/register"}>
+                                <button className="border-2 border-white w-22 -ml-2 rounded-lg hover:bg-green-500  ">
+                                    register
+                                </button>
+                            </Link>
                         )}
 
-                    </div>
+
                     {/* <Link to="/contact">Contact</Link> */}
                 </nav>
                 {/* {console.log(showProfile)} */}
