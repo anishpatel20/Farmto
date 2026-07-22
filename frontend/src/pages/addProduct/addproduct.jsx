@@ -3,6 +3,7 @@ import { PlusIcon, CloudUploadIcon, SendIcon, FlameIcon } from "lucide-animated"
 import { useState } from "react";
 import IconDetail from "../../components/icon_with_detail";
 import { Link } from "react-router-dom";
+import api from "../../api/axios";
 
 
 export default function AddProduct() {
@@ -10,8 +11,7 @@ export default function AddProduct() {
     const {
         register,
         handleSubmit,
-        watch,
-        setValue,
+        reset,
         formState: { errors }
     } = useForm({
         defaultValues: {
@@ -19,6 +19,8 @@ export default function AddProduct() {
             category: "",
             quantity: "",
             harvestDate: "",
+            expiryDate: "",
+            status: "available",
             description: "",
 
             price: "",
@@ -29,7 +31,7 @@ export default function AddProduct() {
             district: "",
             city: "",
             area: "",
-            landmark:"",
+            landmark: "",
             pincode: "",
 
             agree: false
@@ -37,8 +39,10 @@ export default function AddProduct() {
     });
 
     const [images, setImages] = useState([]);
+    const [imageError, setImageError] = useState("");
 
     const handleImageUpload = (e) => {
+        // e.target.files is a FileList, not a normal array.
         const files = Array.from(e.target.files);
 
         if (images.length + files.length > 5) {
@@ -46,35 +50,164 @@ export default function AddProduct() {
             return;
         }
 
+
+        // React cannot directly display the File object.
         const imageUrls = files.map((file) => ({
             file,
+            // creates a temporary URL.
             preview: URL.createObjectURL(file),
         }));
 
         setImages((prev) => [...prev, ...imageUrls]);
+        setImageError("");
     };
 
 
 
     const removeImage = (index) => {
-        const updatedImages = images.filter((_, i) => i !== index);
-        setImages(updatedImages);
+        // But when removing image, you should also clear memory.
+        URL.revokeObjectURL(
+            images[index].preview
+        );
+
+
+        setImages(
+            images.filter((_, i) => i !== index)
+        );
     };
 
 
     const onSubmit = async (data) => {
 
-        // Add uploaded images
-        data.images = images.map((image) => image.file);
+        try {
+            const formData = new FormData();
 
-        console.log(data);
+            // normal fields
+            formData.append(
+                "productName",
+                data.productName
+            );
 
-         reset();
+            formData.append(
+                "category",
+                data.category
+            );
 
-    // Clear uploaded images
-        setImages([]);
-        // Later:
-        // Call your backend API here
+            formData.append(
+                "quantity",
+                data.quantity
+            );
+
+            formData.append(
+                "harvestDate",
+                data.harvestDate
+            );
+
+            formData.append(
+                "expiryDate",
+                data.expiryDate
+            );
+
+            formData.append(
+                "description",
+                data.description
+            );
+
+            formData.append(
+                "status",
+                data.status
+            );
+
+
+            // pricing
+
+            formData.append(
+                "price",
+                data.price
+            );
+
+            formData.append(
+                "minimumOrder",
+                data.minimumOrder
+            );
+
+            formData.append(
+                "priceType",
+                data.priceType
+            );
+
+
+            // location
+
+            formData.append(
+                "state",
+                data.state
+            );
+
+            formData.append(
+                "district",
+                data.district
+            );
+
+            formData.append(
+                "city",
+                data.city
+            );
+
+            formData.append(
+                "area",
+                data.area
+            );
+
+            formData.append(
+                "landmark",
+                data.landmark
+            );
+
+            formData.append(
+                "pincode",
+                data.pincode
+            );
+
+
+            // images 
+            images.forEach((image) => {
+
+                formData.append(
+                    "images",
+                    image.file
+                );
+
+            });
+
+
+            const response = await api.post(
+                "/fresh-products",
+                formData,
+                {
+                    headers: {
+                        //multipart/form-data enconding type , on this type we can send any type file img,pdf,..
+                        "Content-Type": "multipart/form-data"
+                    }
+                }
+            );
+
+
+            console.log(response.data);
+
+            reset();
+            setImages([]);
+            setImageError("");
+            //after submit all images url , form data will clear
+
+        } catch (error) {
+
+            console.log(
+                error.response?.data || error.message
+            );
+
+        }
+
     };
 
 
@@ -101,7 +234,7 @@ export default function AddProduct() {
                             <p className="text-lg font-bold ">Basic Information</p>
                         </div>
 
-                        <div className="grid grid-cols-2 pt-5">
+                        <div className="grid grid-cols-3 pt-5">
                             <div>
                                 <label htmlFor="productName" className="block font-semibold">Product Name</label>
 
@@ -141,8 +274,8 @@ export default function AddProduct() {
 
 
 
-                            <div className="mt-5">
-                                <label htmlFor="quantity" className="block font-semibold">Quantity</label>
+                            <div className="">
+                                <label htmlFor="quantity" className="block font-semibold">Quantity Available</label>
 
                                 <input type="number"
                                     name="quantity" id="quantity"
@@ -176,6 +309,23 @@ export default function AddProduct() {
 
                                     className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1" />
                                 <p className="mt-1 text-sm text-red-600">{errors.harvestDate?.message}</p>
+                            </div>
+
+
+                            <div>
+                                <label htmlFor="expiryDate" className="block mt-5 font-semibold">Expiry Date</label>
+                                <input
+                                    type="date"
+                                    name="expiryDate"
+                                    id="expiryDate"
+                                    {...register("expiryDate", {
+
+                                        required: "Expiry Date required"
+
+                                    })}
+
+                                    className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1" />
+                                <p className="mt-1 text-sm text-red-600">{errors.expiryDate?.message}</p>
                             </div>
 
                         </div>
@@ -455,6 +605,7 @@ export default function AddProduct() {
                                     )}
                                 </div>
                             </div>
+                             <p className="mt-1 text-sm text-red-600">{imageError}</p>
                         </div>
 
                         <div className="mt-5 flex items-center justify-between">

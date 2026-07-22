@@ -32,7 +32,7 @@ module.exports.registerUser = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
-        console.log(hashedPassword);
+        // console.log(hashedPassword);
 
         //create new user
         const newUser = await User.create({
@@ -64,6 +64,7 @@ module.exports.registerUser = async (req, res) => {
     }
 
 };
+
 
 
 

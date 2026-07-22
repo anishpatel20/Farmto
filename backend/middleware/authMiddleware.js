@@ -27,6 +27,7 @@ module.exports.protect = async (req, res, next) => {
         const user = await User.findById(decoded.id).select("-password"); // .select("-password"); , without this password also will come , so i don't want to expost the password
 
         //Step 8: Attach the user
+        
         //Now every controller after this middleware can access: req.user
         req.user = user;
 

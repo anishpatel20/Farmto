@@ -1,6 +1,7 @@
 const express = require("express")
 const router = express.Router();
-const { protect } = require("../middleware/authMiddleware"); // using this middleware we can check Whether Logged in 
+const { protect} = require("../middleware/authMiddleware"); // using this middleware we can check Whether Logged in 
+
 
 const { registerUser, loginUser, getMe ,logoutUser} = require("../controller/authController");
 
