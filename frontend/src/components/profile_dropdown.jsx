@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import { useAuth } from "../context/AuthContext";// for LogOUt 
 
-import { UserIcon, HeartIcon, BoxIcon, CartIcon, IndianRupeeIcon, RocketIcon, SettingsIcon, LogoutIcon } from "lucide-animated";
+import { UserIcon, HeartIcon, BoxIcon, CartIcon, IndianRupeeIcon, RocketIcon, SettingsIcon, LogoutIcon ,FolderOpenIcon} from "lucide-animated";
 
 export default function Profile_Dropdown({image }) {
 
@@ -56,7 +56,10 @@ export default function Profile_Dropdown({image }) {
                     </div>
                 </Link>
 
-                <Menuitem icon={SettingsIcon} text="Settings" danger={false} />
+                <Link to="/seller/my-products">
+                <Menuitem icon={FolderOpenIcon} text="My Produts" danger={false} />
+                </Link>
+                
                 {/* when user is logged in then only logout btn show */}
                 {user &&
                 <Menuitem icon={LogoutIcon} text="Log Out" danger={true} onClick={handleLogout} />
