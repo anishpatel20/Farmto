@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }) => {
     // </AuthProvider>
 
 
-    const [user, setUser] = useState(null);  // inside this user data will store
+    const [user, setUser] = useState(null);  // inside this user data will store, owner ir current user , ant that is access globally
     const [loading, setLoading] = useState(true);
 
     // console.log(user);      // for testing 
@@ -67,7 +67,7 @@ export const AuthProvider = ({ children }) => {
 
     return (
 
-        // This makes these values available everywhere.
+        // This makes these values available everywhere Globally.
         <AuthContext.Provider
             // this are the value stored into: const AuthContext = createContext();
             value={{

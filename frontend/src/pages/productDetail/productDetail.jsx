@@ -3,14 +3,15 @@ import ProductBages from "../../components/productBadges";
 import { MapPinIcon, CircleCheckIcon, SyringeIcon, AtomIcon, ShieldCheckIcon } from "lucide-animated";
 import QuantitySelector from "../../components/QuantitySelector";
 import PurchaseButton from "../../components/purchaseButton";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import api from "../../api/axios";
-// import { products } from "../../data/product";
+import { useAuth } from "../../context/AuthContext";
 
 
 
 export default function ProductDetail() {
     const { id } = useParams();
+    const { user } = useAuth();
 
     // Products from backens
     const [product, setProduct] = useState(null);
@@ -30,7 +31,7 @@ export default function ProductDetail() {
                     response.data.product
                 );
                 setQuantity(response.data.product.minimumOrder || 1); // set once product arrives
-                
+
             }
             catch (error) {
                 console.log(error);
@@ -43,21 +44,18 @@ export default function ProductDetail() {
             }
         };
         fetchProducts();
-
     }, []);
 
-    
+    // console.log(user._id);
 
 
-    console.log(product);
-    
+
     return (
-
         <div className="grid grid-cols-12">
             <div className="col-span-6 px-10 py-10 flex items-center justify-center">
                 {product && (
-                <img src={product.images?.[0]?.url} alt={product.productName} className="h-100 w-150 object-cover rounded-4xl shadow-2xl shadow-black hover:h-101 hover:w-151" />
-                 )}
+                    <img src={product.images?.[0]?.url} alt={product.productName} className="h-100 w-150 object-cover rounded-4xl shadow-2xl shadow-black hover:h-101 hover:w-151" />
+                )}
             </div>
 
             <div className="col-span-6 mt-10">
@@ -65,21 +63,21 @@ export default function ProductDetail() {
                     <ProductBages icon={MapPinIcon} text="Farm items" />
                 </div>
 
-                { loading &&
-                        <p>
-                            Loading products...
-                        </p>
-                    }
+                {loading &&
+                    <p>
+                        Loading products...
+                    </p>
+                }
 
-                    {error &&
+                {error &&
                     <p className="text-red-600">
                         {error}
                     </p>
-                    }
-                    
+                }
 
 
-                { (product!=null) ?
+
+                {(product != null) ?
                     (<div>
                         <h1 className="text-4xl font-bold">{product.productName}</h1>
                         <div className="flex mt-2">
@@ -104,15 +102,14 @@ export default function ProductDetail() {
                             <p className="font-bold text-xl">/Kg</p>
                         </div>
                         <p className="m-2 text-gray-700 w-[60%]">{product.description}</p>
-
                     </div>
                     )
                     : (
                         <p>Product not found</p>
                     )}
 
-                
-                
+
+
                 <div className="flex gap-4 mt-7">
                     <ProductBages icon={CircleCheckIcon} text="100% Natural" />
                     <ProductBages icon={SyringeIcon} text="Chemical Free" />
@@ -120,12 +117,16 @@ export default function ProductDetail() {
                     <ProductBages icon={ShieldCheckIcon} text="Farm Fresh" />
                 </div>
 
-                <QuantitySelector
-                    quantity={quantity}
-                    setQuantity={setQuantity}
-                />
+                {user && product && user._id !== product.owner._id && (
+                    <>
+                        <QuantitySelector
+                            quantity={quantity}
+                            setQuantity={setQuantity}
+                        />
 
-                <PurchaseButton />
+                        <PurchaseButton />
+                    </>
+                )}
             </div>
 
         </div>

@@ -19,6 +19,8 @@ import WasteDetail from './pages/productDetail/wasteDetail.jsx';
 import Seller from './pages/seller/seller.jsx';
 import About from './pages/About/about.jsx';
 import GetStart from './pages/Getstart/getStart.jsx';
+import MyProducts from "./pages/myproduct/myproduct.jsx";
+import UpdateProduct from './pages/seller/UpdateProduct.jsx';
 
 import ScrollToTop from './components/ScrollToTop.jsx';
 
@@ -46,33 +48,46 @@ function App() {
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/waste-marketplace" element={<WasteMarketplace />} />
 
+
+
           <Route path="/add-product" element={
 
-              // due to role="farmer" only seller can visit this page
-              <PrivateRoute role="farmer"> 
-                <AddProduct />
-              </PrivateRoute>
-            } />
+            // due to role="farmer" only seller can visit this page
+            <PrivateRoute role="farmer">
+              <AddProduct />
+            </PrivateRoute>
+          } />
 
           <Route path="/add-waste-feed" element={
-             <PrivateRoute role="farmer"> 
-                <AddWasteFeed />
-              </PrivateRoute>
-            } />
+            <PrivateRoute role="farmer">
+              <AddWasteFeed />
+            </PrivateRoute>
+          } />
 
           <Route path="/seller" element={
-                <PrivateRoute role="farmer">
-                  {/* now seller page is access by logged in user , else redirect to login page */}
-                <Seller />   
-                </PrivateRoute>
-              } />
+            <PrivateRoute role="farmer">
+              {/* now seller page is access by logged in user , else redirect to login page */}
+              <Seller />
+            </PrivateRoute>
+          } />
+
+          <Route path="/seller/update-product/:id" element={
+            <PrivateRoute role="farmer">
+              <UpdateProduct />
+            </PrivateRoute>
+          } />
+
+          <Route
+            path="/seller/my-products"
+            element={<MyProducts />}
+          />
+
 
 
           <Route path="/getStart" element={<GetStart />} />
           <Route path="/about" element={<About />} />
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/product/waste/:id" element={<WasteDetail />} />
-
 
 
           <Route path="/auth/login" element={<Login />}></Route>
