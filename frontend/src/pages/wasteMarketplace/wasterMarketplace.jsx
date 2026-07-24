@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useState,useEffect } from "react";
 import { SearchIcon, UserIcon, TruckIcon, CircleDollarSignIcon, BoxesIcon } from "lucide-animated";
 
-import { wasteCategories } from '../../constants/wastecategories';
+import { suitableForOptions } from "../../constants/suitableFor";
 import { locations } from "../../constants/location";
 import { sortOptions } from "../../constants/sortOptions";
 import api from "../../api/axios";
@@ -17,10 +17,8 @@ export default function WasteMarketplace() {
 
     const [search, setSearch] = useState("");
     // suitableFor
-    const[suitableFor,setSuitableFor] = useState("All");
+    const [selectedSuitableFor, setSelectedSuitableFor] = useState("All");
 
-
-    const [selectedCategory, setSelectedCategory] = useState("All");
     const [location, setLocation] = useState("All Locations");
     const [sortBy, setSortBy] = useState("Newest");
 
@@ -53,19 +51,19 @@ export default function WasteMarketplace() {
     useEffect(() => {
         WasteProducts({
             search,
-            category: selectedCategory,
+            suitableFor: selectedSuitableFor,
             city: location,
             sort: sortBy
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedCategory, location, sortBy]);
+    }, [selectedSuitableFor, location, sortBy]);
 
 
     const handleSearch = (e) => {
         e.preventDefault();
         WasteProducts({
             search,
-            category: selectedCategory,
+            suitableFor: selectedSuitableFor,
             city: location,
             sort: sortBy
         });
@@ -165,14 +163,14 @@ export default function WasteMarketplace() {
                 {/* Filters */}
                 <div className="flex flex-row  gap-1 bg-green-100">
                     {/* filters by categories */}
-                    <div className=" flex ml-10 mt-5 items-center gap-4 overflow-x-auto scrollbar-hide w-full h-20 rounded-lg p-2 ">
+                    <div className=" flex ml-10 mt-5 items-center gap-4 overflow-x-auto scrollbar-hide w-full h-20 rounded-lg p-2 mr-5">
                         {
-                            wasteCategories.map((category) => (
-                                <button
+                            suitableForOptions.map((category) => (
+                                <button 
                                     key={category}
-                                    onClick={() => setSelectedCategory(category)}
-                                    className={`px-6 py-2 rounded-full font-medium transition-all duration-300
-                                    ${selectedCategory === category ? "bg-green-100 text-green-700 border-2 border-green-600"
+                                    onClick={() => setSelectedSuitableFor(category)}
+                                    className={`px-6 py-2 h-10 rounded-full font-medium whitespace-nowrap transition-all duration-300 
+                                    ${selectedSuitableFor === category ? "bg-green-100 text-green-700 border-2 border-green-600"
                                             : "bg-white border border-gray-300 hover:border-green-500"}`}
                                 >
                                     {category}
