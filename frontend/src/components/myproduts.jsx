@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/axios";
 import { useToast } from "../context/ToastContext";
+import {PlusIcon} from "lucide-animated"
 
 
 export default function MyProducts() {
@@ -82,7 +83,7 @@ export default function MyProducts() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                     {products.map((product) => (
-                        <div key={product._id} className=" rounded-xl shadow-2xl border-2  border-gray-300 p-4">
+                        <div key={product._id} className=" rounded-xl shadow-2xl border-2  border-gray-300 p-4 transition-transform duration-300 hover:scale-105">
                             {/* Image */}
                             <img
                                 src={product.images?.[0]?.url || "/placeholder.png"}
@@ -134,6 +135,15 @@ export default function MyProducts() {
                             </div>
                         </div>
                     ))}
+
+                    <Link to="/add-product">
+                    <div className=" rounded-xl border-3 border-dotted  border-gray-500 p-4 flex items-center justify-center gap-3 h-full w-full hover:border-blue-400">
+                        <span><PlusIcon size={50}/></span>
+                        <div>
+                            <h1 className="text-3xl font-bold text-green-700"> ADD Product</h1>
+                        </div>
+                    </div>
+                    </Link>
 
                 </div>
             )}

@@ -54,7 +54,7 @@ export default function ProductDetail() {
         <div className="grid grid-cols-12">
             <div className="col-span-6 px-10 py-10 flex items-center justify-center">
                 {product && (
-                    <img src={product.images?.[0]?.url} alt={product.productName} className="h-100 w-150 object-cover rounded-4xl shadow-2xl shadow-black hover:h-101 hover:w-151" />
+                    <img src={product.images?.[0]?.url} alt={product.productName} className="h-100 w-150 object-cover rounded-4xl shadow-2xl shadow-black transition-transform duration-300 hover:scale-105" />
                 )}
             </div>
 
