@@ -41,6 +41,7 @@ export default function AddProduct() {
 
     const [images, setImages] = useState([]);
     const [imageError, setImageError] = useState("");
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
     const { showToast } = useToast();
 
@@ -82,6 +83,7 @@ export default function AddProduct() {
 
 
     const onSubmit = async (data) => {
+        setLoading(true);
 
         try {
             const formData = new FormData();
@@ -198,7 +200,7 @@ export default function AddProduct() {
 
 
             // console.log(response.data);
-            
+
             showToast(
                 "Product added successfully"
             );
@@ -210,7 +212,7 @@ export default function AddProduct() {
 
             setTimeout(() => {
                 navigate("/marketplace");
-            }, 1000);
+            }, 500);
             //after submit all images url , form data will clear
 
         } catch (error) {
@@ -219,6 +221,9 @@ export default function AddProduct() {
                 error.response?.data || error.message
             );
 
+        }
+        finally {
+            setLoading(false);
         }
 
     };
@@ -639,9 +644,15 @@ export default function AddProduct() {
                             </div>
 
                             <div>
-                                <button type="submit" className="h-10 w-50 bg-green-700 text-white rounded-lg flex items-center gap-2 justify-center hover:bg-green-800">
+                                <button type="submit" disabled={loading} className={`h-10 w-50 rounded-lg flex items-center justify-center gap-2 text-white transition
+                                     ${loading
+                                        ? "bg-gray-400 cursor-not-allowed"
+                                        : "bg-green-700 hover:bg-green-800 cursor-pointer"
+                                    }`}>    
+
                                     <SendIcon size={22} />
-                                    Publish Listing
+                                    {loading ? "Publishing..." : "Publish Listing"}
+                                    
                                 </button>
                             </div>
                         </div>

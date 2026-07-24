@@ -17,6 +17,7 @@ import api from "../../api/axios";
 
 export default function Marketplace() {
     const [search, setSearch] = useState("");
+
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [location, setLocation] = useState("All Locations");
     const [sortBy, setSortBy] = useState("Newest");
@@ -27,35 +28,52 @@ export default function Marketplace() {
     const [error, setError] = useState("");
 
 
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const response = await api.get(
-                    "/fresh-products"
-                );
-                // console.log(response);
-                setProducts(
-                    response.data.products
-                );
-            }
-            catch (error) {
-                console.log(error);
-                setError(
-                    "Unable to load products"
-                );
-            }
-            finally {
-                setLoading(false);
-            }
-        };
-        fetchProducts();
+    const fetchProducts = async (params = {}) => {
+        try {
+            const response = await api.get("/fresh-products", { params });
+            // console.log(response);
+            setProducts(
+                response.data.products
+            );
+        }
+        catch (error) {
+            console.log(error);
+            setError(
+                "Unable to load products"
+            );
+        }
+        finally {
+            setLoading(false);
+        }
+    };
 
-    }, []);
+
+    // Initial load + refetch whenever a filter (category/location/sort) changes
+    useEffect(() => {
+        fetchProducts({
+            search,
+            category: selectedCategory,
+            city: location,
+            sort: sortBy
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedCategory, location, sortBy]);
+
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+        fetchProducts({
+            search,
+            category: selectedCategory,
+            city: location,
+            sort: sortBy
+        });
+    };
 
 
 
     return (
-        <div className="">
+        <div className="mb-5">
 
             {/* Hero Section , search bar and features */}
 
@@ -71,7 +89,8 @@ export default function Marketplace() {
                         <SearchIcon className="text-gray-500 ml-4 py-2" size={22} />
 
                         {/* Search */}
-                        <form className="flex justify-between w-full" onSubmit={(e) => e.preventDefault()}>
+
+                        <form className="flex justify-between w-full" onSubmit={handleSearch}>
                             <input
                                 type="text"
                                 value={search}
@@ -83,7 +102,6 @@ export default function Marketplace() {
                             <button type="submit" className="bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600">
                                 Search
                             </button>
-
                         </form>
 
 
@@ -210,18 +228,18 @@ export default function Marketplace() {
 
                 {/* Listings */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    { loading &&
+                    {loading &&
                         <p>
                             Loading products...
                         </p>
                     }
 
                     {error &&
-                    <p className="text-red-600">
-                        {error}
-                    </p>
+                        <p className="text-red-600">
+                            {error}
+                        </p>
                     }
-                    
+
 
                     {/* Card Design */}
                     {products.map((product) => (

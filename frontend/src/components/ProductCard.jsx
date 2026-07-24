@@ -4,7 +4,7 @@ export default function ProductCard({ product }) {
     const { images, productName, price, city, state, description } = product;
 
     return (
-        <div className="w-80 h-140 mt-5 border border-gray-300 rounded-lg  ml-5  flex flex-col justify-between hover:shadow-lg transition-shadow duration-300">
+        <div className="w-80 h-140 mt-5 border border-gray-300 rounded-lg  ml-5 flex flex-col justify-between hover:shadow-2xl transition-shadow shadow-green-700 duration-300 transition-transform duration-300 hover:scale-105">
 
             <img src={images[0].url} alt={productName} className="w-full min-h-60 object-cover rounded-t-lg" />
 
