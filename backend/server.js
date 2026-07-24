@@ -13,6 +13,7 @@ app.use(cookieParser()); // middleware
 //autentication route
 const authRoutes = require("./routes/authRoutes");
 const freshProductRoutes = require("./routes/freshRoutes");
+const wasteRoutes = require("./routes/wasteRoutes");
 
 
 // database connection
@@ -31,6 +32,8 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/fresh-products",freshProductRoutes);
+
+app.use("/api/waste",wasteRoutes);
 
 
 app.get("/",(req,res)=>{

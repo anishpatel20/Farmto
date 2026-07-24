@@ -23,7 +23,7 @@ exports.addProduct = async (req, res) => {
             for (const file of req.files) {
 
                 //uploading the images
-                const result = await uploadToCloudinary(file);
+                const result = await uploadToCloudinary(file,"farmcycle/products");
 
                 //after upload img then its return url
                 uploadedImages.push({
@@ -63,7 +63,7 @@ exports.addProduct = async (req, res) => {
 exports.getAllProducts = async (req, res) => {
     try {
 
-        console.log(req.query);
+        // console.log(req.query);
         const { search, category, city, sort } = req.query;
 
         // Default filter

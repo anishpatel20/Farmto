@@ -59,6 +59,10 @@ export default function Profile_Dropdown({image }) {
                 <Link to="/seller/my-products">
                 <Menuitem icon={FolderOpenIcon} text="My Produts" danger={false} />
                 </Link>
+
+                <Link to="/seller/my-waste-products">
+                <Menuitem icon={FolderOpenIcon} text="My Waste Produts" danger={false} />
+                </Link>
                 
                 {/* when user is logged in then only logout btn show */}
                 {user &&

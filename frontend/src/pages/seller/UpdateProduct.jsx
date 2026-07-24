@@ -165,12 +165,12 @@ export default function UpdateProduct() {
       setTimeout(() => {
         navigate("/seller/my-products");
       }, 1000);
+
     } catch (error) {
       console.log(error.response?.data || error.message);
       showToast("Unable to update product");
-    } 
-    finally 
-    {
+    }
+    finally {
       setSubmitting(false);
     }
   };
