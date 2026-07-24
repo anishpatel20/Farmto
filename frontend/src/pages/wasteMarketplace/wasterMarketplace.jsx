@@ -1,37 +1,76 @@
 import wasteMarket_bgi from '../../assets/wasteMarket_bgi.png';
 import { Link } from 'react-router-dom';
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { SearchIcon, UserIcon, TruckIcon, CircleDollarSignIcon, BoxesIcon } from "lucide-animated";
 
-import { categories } from "../../constants/categories";
+import { wasteCategories } from '../../constants/wastecategories';
 import { locations } from "../../constants/location";
 import { sortOptions } from "../../constants/sortOptions";
+import api from "../../api/axios";
 
 // import ProductCard from '../../components/ProductCard';
 import WasteProductCard from '../../components/wasteProductCard';
-
-
-// import rice_img from '../../assets/rice.png';
-import { wasteProducts } from "../../data/waste";
-
-
-// const product = {
-//     title: "Farm Fresh Tomatoes",
-//     description: "Fresh from farm",
-//     price: 28,
-//     city: "Nashik",
-//     state: "Maharashtra",
-//     image: rice_img,
-// };
 
 
 
 export default function WasteMarketplace() {
 
     const [search, setSearch] = useState("");
+    // suitableFor
+    const[suitableFor,setSuitableFor] = useState("All");
+
+
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [location, setLocation] = useState("All Locations");
     const [sortBy, setSortBy] = useState("Newest");
+
+     // Products from backend
+    const [wasteProducts, setwasteProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    const WasteProducts = async (params = {}) => {
+        try {
+            const response = await api.get("/waste", { params });
+            // console.log(response);
+            setwasteProducts(
+                response.data.wastes
+            );
+        }
+        catch (error) {
+            console.log(error);
+            setError(
+                "Unable to load products"
+            );
+        }
+        finally {
+            setLoading(false);
+        }
+    };
+
+
+    // Initial load + refetch whenever a filter (category/location/sort) changes
+    useEffect(() => {
+        WasteProducts({
+            search,
+            category: selectedCategory,
+            city: location,
+            sort: sortBy
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedCategory, location, sortBy]);
+
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+        WasteProducts({
+            search,
+            category: selectedCategory,
+            city: location,
+            sort: sortBy
+        });
+    };
+
 
     return (
         <div className="">
@@ -53,7 +92,7 @@ export default function WasteMarketplace() {
                         <SearchIcon className="text-gray-500 ml-4 py-2" size={22} />
 
                         {/* Search */}
-                        <form className="flex justify-between w-full" onSubmit={(e) => e.preventDefault()}>
+                        <form className="flex justify-between w-full" onSubmit={handleSearch}>
                             <input
                                 type="text"
                                 value={search}
@@ -126,9 +165,9 @@ export default function WasteMarketplace() {
                 {/* Filters */}
                 <div className="flex flex-row  gap-1 bg-green-100">
                     {/* filters by categories */}
-                    <div className=" flex ml-10 mt-5 items-center gap-4 overflow-x-auto w-full h-20 rounded-lg p-2 ">
+                    <div className=" flex ml-10 mt-5 items-center gap-4 overflow-x-auto scrollbar-hide w-full h-20 rounded-lg p-2 ">
                         {
-                            categories.map((category) => (
+                            wasteCategories.map((category) => (
                                 <button
                                     key={category}
                                     onClick={() => setSelectedCategory(category)}
@@ -140,12 +179,10 @@ export default function WasteMarketplace() {
                                 </button>
                             ))
                         }
-
                     </div>
 
                     {/* fliers by location and sort by date */}
                     <div className="flex gap-5 items-center mr-15">
-
                         {/* location */}
                         <div className="flex flex-col">
                             <label className="mb-1 ml-3 font-medium text-gray-700">Location</label>
@@ -155,7 +192,6 @@ export default function WasteMarketplace() {
                                 onChange={(e) => setLocation(e.target.value)}
                                 className="w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
                             >
-
                                 {
                                     locations.map((location) => (
                                         <option key={location} value={location}>
@@ -195,7 +231,7 @@ export default function WasteMarketplace() {
 
                     {/* Card Design */}
                     {wasteProducts.map((product) => (
-                        <Link key={product.id} to={`/product/waste/${product.id}`}>
+                        <Link key={product._id} to={`/waste/${product._id}`}>
                             <WasteProductCard product={product} />
                         </Link>
                     ))}

@@ -21,6 +21,8 @@ import About from './pages/About/about.jsx';
 import GetStart from './pages/Getstart/getStart.jsx';
 import MyProducts from "./pages/myproduct/myproduct.jsx";
 import UpdateProduct from './pages/seller/UpdateProduct.jsx';
+import UpdateWasteProduct from './pages/seller/UpdateWasteProduct.jsx';
+import MyWasteProducts from './pages/myproduct/myWasteProduct.jsx';
 
 import ScrollToTop from './components/ScrollToTop.jsx';
 
@@ -77,9 +79,28 @@ function App() {
             </PrivateRoute>
           } />
 
+          <Route path="/seller/update-waste-product/:id" element={
+            <PrivateRoute role="farmer">
+              <UpdateWasteProduct />
+            </PrivateRoute>
+          } />
+
           <Route
             path="/seller/my-products"
-            element={<MyProducts />}
+            element={
+            <PrivateRoute >
+              <MyProducts/>
+            </PrivateRoute>
+              }
+          />
+
+          <Route
+            path="/seller/my-waste-products"
+            element={
+              <PrivateRoute >
+                <MyWasteProducts/>
+            </PrivateRoute>
+             }
           />
 
 
@@ -87,7 +108,7 @@ function App() {
           <Route path="/getStart" element={<GetStart />} />
           <Route path="/about" element={<About />} />
           <Route path="/product/:id" element={<ProductDetail />} />
-          <Route path="/product/waste/:id" element={<WasteDetail />} />
+          <Route path="/waste/:id" element={<WasteDetail />} />
 
 
           <Route path="/auth/login" element={<Login />}></Route>

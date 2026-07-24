@@ -1,13 +1,13 @@
 const cloudinary = require("../config/cloudinary");
 
 
-const uploadToCloudinary = (file)=>{
+const uploadToCloudinary = (file,folder)=>{
 
     return new Promise((resolve,reject)=>{
 
         cloudinary.uploader.upload_stream(
             {
-                folder:"farmcycle/products"
+                folder:folder
             },
 
             (error,result)=>{

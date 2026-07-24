@@ -1,15 +1,15 @@
 import { MapPinIcon } from "lucide-animated";
-export default function WasteProductCard({ product }) {
+export default function ProductCard({ product }) {
     // console.log(product);
-    const { image, title, price, city, state, description } = product;
+    const { images, WasteName, price, city, state, description } = product;
 
     return (
-        <div className="w-80 h-140 mt-5 border border-gray-300 rounded-lg  ml-5  flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 transition-transform duration-300 hover:scale-105">
+        <div className="w-80 h-140 mt-5 mb-5 border border-gray-300 rounded-lg  ml-5 flex flex-col justify-between hover:shadow-2xl transition-shadow shadow-green-700 duration-300 transition-transform duration-300 hover:scale-105">
 
-            <img src={image} alt={title} className="w-full min-h-60 object-cover rounded-t-lg" />
+            <img src={images[0].url} alt={WasteName} className="w-full min-h-60 object-cover rounded-t-lg" />
 
             <div  className="p-4 flex flex-col justify-between h-full">
-                <h3 className="text-lg font-bold">{title}</h3>
+                <h3 className="text-lg font-bold">{WasteName}</h3>
                 
                 <div className="text-gray-600 overflow-y-auto ">{description}</div>
 

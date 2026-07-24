@@ -2,7 +2,9 @@ import { useForm } from "react-hook-form";
 import { PlusIcon, CloudUploadIcon, SendIcon, FlameIcon } from "lucide-animated";
 import { useState } from "react";
 import IconDetail from "../../components/icon_with_detail";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import api from "../../api/axios";
+import { useToast } from "../../context/ToastContext";
 import wasteToValue from "../../assets/waste_to_value.jpeg"
 
 
@@ -11,23 +13,24 @@ export default function AddWasteFeed() {
     const {
         register,
         handleSubmit,
+        reset,
         watch,
         setValue,
         control,
         formState: { errors },
     } = useForm({
         defaultValues: {
+            WasteName:"",
             wasteType: "",
             suitableFor: "",
             condition: "",
             quantity: "",
-            // moisture: "",
             collectionDate: "",
             description: "",
 
             price: "",
             minimumOrder: "",
-            negotiable: true,
+            priceType: "fixed",
             pickupOption: "pickup",
 
             state: "",
@@ -43,7 +46,12 @@ export default function AddWasteFeed() {
 
 
     const currentPickupOption = watch("pickupOption");
+
     const [images, setImages] = useState([]);
+    const [imageError, setImageError] = useState("");
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+    const { showToast } = useToast();
 
     const handleImageUpload = (e) => {
         const files = Array.from(e.target.files);
@@ -59,31 +67,74 @@ export default function AddWasteFeed() {
         }));
 
         setImages((prev) => [...prev, ...imageUrls]);
+        setImageError("");
     };
 
 
 
     const removeImage = (index) => {
-        const updatedImages = images.filter((_, i) => i !== index);
-        setImages(updatedImages);
+        URL.revokeObjectURL(images[index].preview);
+        setImages(images.filter((_, i) => i !== index));
     };
 
 
     const onSubmit = async (data) => {
+        setLoading(true);
 
-        // Add uploaded images
-        data.images = images.map((image) => image.file);
-
-        console.log(data);
-
-        reset();
-
-        // Clear uploaded images
-        setImages([]);
+        try {
+            const formData = new FormData();
 
 
-        // Later:
-        // Call your backend API here
+            formData.append("WasteName", data.WasteName);
+            formData.append("wasteType", data.wasteType);
+            formData.append("suitableFor", data.suitableFor);
+            formData.append("condition", data.condition);
+            formData.append("quantity", data.quantity);
+            formData.append("collectionDate", data.collectionDate);
+            formData.append("description", data.description);
+
+            formData.append("price", data.price);
+            formData.append("minimumOrder", data.minimumOrder);
+            formData.append("priceType", data.priceType);
+            formData.append("pickupOption", data.pickupOption);
+
+            formData.append("state", data.state);
+            formData.append("district", data.district);
+            formData.append("city", data.city);
+            formData.append("village", data.village);
+            formData.append("landmark", data.landmark);
+            formData.append("pincode", data.pincode);
+
+            images.forEach((image) => {
+                formData.append("images", image.file);
+            });
+
+            const response = await api.post(
+                "/waste",
+                formData,
+                {
+                    headers: {
+                        "Content-Type": "multipart/form-data"
+                    }
+                }
+            );
+
+            showToast("Waste listing added successfully");
+
+            reset();
+            setImages([]);
+            setImageError("");
+
+            setTimeout(() => {
+                navigate("/waste-marketplace");
+            }, 500);
+
+        } catch (error) {
+            console.log(error.response?.data || error.message);
+        }
+        finally {
+            setLoading(false);
+        }
     };
 
 
@@ -111,6 +162,28 @@ export default function AddWasteFeed() {
                         </div>
 
                         <div className="grid grid-cols-3 pt-5">
+                            
+                            <div >
+                                <label htmlFor="WasteName" className="block font-semibold">Waste Name</label>
+
+                                <input type="text"
+                                    name="WasteName" id="WasteName"
+                                    placeholder="e.g.,Paddy waste , cabbages leaves...."
+                                    {...register("WasteName", {
+                                        //  this are the validation instead of write outside we can written here
+                                        required: "WasteName is required",
+
+                                        minLength: {
+                                            value: 3,
+                                            message: "Minimum 3 characters"
+                                        }
+                                    })}
+
+
+                                    className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1" />
+                                <p className="mt-1 text-sm text-red-600">{errors.WasteName?.message}</p>
+                            </div>
+
                             <div>
                                 <label htmlFor="wasteType" className="block font-semibold">Waste Type</label>
 
@@ -159,7 +232,7 @@ export default function AddWasteFeed() {
                             </div>
 
 
-                            <div>
+                            <div className="mt-5">
                                 <label htmlFor="condition" className="block font-semibold">
                                     Condition
                                 </label>
@@ -367,7 +440,6 @@ export default function AddWasteFeed() {
                                         </div>
                                     </div>
 
-                                    {/* its like a radio btn , when user click its blink */}
                                     <div
                                         className={`h-5 w-5 rounded-full border-2 flex items-center justify-center ${currentPickupOption === "pickup"
                                             ? "border-green-600"
@@ -408,7 +480,6 @@ export default function AddWasteFeed() {
                                         </div>
                                     </div>
 
-                                    {/* its like a radio btn , when user click its blink */}
                                     <div
                                         className={`h-5 w-5 rounded-full border-2 flex items-center justify-center ${currentPickupOption === "delivery"
                                             ? "border-green-600"
@@ -600,6 +671,7 @@ export default function AddWasteFeed() {
                                     )}
                                 </div>
                             </div>
+                            <p className="mt-1 text-sm text-red-600">{imageError}</p>
                         </div>
 
                         <div className="mt-5 flex items-center justify-between">
@@ -620,9 +692,17 @@ export default function AddWasteFeed() {
                             </div>
 
                             <div>
-                                <button type="submit" className="h-10 w-50 bg-green-700 text-white rounded-lg flex items-center gap-2 justify-center hover:bg-green-800">
+                                <button
+                                    type="submit"
+                                    disabled={loading}
+                                    className={`h-10 w-50 rounded-lg flex items-center justify-center gap-2 text-white transition
+                                        ${loading
+                                            ? "bg-gray-400 cursor-not-allowed"
+                                            : "bg-green-700 hover:bg-green-800 cursor-pointer"
+                                        }`}
+                                >
                                     <SendIcon size={22} />
-                                    Publish Listing
+                                    {loading ? "Publishing..." : "Publish Listing"}
                                 </button>
                             </div>
                         </div>
