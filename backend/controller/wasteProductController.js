@@ -50,7 +50,7 @@ exports.getAllWaste = async (req, res) => {
     try {
         const {
             search,
-            category,
+            suitableFor,
             city,
             sort
         } = req.query;
@@ -67,10 +67,11 @@ exports.getAllWaste = async (req, res) => {
         }
 
         // Category filter
-        if (category && category !== "All") {
-            query.category = category;
+        if (suitableFor &&suitableFor !== "All"
+        ) {
+            query.suitableFor = suitableFor;
         }
-
+        
         // City Filter
         if (city && city !== "All Locations") {
             query.city = city;
