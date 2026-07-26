@@ -61,19 +61,24 @@ export default function Navbar() {
             </Link>
 
             <div>
-                <nav className="flex gap-10 items-center text-lg font-normal ml-80 ">
+                <nav className="flex gap-10 items-center justify-between text-lg font-normal ml-80 ">
                     <Link to="/"> Home  </Link>
                     {/* <ChevronDownIcon/>  */}
                     <Link to="/marketplace">MarketPlace </Link>
+                    
                     <Link to="/waste-marketplace"> Waster To Market</Link>
+
                     <Link to="/about">About Us</Link>
+
                     <Link to="/cart">
                         <CartIcon />
                     </Link>
 
-                    <Link to="/auth/login">
+                    {
+                        <Link to="/auth/login">
                         <button className="border-2 border-white w-22 rounded-lg hover:bg-green-500">Login <i className="fa-solid fa-arrow-right-to-bracket"></i> </button>
                     </Link>
+                    }
 
                     <Link to="/getStart">
                         <button className="border-2 border-black-500 w-30 rounded-lg">Get Started </button>
@@ -115,7 +120,6 @@ export default function Navbar() {
 
                     {/* <Link to="/contact">Contact</Link> */}
                 </nav>
-                {/* {console.log(showProfile)} */}
             </div>
         </nav>
     );

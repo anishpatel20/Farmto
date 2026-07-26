@@ -6,26 +6,50 @@ import { categories } from "../../constants/categories";
 import { locations } from "../../constants/location";
 import { sortOptions } from "../../constants/sortOptions";
 import ProductCard from '../../components/ProductCard';
+import { getWishlist } from "../../api/wishlistApi";
 
-// import rice_img from '../../assets/rice.png';
-// import { products } from "../../data/product";
 
 import api from "../../api/axios";
 
 
 
 
+
 export default function Marketplace() {
     const [search, setSearch] = useState("");
-
+    
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [location, setLocation] = useState("All Locations");
     const [sortBy, setSortBy] = useState("Newest");
-
+    
     // Products from backend
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    
+    //for check the current user , wishlist have which product in this we store the id
+    const [wishlistIds, setWishlistIds] = useState([]);
+
+
+    // add the current user wishlist , product id.
+    const loadWishlist = async () => {
+
+        try {
+            const response = await getWishlist();
+            const products = response.wishlist?.products || [];
+            const ids = products.map(
+                item => item._id
+            );
+            setWishlistIds(ids);
+        }
+        catch (error) {
+            console.log(error);
+        }
+    };
+
+    useEffect(() => {
+        loadWishlist();
+    }, []);
 
 
     const fetchProducts = async (params = {}) => {
@@ -244,7 +268,7 @@ export default function Marketplace() {
                     {/* Card Design */}
                     {products.map((product) => (
                         <Link key={product._id} to={`/product/${product._id}`}>
-                            <ProductCard product={product} />
+                            <ProductCard product={product} isWishlisted={wishlistIds.includes(product._id)} />
                         </Link>
                     ))}
 
