@@ -38,7 +38,11 @@ export default function Profile_Dropdown({image }) {
 
                 <Menuitem icon={UserIcon} text="My Profile" danger={false} />
                 <Menuitem icon={BoxIcon} text="My Order" danger={false} />
-                <Menuitem icon={HeartIcon} text="Wishlist" danger={false} />
+                
+                <Link to="/wishlist">
+                    <Menuitem icon={HeartIcon} text="Wishlist" danger={false} />
+                </Link>
+
                 <Menuitem icon={CartIcon} text="Cart" danger={false} />
 
                 <Link to="/seller">

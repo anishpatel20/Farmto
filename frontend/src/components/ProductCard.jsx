@@ -1,16 +1,73 @@
-import { MapPinIcon } from "lucide-animated";
-export default function ProductCard({ product }) {
+import { MapPinIcon, HeartIcon } from "lucide-animated";
+import { addToWishlist, removeFromWishlist } from "../api/wishlistApi";
+import { useToast } from "../context/ToastContext";
+import { useState, useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
+
+export default function ProductCard({ product, isWishlisted: initialWishlisted }) {
+    const { showToast } = useToast();
+    const { user } = useAuth();
+
     // console.log(product);
     const { images, productName, price, city, state, description } = product;
+    const [isWishlisted, setIsWishlisted] = useState(initialWishlisted);
 
+    useEffect(() => {
+        setIsWishlisted(initialWishlisted);
+    }, [initialWishlisted]);
+
+
+    const handleWishlist = async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        try {
+            if (isWishlisted) {
+
+                // remove wishlist
+                await removeFromWishlist(product._id);
+
+                setIsWishlisted(false);
+
+                showToast(
+                    "Removed from wishlist"
+                );
+            }
+
+            else {
+                // add wishlist
+                await addToWishlist(product._id);
+                setIsWishlisted(true);
+                showToast(
+                    "Added to wishlist ❤️"
+                );
+            }
+        }
+        catch (error) {
+            showToast(
+                error.response?.data?.message ||
+                "Something went wrong"
+            );
+        }
+
+    };
     return (
         <div className="w-80 h-140 mt-5 border border-gray-300 rounded-lg  ml-5 flex flex-col justify-between hover:shadow-2xl transition-shadow shadow-green-700 duration-300 transition-transform duration-300 hover:scale-105">
-
             <img src={images[0].url} alt={productName} className="w-full min-h-60 object-cover rounded-t-lg" />
 
-            <div  className="p-4 flex flex-col justify-between h-full">
+            {user && product && user._id !== product.owner._id && (
+                <button
+                    onClick={handleWishlist}
+                    className="absolute top-3 right-3 bg-white rounded-full p-2 shadow"
+                >
+                    <HeartIcon size={22} className={isWishlisted ? "fill-red-500 text-red-500" : "text-gray-600"} />
+                </button>
+            )};
+
+
+            <div className="p-4 flex flex-col justify-between h-full">
                 <h3 className="text-lg font-bold">{productName}</h3>
-                
+
                 <div className="text-gray-600 overflow-y-auto ">{description}</div>
 
                 {/* toFixed(2) use for , after point only two point show */}

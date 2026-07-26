@@ -23,6 +23,8 @@ import MyProducts from "./pages/myproduct/myproduct.jsx";
 import UpdateProduct from './pages/seller/UpdateProduct.jsx';
 import UpdateWasteProduct from './pages/seller/UpdateWasteProduct.jsx';
 import MyWasteProducts from './pages/myproduct/myWasteProduct.jsx';
+import Wishlist from './pages/wishlist.jsx/wishlist.jsx';
+
 
 import ScrollToTop from './components/ScrollToTop.jsx';
 
@@ -90,6 +92,15 @@ function App() {
             element={
             <PrivateRoute >
               <MyProducts/>
+            </PrivateRoute>
+              }
+          />
+
+          <Route
+            path="/wishlist"
+            element={
+            <PrivateRoute >
+              <Wishlist/>
             </PrivateRoute>
               }
           />
