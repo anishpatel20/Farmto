@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import Profile_Dropdown from '../components/profile_dropdown';
 import Logo from '../components/logo';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
 import photo from '../assets/photo.png'
 
@@ -16,6 +17,9 @@ export default function Navbar() {
     const [showProfile, setShowProfile] = useState(false);
     const profileRef = useRef(null);
     const { user, logout } = useAuth();
+    const { cartlength } = useCart();
+
+    
 
 
 
@@ -65,19 +69,22 @@ export default function Navbar() {
                     <Link to="/"> Home  </Link>
                     {/* <ChevronDownIcon/>  */}
                     <Link to="/marketplace">MarketPlace </Link>
-                    
+
                     <Link to="/waste-marketplace"> Waster To Market</Link>
 
                     <Link to="/about">About Us</Link>
 
                     <Link to="/cart">
-                        <CartIcon />
+                        <div className='flex'>
+                            <CartIcon />
+                                <sup className='text-lg font-bold text-green-400'>{cartlength}</sup>
+                        </div>
                     </Link>
 
                     {
                         <Link to="/auth/login">
-                        <button className="border-2 border-white w-22 rounded-lg hover:bg-green-500">Login <i className="fa-solid fa-arrow-right-to-bracket"></i> </button>
-                    </Link>
+                            <button className="border-2 border-white w-22 rounded-lg hover:bg-green-500">Login <i className="fa-solid fa-arrow-right-to-bracket"></i> </button>
+                        </Link>
                     }
 
                     <Link to="/getStart">
@@ -88,7 +95,7 @@ export default function Navbar() {
                     {/* Profile image , DropDown Menu */}
 
                     {/* when user is logged in then show profile img else , register btn  */}
-                    {user ?   
+                    {user ?
                         <div
                             className="relative"
                             ref={profileRef}>

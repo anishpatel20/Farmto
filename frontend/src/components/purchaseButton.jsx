@@ -1,9 +1,32 @@
-import { CartIcon,ZapIcon } from "lucide-animated";
+import { CartIcon, ZapIcon } from "lucide-animated";
+import { addToCart } from "../api/cartApi";
+import { useToast } from "../context/ToastContext";
+
+
+
 export default function PurchaseButton() {
+
+    const { showToast } = useToast();
+    const handleAddToCart = async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+            await addToCart(product._id, 1);
+            showToast("Product added to cart 🛒");
+        } catch (error) {
+            showToast(
+                error.response?.data?.message ||
+                "Failed to add product"
+            );
+        }
+    };
+
 
     return (
         <div className="flex gap-4 mt-10 mb-10">
-            <button className="
+            <button 
+            onClick={handleAddToCart}
+            className="
             flex justify-center items-center w-1/3 h-14 rounded-xl
                 text-white
                 font-semibold
@@ -11,7 +34,7 @@ export default function PurchaseButton() {
                 hover:bg-green-700 
                 transition-all
                 duration-300">
-                <CartIcon/>&nbsp;Add to Cart
+                <CartIcon />&nbsp;Add to Cart
             </button>
 
             <button className="
@@ -27,7 +50,7 @@ export default function PurchaseButton() {
                 shadow-lg
                 transition-all
                 duration-300">
-                    <ZapIcon/> Buy Now
+                <ZapIcon /> Buy Now
             </button>
         </div>
     );

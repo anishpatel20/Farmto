@@ -43,7 +43,9 @@ export default function Profile_Dropdown({image }) {
                     <Menuitem icon={HeartIcon} text="Wishlist" danger={false} />
                 </Link>
 
+                <Link to={"/cart"}>
                 <Menuitem icon={CartIcon} text="Cart" danger={false} />
+                </Link>
 
                 <Link to="/seller">
                     <div className="flex flex-cols justify-between items-center px-3 bg-green-100 text-green-500 border border-green-300 rounded-lg cursor-pointer border border-green-700">
