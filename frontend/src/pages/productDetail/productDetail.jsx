@@ -1,17 +1,23 @@
 import { useParams } from "react-router-dom";
 import ProductBages from "../../components/productBadges";
-import { MapPinIcon, CircleCheckIcon, SyringeIcon, AtomIcon, ShieldCheckIcon } from "lucide-animated";
+import { MapPinIcon, CircleCheckIcon, SyringeIcon, AtomIcon, ShieldCheckIcon, CartIcon, ZapIcon } from "lucide-animated";
 import QuantitySelector from "../../components/QuantitySelector";
 import PurchaseButton from "../../components/purchaseButton";
 import { useState, useEffect } from "react";
 import api from "../../api/axios";
 import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
+import { useCart } from "../../context/CartContext";
 
 
 
 export default function ProductDetail() {
     const { id } = useParams();
     const { user } = useAuth();
+    const { showToast } = useToast();
+    const {addToCart} = useCart();
+
+    
 
     // Products from backens
     const [product, setProduct] = useState(null);
@@ -47,6 +53,21 @@ export default function ProductDetail() {
     }, []);
 
     // console.log(user._id);
+
+    const handleAddToCart = async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+            await addToCart(product._id, quantity);
+            showToast("Product added to cart 🛒");
+        } catch (error) {
+            showToast(
+                error.response?.data?.message ||
+                "Failed to add product"
+            );
+        }
+    };
+
 
 
 
@@ -124,7 +145,19 @@ export default function ProductDetail() {
                             setQuantity={setQuantity}
                         />
 
-                        <PurchaseButton />
+                        <div className="flex gap-4 mt-10 mb-10">
+                            <button
+                                onClick={handleAddToCart}
+                                className="flex justify-center items-center w-1/3 h-14 rounded-xl text-white font-semibold bg-green-600 hover:bg-green-700 transition-all duration-300">
+                                <CartIcon />&nbsp;Add to Cart
+                            </button>
+
+                            <button className="flex items-center justify-center gap-2 w-1/3 h-14 rounded-xl border-2 border-green-600 font-semibold text-green-700 hover:bg-green-50 shadow-lg transition-all duration-300">
+                                <ZapIcon /> Buy Now
+                            </button>
+                        </div>
+
+
                     </>
                 )}
             </div>

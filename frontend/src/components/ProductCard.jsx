@@ -3,10 +3,12 @@ import { addToWishlist, removeFromWishlist } from "../api/wishlistApi";
 import { useToast } from "../context/ToastContext";
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 
 export default function ProductCard({ product, isWishlisted: initialWishlisted }) {
     const { showToast } = useToast();
     const { user } = useAuth();
+    const { addToCart } = useCart();
 
     // console.log(product);
     const { images, productName, price, city, state, description } = product;
@@ -51,6 +53,22 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
         }
 
     };
+
+
+    const handleAddToCart = async () => {
+        
+        try {
+            await addToCart(product._id, product.minimumOrder);
+            showToast("Product added to cart 🛒");
+        }
+        catch (error) {
+            showToast(
+                error.response?.data?.message ||
+                "Failed to add product"
+            );
+        }
+    };
+
     return (
         <div className="w-80 h-140 mt-5 border border-gray-300 rounded-lg  ml-5 flex flex-col justify-between hover:shadow-2xl transition-shadow shadow-green-700 duration-300 transition-transform duration-300 hover:scale-105">
             <img src={images[0].url} alt={productName} className="w-full min-h-60 object-cover rounded-t-lg" />
@@ -81,12 +99,25 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
                     <span>{city}, {state}</span>
                 </div>
 
+
                 <div className="p-2">
-                    <button type="button" className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5">
+                    <button type="button" onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (!user) {
+                            showToast("Please login first");
+                        } else if (user._id === product.owner._id) {
+                            showToast("Owner of this product is you!!!");
+                        } else {
+                            handleAddToCart();
+                        }
+                    }} className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5">
                         🛒Add to Cart
                     </button>
-
                 </div>
+
+
+
             </div>
         </div>
     );

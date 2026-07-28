@@ -15,6 +15,8 @@ const authRoutes = require("./routes/authRoutes");
 const freshProductRoutes = require("./routes/freshRoutes");
 const wasteRoutes = require("./routes/wasteRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
+const cartRoutes = require("./routes/cartRoutes");
+
 
 
 
@@ -36,6 +38,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/fresh-products",freshProductRoutes);
 app.use("/api/waste",wasteRoutes);
 app.use("/api/wishlist",wishlistRoutes);
+app.use("/api/cart", cartRoutes);
 
 
 app.get("/",(req,res)=>{
