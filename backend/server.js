@@ -16,6 +16,7 @@ const freshProductRoutes = require("./routes/freshRoutes");
 const wasteRoutes = require("./routes/wasteRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
 const cartRoutes = require("./routes/cartRoutes");
+const errorMiddleware = require("./middleware/errorMiddleware");
 
 
 
@@ -39,6 +40,9 @@ app.use("/api/fresh-products",freshProductRoutes);
 app.use("/api/waste",wasteRoutes);
 app.use("/api/wishlist",wishlistRoutes);
 app.use("/api/cart", cartRoutes);
+
+//Error Handling middleware
+app.use(errorMiddleware);
 
 
 app.get("/",(req,res)=>{
