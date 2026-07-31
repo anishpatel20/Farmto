@@ -19,11 +19,8 @@ const cartRoutes = require("./routes/cartRoutes");
 const errorMiddleware = require("./middleware/errorMiddleware");
 
 
-
-
 // database connection
 connectDB();
-
 
 // middleware
 app.use(cors({
