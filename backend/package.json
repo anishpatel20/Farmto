@@ -1,4 +1,12 @@
 {
+  "name": "farmto-backend",
+  "version": "1.0.0",
+  "description": "FarmTo Backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
