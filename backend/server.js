@@ -28,7 +28,7 @@ connectDB();
 // middleware
 app.use(cors({
     origin: ["http://localhost:5173",
-        "https://farmto-osef-anishpatel5002-8893s-projects.vercel.app/"
+        "https://farmto-osef-anishpatel5002-8893s-projects.vercel.app"
     ],
     credentials: true,
 }));
