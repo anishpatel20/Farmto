@@ -7,5 +7,4 @@ const asyncHandler = (fn) => {
             .catch(next);
     };
 };
-
 module.exports = asyncHandler;

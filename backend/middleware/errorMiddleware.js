@@ -6,6 +6,12 @@ const errorMiddleware = (err, req, res, next) => {
     // If message doesn't exist, use a generic message
     const message = err.message || "Internal Server Error";
 
+    // Invalid MongoDB ObjectId
+    if (err.name === "CastError") {
+        statusCode = 400;
+        message = "Invalid resource ID";
+    }
+
     res.status(statusCode).json({
         success: false,
         message,
