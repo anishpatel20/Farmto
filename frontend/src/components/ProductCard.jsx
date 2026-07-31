@@ -27,7 +27,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
             if (isWishlisted) {
 
                 // remove wishlist
-                await removeFromWishlist(product._id);
+                await removeFromWishlist(product?._id);
 
                 setIsWishlisted(false);
 
@@ -38,7 +38,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
 
             else {
                 // add wishlist
-                await addToWishlist(product._id);
+                await addToWishlist(product?._id);
                 setIsWishlisted(true);
                 showToast(
                     "Added to wishlist ❤️"
@@ -58,7 +58,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
     const handleAddToCart = async () => {
         
         try {
-            await addToCart(product._id, product.minimumOrder);
+            await addToCart(product?._id, product.minimumOrder);
             showToast("Product added to cart 🛒");
         }
         catch (error) {
@@ -73,7 +73,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
         <div className="w-80 h-140 mt-5 border border-gray-300 rounded-lg  ml-5 flex flex-col justify-between hover:shadow-2xl transition-shadow shadow-green-700 duration-300 transition-transform duration-300 hover:scale-105">
             <img src={images[0].url} alt={productName} className="w-full min-h-60 object-cover rounded-t-lg" />
 
-            {user && product && user._id !== product.owner._id && (
+            {user && product && user?._id !== product?.owner?._id && (
                 <button
                     onClick={handleWishlist}
                     className="absolute top-3 right-3 bg-white rounded-full p-2 shadow"
@@ -85,7 +85,6 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
 
             <div className="p-4 flex flex-col justify-between h-full">
                 <h3 className="text-lg font-bold">{productName}</h3>
-
                 <div className="text-gray-600 overflow-y-auto ">{description}</div>
 
                 {/* toFixed(2) use for , after point only two point show */}
@@ -106,7 +105,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
                         e.stopPropagation();
                         if (!user) {
                             showToast("Please login first");
-                        } else if (user._id === product.owner._id) {
+                        } else if (user?._id === product?.owner._id) {
                             showToast("Owner of this product is you!!!");
                         } else {
                             handleAddToCart();

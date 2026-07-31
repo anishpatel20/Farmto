@@ -1,13 +1,14 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs"); // password encryption
 const { registerSchema, loginSchema } = require("../validation/dataValidation");
+const asyncHandler = require("../utils/errorHandling/asyncHandler");
 
 
 //JWT authentication
 const generateToken = require("../utils/generateToken");
 
 //Registration api
-module.exports.registerUser = async (req, res) => {
+module.exports.registerUser =  async (req, res) => {
     try {
 
         // using joi we can check whether some values are missing or not;
@@ -36,7 +37,7 @@ module.exports.registerUser = async (req, res) => {
 
         //create new user
         const newUser = await User.create({
-            fullName,    // i required to write this because in the mongodb we can store the key as camelCase
+            fullName,    // i required to write this because in the mongodb we can store the key in camelCase
             email,
             password: hashedPassword,
             role,
@@ -90,7 +91,7 @@ module.exports.loginUser = async (req, res) => {
         if (!user) {
             return res.status(400).json({
                 success: false,
-                message: "Email already exists",
+                message: "Email is not exists",
             });
         }
 
@@ -107,8 +108,6 @@ module.exports.loginUser = async (req, res) => {
 
         // Generate JWT
         const token = generateToken(user._id);
-
-
 
         res.cookie("token", token, {
             httpOnly: true,
@@ -155,7 +154,7 @@ module.exports.logoutUser = (req, res) => {
 
 
 
-//test
+//owner detail send to frontend
 module.exports.getMe = async (req, res) => {
     res.status(200).json({
         user: req.user,

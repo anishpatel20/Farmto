@@ -65,7 +65,7 @@ export default function Navbar() {
             </Link>
 
             <div>
-                <nav className="flex gap-10 items-center justify-between text-lg font-normal ml-80 ">
+                <nav className="flex gap-8 items-center justify-between text-lg font-normal ml-80 ">
                     <Link to="/"> Home  </Link>
                     {/* <ChevronDownIcon/>  */}
                     <Link to="/marketplace">MarketPlace </Link>
