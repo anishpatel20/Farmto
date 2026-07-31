@@ -5,7 +5,6 @@ import seller from "../../assets/farmer.jpeg";
 import plant_hand from "../../assets/plant_hand.jpeg";
 import IconDetail from "../../components/icon_with_detail";
 import { HeartIcon, ShieldCheckIcon, HandCoinsIcon, CircleCheckIcon, ArrowRightIcon,UserCheckIcon,FlameIcon ,BrainIcon, UsersIcon,SparklesIcon  } from "lucide-animated";
-import { Users } from "lucide-react";
 
 export default function About() {
     return (
