@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { loginSchema } from "../../../Validation/loginSchema";
+import { loginSchema } from "../../../validation/loginSchema";
 import api from "../../../api/axios";
 
 //now login funtion is written into context/AuthContext.jsc 
