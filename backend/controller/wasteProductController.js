@@ -3,333 +3,251 @@ const WasteProduct = require("../models/WasteProduct");
 
 const uploadToCloudinary = require("../utils/cloudinaryUpload");
 const cloudinary = require("../config/cloudinary");
+const asyncHandler = require("../utils/errorHandling/asyncHandler");
+const ApiError = require("../utils/errorHandling/ApiError");
 
-exports.addWaste = async (req, res) => {
-
-    try {
-        const uploadedImages = [];
-        // Upload images to Cloudinary
-        if (req.files && req.files.length > 0) {
-            for (const file of req.files) {
-                const result = await uploadToCloudinary(file, "farmcycle/waste");
-                uploadedImages.push({
-                    url: result.secure_url,
-                    filename: result.public_id
-                });
-            }
+exports.addWaste = asyncHandler(async (req, res) => {
+    const uploadedImages = [];
+    // Upload images to Cloudinary
+    if (req.files && req.files.length > 0) {
+        for (const file of req.files) {
+            const result = await uploadToCloudinary(file, "farmcycle/waste");
+            uploadedImages.push({
+                url: result.secure_url,
+                filename: result.public_id
+            });
         }
-
-        const wasteData = req.body;
-        const waste = await WasteProduct.create({
-            ...wasteData,
-            owner: req.user._id,
-            images: uploadedImages
-        });
-
-        res.status(201).json({
-            success: true,
-            message: "Waste product added successfully",
-            waste
-        });
     }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-};
+
+    const wasteData = req.body;
+    const waste = await WasteProduct.create({
+        ...wasteData,
+        owner: req.user._id,
+        images: uploadedImages
+    });
+
+    res.status(201).json({
+        success: true,
+        message: "Waste product added successfully",
+        waste
+    });
+});
 
 
 
 // GET ALL WASTE
 // Search + Filter + Sort
-exports.getAllWaste = async (req, res) => {
+exports.getAllWaste = asyncHandler(async (req, res) => {
+    const {
+        search,
+        suitableFor,
+        city,
+        sort
+    } = req.query;
 
-    try {
-        const {
-            search,
-            suitableFor,
-            city,
-            sort
-        } = req.query;
+    let query = {
+        status: "Available"
+    };
 
-        let query = {
-            status: "Available"
+    // Search
+    if (search) {
+        query.$text = {
+            $search: search
+        };
+    }
+
+    // Category filter
+    if (suitableFor &&suitableFor !== "All"
+    ) {
+        query.suitableFor = suitableFor;
+    }
+    
+    // City Filter
+    if (city && city !== "All Locations") {
+        query.city = city;
+    }
+
+    let sortQuery = {
+        createdAt: -1
+    };
+
+    if (sort === "Price: Low to High") {
+        sortQuery = {
+            price: 1
+        };
+    }
+
+    else if (sort === "Price: High to Low") {
+        sortQuery = {
+            price: -1
+        };
+    }
+
+    else if (sort === "Oldest") {
+
+        sortQuery = {
+            createdAt: 1
         };
 
-        // Search
-        if (search) {
-            query.$text = {
-                $search: search
-            };
-        }
+    }
 
-        // Category filter
-        if (suitableFor &&suitableFor !== "All"
-        ) {
-            query.suitableFor = suitableFor;
-        }
-        
-        // City Filter
-        if (city && city !== "All Locations") {
-            query.city = city;
-        }
-
-        let sortQuery = {
-            createdAt: -1
-        };
-
-        if (sort === "Price: Low to High") {
-            sortQuery = {
-                price: 1
-            };
-        }
-
-        else if (sort === "Price: High to Low") {
-            sortQuery = {
-                price: -1
-            };
-        }
-
-        else if (sort === "Oldest") {
-
-            sortQuery = {
-                createdAt: 1
-            };
-
-        }
-
-        const wastes = await WasteProduct.find(
-            query,
-            search ? { score: { $meta: "textScore" } } : {}
+    const wastes = await WasteProduct.find(
+        query,
+        search ? { score: { $meta: "textScore" } } : {}
+    )
+        .populate(
+            "owner",
+            "fullName email"
         )
-            .populate(
-                "owner",
-                "fullName email"
-            )
-            .sort(sortQuery);
+        .sort(sortQuery);
 
-        res.status(200).json({
-            success: true,
-            count: wastes.length,
-            wastes
-        });
-    }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-};
+    res.status(200).json({
+        success: true,
+        count: wastes.length,
+        wastes
+    });
+});
 
 // GET SINGLE WASTE
-exports.getSingleWaste = async (req, res) => {
+exports.getSingleWaste = asyncHandler(async (req, res) => {
+    const { id } = req.params;
 
-    try {
-        const { id } = req.params;
-
-        const waste = await WasteProduct.findById(id)
-            .populate(
-                "owner",
-                "fullName email"
-            );
+    const waste = await WasteProduct.findById(id)
+        .populate(
+            "owner",
+            "fullName email"
+        );
 
 
-        if (!waste) {
-            return res.status(404).json({
-                success: false,
-                message: "Waste not found"
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            waste
-        });
-    }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
+    if (!waste) {
+        throw new ApiError(404, "Waste not found");
     }
 
-};
+    res.status(200).json({
+        success: true,
+        waste
+    });
+});
 
 
 // GET MY WASTE PRODUCTS
-exports.getMyWastes = async (req, res) => {
-    try {
-        const wastes = await WasteProduct.find({
-            owner: req.user._id
-        })
-            .sort({
-                createdAt: -1
-            });
-        res.status(200).json({
-            success: true,
-            count: wastes.length,
-            wastes
+exports.getMyWastes = asyncHandler(async (req, res) => {
+    const wastes = await WasteProduct.find({
+        owner: req.user._id
+    })
+        .sort({
+            createdAt: -1
         });
-    }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-};
+    res.status(200).json({
+        success: true,
+        count: wastes.length,
+        wastes
+    });
+});
 
 // DELETE WASTE
-exports.deleteWaste = async (req, res) => {
-    try {
-        const { id } = req.params;
-        const waste = await WasteProduct.findById(id);
-        if (!waste) {
-            return res.status(404).json({
-                success: false,
-                message: "Waste not found"
-            });
-        }
-
-        // Ownership check
-        if (waste.owner.toString() !== req.user._id.toString()) {
-            return res.status(403).json({
-                success: false,
-                message: "You are not allowed to delete this waste"
-            });
-        }
-
-        // Delete Cloudinary Images
-        for (const image of waste.images) {
-            await cloudinary.uploader.destroy(
-                image.filename
-            );
-        }
-        await WasteProduct.findByIdAndDelete(id);
-        res.status(200).json({
-            success: true,
-            message: "Waste deleted successfully"
-        });
+exports.deleteWaste = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const waste = await WasteProduct.findById(id);
+    if (!waste) {
+        throw new ApiError(404, "Waste not found");
     }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
+
+    // Ownership check
+    if (waste.owner.toString() !== req.user._id.toString()) {
+        throw new ApiError(403, "You are not allowed to delete this waste");
     }
-};
+
+    // Delete Cloudinary Images
+    for (const image of waste.images) {
+        await cloudinary.uploader.destroy(
+            image.filename
+        );
+    }
+    await WasteProduct.findByIdAndDelete(id);
+    res.status(200).json({
+        success: true,
+        message: "Waste deleted successfully"
+    });
+});
 
 // UPDATE WASTE
-exports.updateWaste = async (req, res) => {
+exports.updateWaste = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const waste = await WasteProduct.findById(id);
 
-    try {
-        const { id } = req.params;
-        const waste = await WasteProduct.findById(id);
+    if (!waste) {
+        throw new ApiError(404, "Waste not found");
+    }
 
-        if (!waste) {
-            return res.status(404).json({
-                success: false,
-                message: "Waste not found"
-            });
-        }
+    // Ownership check
+    if (waste.owner.toString() !== req.user._id.toString()) {
+        throw new ApiError(403, "You are not allowed to update this waste");
+    }
 
-        // Ownership check
-        if (waste.owner.toString() !== req.user._id.toString()) {
+    const updatedData = {
+        ...req.body
+    };
 
-            return res.status(403).json({
-                success: false,
-                message: "You are not allowed to update this waste"
-            });
-        }
-
-        const updatedData = {
-            ...req.body
-        };
-
-        // Existing images kept from frontend
-        let keptImages = waste.images;
-        if (req.body.existingImages) {
-            try {
-                keptImages = JSON.parse(
-                    req.body.existingImages
-                );
-            }
-            catch (error) {
-                return res.status(400).json({
-                    success: false,
-                    message: "Invalid existingImages format"
-                });
-            }
-        }
-
-        // Find removed images
-        const keptFilenames = new Set(
-            keptImages.map(
-                img => img.filename
-            )
-        );
-
-        const removedImages = waste.images.filter(img => !keptFilenames.has(img.filename));
-
-        for (const image of removedImages) {
-            await cloudinary.uploader.destroy(
-                image.filename
+    // Existing images kept from frontend
+    let keptImages = waste.images;
+    if (req.body.existingImages) {
+        try {
+            keptImages = JSON.parse(
+                req.body.existingImages
             );
         }
-
-        // Upload new images
-        let uploadedImages = [];
-
-        if (req.files && req.files.length > 0) {
-            for (const file of req.files) {
-                const result = await uploadToCloudinary(file);
-                uploadedImages.push({
-                    url: result.secure_url,
-                    filename: result.public_id
-                });
-            }
+        catch (error) {
+            throw new ApiError(400, "Invalid existingImages format");
         }
+    }
 
-        updatedData.images = [
-            ...keptImages,
-            ...uploadedImages
-        ];
+    // Find removed images
+    const keptFilenames = new Set(
+        keptImages.map(
+            img => img.filename
+        )
+    );
 
-        delete updatedData.existingImages;
+    const removedImages = waste.images.filter(img => !keptFilenames.has(img.filename));
 
-        const updatedWaste = await WasteProduct.findByIdAndUpdate(
-            id,
-            updatedData,
-            {
-                new: true
-            }
+    for (const image of removedImages) {
+        await cloudinary.uploader.destroy(
+            image.filename
         );
-
-        res.status(200).json({
-            success: true,
-            message: "Waste updated successfully",
-            waste: updatedWaste
-        });
     }
-    catch (error) {
-        console.log(error);
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
+
+    // Upload new images
+    let uploadedImages = [];
+
+    if (req.files && req.files.length > 0) {
+        for (const file of req.files) {
+            const result = await uploadToCloudinary(file);
+            uploadedImages.push({
+                url: result.secure_url,
+                filename: result.public_id
+            });
+        }
     }
-};
 
+    updatedData.images = [
+        ...keptImages,
+        ...uploadedImages
+    ];
 
+    delete updatedData.existingImages;
 
+    const updatedWaste = await WasteProduct.findByIdAndUpdate(
+        id,
+        updatedData,
+        {
+            new: true
+        }
+    );
 
-
-
+    res.status(200).json({
+        success: true,
+        message: "Waste updated successfully",
+        waste: updatedWaste
+    });
+});
