@@ -12,6 +12,7 @@ class ErrorBoundary extends React.Component {
         };
     }
 
+    // when error come react automatically call this fun , then it return hasError:true 
     static getDerivedStateFromError(error) {
         return {
             hasError: true,
@@ -19,6 +20,7 @@ class ErrorBoundary extends React.Component {
         };
     }
 
+    // getDerivedStateFromError after this react all this function componentDidCatch
     componentDidCatch(error, errorInfo) {
         console.error("React Error Boundary");
         console.error(error);
@@ -44,11 +46,8 @@ class ErrorBoundary extends React.Component {
         if (this.state.hasError) {
             return (
                 <div className="min-h-screen bg-gradient-to-br from-green-50 to-white flex items-center justify-center px-6">
-
                     <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-10">
-
                         <div className="text-center">
-
                             <div className="text-6xl">
                                 ⚠️
                             </div>
@@ -83,6 +82,7 @@ class ErrorBoundary extends React.Component {
 
                         </div>
 
+                        this run when we run command: npm run dev . developement set so we can see the error which error is coming 
                         {import.meta.env.DEV && (
                             <div className="mt-10">
 

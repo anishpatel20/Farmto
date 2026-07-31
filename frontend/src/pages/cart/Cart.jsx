@@ -13,21 +13,17 @@ export default function Cart() {
     const { removeItem, updateQuantity, subtotal, deliveryFee, tax, total } = useCart();
 
 
-
-
-
     useEffect(() => {
         loadCart();
     }, [removeItem, updateQuantity]);
+
 
     const loadCart = async () => {
         try {
             const response = await getCart();
             setCart(response.cart?.items || []);
         } catch (error) {
-
             console.log(error);
-
         } finally {
             setLoading(false);
         }
