@@ -19,7 +19,7 @@ export default function Navbar() {
     const { user, logout } = useAuth();
     const { cartlength } = useCart();
 
-    
+
 
 
 
@@ -77,7 +77,7 @@ export default function Navbar() {
                     <Link to="/cart">
                         <div className='flex'>
                             <CartIcon />
-                                <sup className='text-lg font-bold text-green-400'>{cartlength}</sup>
+                            <sup className='text-lg font-bold text-green-400'>{cartlength}</sup>
                         </div>
                     </Link>
 

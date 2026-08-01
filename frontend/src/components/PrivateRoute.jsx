@@ -28,6 +28,10 @@ const PrivateRoute = ({ children, role }) => {
 
 
     if (!user) {
+        showToast(
+                "Do login first",
+                "error"
+            );
         return <Navigate to="/auth/login" />;
     }
 
@@ -39,6 +43,7 @@ const PrivateRoute = ({ children, role }) => {
     //          }
 
     //         "farmer" !== "farmer"  
+    
 
     if (role && user.role !== role) {
         return <Navigate to="/" />;

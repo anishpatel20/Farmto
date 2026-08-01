@@ -22,7 +22,8 @@ export default function Cart() {
         try {
             const response = await getCart();
             setCart(response.cart?.items || []);
-        } catch (error) {
+        } 
+        catch (error) {
             console.log(error);
         } finally {
             setLoading(false);
@@ -203,44 +204,5 @@ export default function Cart() {
             </div>
         </div>
     );
-
-
-
-    // return (
-
-    //     <div className="max-w-6xl mx-auto p-6">
-    //         <h1 className="text-3xl font-bold mb-6">
-    //             My Cart 🛒
-    //         </h1>
-
-    //         {cart.length === 0 ? (<p>Your cart is empty.</p>)
-    //             : (cart.map((item) => (
-    //                         <div key={item.product._id} className=" border rounded-xl p-4 mb-4 flex gap-4 items-center">
-    //                             <img src={item.product.images?.[0]?.url} alt={item.product.productName} className="w-28 h-28 rounded-lg object-cover"/>
-
-    //                             <div className="flex-1">
-    //                                 <h2 className="font-bold text-xl">
-    //                                     {item.product.productName}
-    //                                 </h2>
-
-    //                                 <p>
-    //                                     ₹{item.product.price}
-    //                                 </p>
-
-    //                                 <p>
-    //                                     Quantity: {item.quantity}
-    //                                 </p>
-
-    //                             </div>
-
-    //                         </div>
-
-    //                     ))
-    //                 )
-    //         }
-
-    //     </div>
-
-    // );
 
 }
