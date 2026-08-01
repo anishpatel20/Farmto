@@ -4,10 +4,12 @@ import { getCart } from "../../api/cartApi";
 import { Link } from "react-router-dom";
 import QuantitySelector from "../../components/QuantitySelector";
 import { useCart } from "../../context/CartContext";
+import { useAuth } from "../../context/AuthContext";
 
 
 export default function Cart() {
 
+    const { user } = useAuth();
     const [cart, setCart] = useState([]);
     const [loading, setLoading] = useState(true);
     const { removeItem, updateQuantity, subtotal, deliveryFee, tax, total } = useCart();
@@ -15,7 +17,7 @@ export default function Cart() {
 
     useEffect(() => {
         loadCart();
-    }, [removeItem, updateQuantity]);
+    }, [removeItem, updateQuantity,user]);
 
 
     const loadCart = async () => {
@@ -25,13 +27,14 @@ export default function Cart() {
         } 
         catch (error) {
             console.log(error);
+            setCart([]);
         } finally {
             setLoading(false);
         }
     };
 
     if (loading) {
-        return <h1 className="p-10">Loading...</h1>;
+        return <h1 className="p-10 flex justify-center items-center text-3xl font-bold">Loading...</h1>;
     }
 
 

@@ -7,7 +7,9 @@ import Logo from '../components/logo';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
-import photo from '../assets/photo.png'
+// import photo from '../assets/photo.png'
+
+import defaultImage from '../assets/user_default.avif'
 
 
 export default function Navbar() {
@@ -18,9 +20,6 @@ export default function Navbar() {
     const profileRef = useRef(null);
     const { user, logout } = useAuth();
     const { cartlength } = useCart();
-
-
-
 
 
 
@@ -51,13 +50,7 @@ export default function Navbar() {
 
 
     return (
-        <nav className="
-            fixed top-0 left-0 right-0 z-50
-            h-20 w-100%  
-            text-white
-            flex place-items-center 
-            nav-bar 
-            bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950"
+        <nav className=" fixed top-0 left-0 right-0 z-50 h-20 w-100% text-white flex place-items-center nav-bar bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950"
             style={{ boxShadow: "5px 5px 12px black" }}>
 
             <Link to="/">
@@ -77,14 +70,30 @@ export default function Navbar() {
                     <Link to="/cart">
                         <div className='flex'>
                             <CartIcon />
-                            <sup className='text-lg font-bold text-green-400'>{cartlength}</sup>
+                            {user ?
+                                (<sup className='text-lg font-bold text-green-400'>
+                                    {cartlength}
+                                </sup>) 
+                                :
+                                (<sup className='text-lg font-bold text-green-400'>
+                                    0
+                                </sup>)
+                            }
                         </div>
                     </Link>
+                    
 
-                    {
-                        <Link to="/auth/login">
+                    {user ? (
+                        <button
+                            disabled
+                            className="border-2 border-gray-500 text-gray-400 w-22 rounded-lg cursor-not-allowed opacity-70"
+                        >
+                            Login
+                        </button>
+                    ) :
+                        (<Link to="/auth/login">
                             <button className="border-2 border-white w-22 rounded-lg hover:bg-green-500">Login <i className="fa-solid fa-arrow-right-to-bracket"></i> </button>
-                        </Link>
+                        </Link>)
                     }
 
                     <Link to="/getStart">
@@ -109,12 +118,12 @@ export default function Navbar() {
                                 className="rounded-full p-0 border-0 bg-transparent "
                             >
                                 <img
-                                    src={photo}
+                                    src={user.profileImage?.url || defaultImage}
                                     alt="Profile"
                                     className="h-13 w-13 object-cover border-2 border-green-400 rounded-[50%] cursor-pointer hover:scale-105 transition"
                                 />
                             </button>
-                            {(showProfile && <Profile_Dropdown image={photo} />)}
+                            {(showProfile && <Profile_Dropdown image={user.profileImage?.url || defaultImage} />)}
                         </div>
                         : (
                             <Link to={"/auth/register"}>

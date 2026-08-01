@@ -1,15 +1,13 @@
 import Menuitem from "./Menuitems";
 import { Link, useNavigate } from 'react-router-dom';
-
 import { useAuth } from "../context/AuthContext";// for LogOUt 
+import { UserIcon, HeartIcon, BoxIcon, CartIcon, IndianRupeeIcon, RocketIcon, SettingsIcon, LogoutIcon, FolderOpenIcon } from "lucide-animated";
 
-import { UserIcon, HeartIcon, BoxIcon, CartIcon, IndianRupeeIcon, RocketIcon, SettingsIcon, LogoutIcon ,FolderOpenIcon} from "lucide-animated";
-
-export default function Profile_Dropdown({image }) {
+export default function Profile_Dropdown({ image }) {
 
     const navigate = useNavigate();
 
-    const { logout,user} = useAuth();
+    const { logout, user } = useAuth();
     const displayName = user?.fullName || "Guest";
     const role = user?.role || "Guest";
 
@@ -36,15 +34,18 @@ export default function Profile_Dropdown({image }) {
 
                 </div>
 
-                <Menuitem icon={UserIcon} text="My Profile" danger={false} />
+                <Link to="/profile">
+                    <Menuitem icon={UserIcon} text="My Profile" danger={false} />
+                </Link>
+
                 <Menuitem icon={BoxIcon} text="My Order" danger={false} />
-                
+
                 <Link to="/wishlist">
                     <Menuitem icon={HeartIcon} text="Wishlist" danger={false} />
                 </Link>
 
                 <Link to={"/cart"}>
-                <Menuitem icon={CartIcon} text="Cart" danger={false} />
+                    <Menuitem icon={CartIcon} text="Cart" danger={false} />
                 </Link>
 
                 <Link to="/seller">
@@ -63,16 +64,16 @@ export default function Profile_Dropdown({image }) {
                 </Link>
 
                 <Link to="/seller/my-products">
-                <Menuitem icon={FolderOpenIcon} text="My Produts" danger={false} />
+                    <Menuitem icon={FolderOpenIcon} text="My Produts" danger={false} />
                 </Link>
 
                 <Link to="/seller/my-waste-products">
-                <Menuitem icon={FolderOpenIcon} text="My Waste Produts" danger={false} />
+                    <Menuitem icon={FolderOpenIcon} text="My Waste Produts" danger={false} />
                 </Link>
-                
+
                 {/* when user is logged in then only logout btn show */}
                 {user &&
-                <Menuitem icon={LogoutIcon} text="Log Out" danger={true} onClick={handleLogout} />
+                    <Menuitem icon={LogoutIcon} text="Log Out" danger={true} onClick={handleLogout} />
                 }
 
             </div>
