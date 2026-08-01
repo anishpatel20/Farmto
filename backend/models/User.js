@@ -24,14 +24,43 @@ const userSchema = new mongoose.Schema(
       enum: ["buyer", "farmer"],
       default: "buyer",
     },
+
     phone: {
       type: String,
       default: "",
     },
+
     profileImage: {
-      type: String,
-      default: "",
+      url: {
+        type: String,
+        default: "",
+      },
+      public_id: {
+        type: String,
+        default: "",
+      },
     },
+
+    address: {
+      type: String,
+      default: ""
+    },
+
+    city: {
+      type: String,
+      default: ""
+    },
+
+    state: {
+      type: String,
+      default: ""
+    },
+
+    pincode: {
+      type: String,
+      default: ""
+    }
+
   },
   {
     timestamps: true,

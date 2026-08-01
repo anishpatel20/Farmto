@@ -106,6 +106,12 @@ module.exports.loginUser = asyncHandler(async (req, res) => {
             fullName: user.fullName,
             email: user.email,
             role: user.role,
+            phone: user.phone,
+            address: user.address,
+            city: user.city,
+            state: user.state,
+            pincode: user.pincode,
+            profileImage: user.profileImage,
         },
     });
 

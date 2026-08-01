@@ -25,6 +25,9 @@ import UpdateWasteProduct from './pages/seller/UpdateWasteProduct.jsx';
 import MyWasteProducts from './pages/myproduct/myWasteProduct.jsx';
 import Wishlist from './pages/wishlist.jsx/wishlist.jsx';
 import Cart from './pages/cart/Cart.jsx';
+import MyProfile from './pages/myProfile/MyProfile.jsx';
+import EditProfile from './pages/myProfile/EditProfile.jsx';
+import ChangePassword from './pages/myProfile/ChangePassword.jsx';
 
 
 import ScrollToTop from './components/ScrollToTop.jsx';
@@ -52,6 +55,26 @@ function App() {
           <Route path="/" element={<Home />}></Route>
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/waste-marketplace" element={<WasteMarketplace />} />
+
+          <Route path="/profile" element={
+            <PrivateRoute >
+              <MyProfile />
+            </PrivateRoute>
+          } />
+
+
+
+          <Route path="/profile/edit" element={
+            <PrivateRoute >
+              <EditProfile />
+            </PrivateRoute>
+          } />
+
+          <Route path="/profile/change-password" element={
+            <PrivateRoute >
+              <ChangePassword />
+            </PrivateRoute>
+          } />
 
 
 
