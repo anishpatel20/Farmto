@@ -110,7 +110,7 @@ export default function Login() {
                                 className={`border rounded-xl w-full h-12 px-4 outline-none focus:ring-2 focus:ring-green-600 transition ${errors.email ? "border-red-600" : "border-black-900"
                                     }`}
                             />
-                            <p className="text-red-600 text-sm h-5 mt-1 truncate">{errors.email?.message}</p>
+                            <p className="text-red-600 text-sm h-2 mt-1 truncate">{errors.email?.message}</p>
                         </div>
 
                         <div>
@@ -124,15 +124,20 @@ export default function Login() {
                                 className={`border rounded-xl w-full h-12 px-4 outline-none focus:ring-2 focus:ring-green-600 transition ${errors.password ? "border-red-600" : "border-black-900"
                                     }`}
                             />
-                            <p className="text-red-600 text-sm h-5 mt-1 truncate">{errors.password?.message}</p>
+                            <p className="text-red-600 text-sm h-2 mt-1 truncate">{errors.password?.message}</p>
+                        </div>
+
+                        <div>
+                            <p>
+                                Forgot your password? <Link to={"/forgot-password"} className="text-green-700 font-medium">Reset Password</Link>
+                            </p>
                         </div>
 
                         <div className="flex items-center gap-2 -mt-2">
                             <input type="checkbox" id="remember" {...register("remember")} className="h-4 w-4" />
                             <label htmlFor="remember" className="text-sm">Remember Me</label>
                         </div>
-
-
+                                
                         <p className="text-red-600 text-sm text-center h-5 -mt-2 ">{serverError}</p>
 
 

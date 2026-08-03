@@ -1,12 +1,13 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import './App.css';
+
 import PrivateRoute from "./components/PrivateRoute"; // due to this only logged in user can visit some page
+
 import Toast from "./components/Toast"; //pop , when buyer will try to seller page acces
 
 import Navbar from './includes/navbar.jsx'
 import Footer from './includes/footer.jsx';
 
-//
 
 // pages
 import Home from './pages/home/Home.jsx'
@@ -28,6 +29,8 @@ import Cart from './pages/cart/Cart.jsx';
 import MyProfile from './pages/myProfile/MyProfile.jsx';
 import EditProfile from './pages/myProfile/EditProfile.jsx';
 import ChangePassword from './pages/myProfile/ChangePassword.jsx';
+import ForgetPassword from './pages/auth/forgetPassword.jsx';
+import ResetPassword from './pages/auth/ResetPassword.jsx';
 
 
 import ScrollToTop from './components/ScrollToTop.jsx';
@@ -39,28 +42,44 @@ import NotFound from './notFound.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 
 
-function App() {
-  return (
 
-    <BrowserRouter>
-      <Navbar />
+
+function AppContent() {
+  const location = useLocation();
+
+  const hideLayout =
+    location.pathname.startsWith("/reset-password");
+
+  return (
+    <>
+      {!hideLayout && <Navbar />}
+
+      {/* Toast component to show messages */}
       <Toast />
+
 
       {/* // Automatically scroll to the top whenever the route changes. */}
       <ScrollToTop />
 
 
-      <main className='flex-1 min-h-[443px] mt-20'>
+      <main className={`flex-1 min-h-[443px] ${!hideLayout && "mt-20"}`}>
         <Routes>
           <Route path="/" element={<Home />}></Route>
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/waste-marketplace" element={<WasteMarketplace />} />
 
-          <Route path="/profile" element={
-            <PrivateRoute >
-              <MyProfile />
-            </PrivateRoute>
-          } />
+          {/*  forgot password route */}
+          <Route path="/forgot-password" element={<ForgetPassword />} />
+
+          {/*  reset password route */}
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
+
+          <Route path="/profile"
+            element={
+              <PrivateRoute >
+                <MyProfile />
+              </PrivateRoute>
+            } />
 
 
 
@@ -85,6 +104,7 @@ function App() {
               <AddProduct />
             </PrivateRoute>
           } />
+
 
           <Route path="/add-waste-feed" element={
             <PrivateRoute role="farmer">
@@ -147,7 +167,6 @@ function App() {
           />
 
 
-
           <Route path="/getStart" element={<GetStart />} />
           <Route path="/about" element={<About />} />
           <Route path="/product/:id" element={<ProductDetail />} />
@@ -162,7 +181,20 @@ function App() {
         </Routes>
       </main>
 
-      <Footer />
+
+      {!hideLayout && <Footer />}
+    </>
+  );
+}
+
+
+
+function App() {
+
+  return (
+
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   )
 }
