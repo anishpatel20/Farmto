@@ -59,7 +59,16 @@ const userSchema = new mongoose.Schema(
     pincode: {
       type: String,
       default: ""
-    }
+    },
+
+    //for password reset functionality
+    passwordResetToken: {
+      type: String,
+    },
+
+    passwordResetExpires: {
+      type: Date,
+    },
 
   },
   {

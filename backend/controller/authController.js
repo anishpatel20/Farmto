@@ -4,6 +4,10 @@ const { registerSchema, loginSchema } = require("../validation/dataValidation");
 const asyncHandler = require("../utils/errorHandling/asyncHandler");
 const ApiError = require("../utils/errorHandling/ApiError");
 
+//For sending email and Reset password
+const crypto = require("crypto");
+const sendEmail = require("../utils/sendEmail");
+
 
 //JWT authentication
 const generateToken = require("../utils/generateToken");
@@ -29,8 +33,9 @@ module.exports.registerUser = asyncHandler(async (req, res) => {
         });
     }
 
+    //The 10 is called the salt rounds (or cost factor).
+    //jitna jada rounds utna jada secure . Higher value = slower hashing = more secure.
     const hashedPassword = await bcrypt.hash(password, 10);
-    // console.log(hashedPassword);
 
     //create new user
     const newUser = await User.create({
@@ -144,5 +149,120 @@ module.exports.getMe = asyncHandler(async (req, res) => {
     res.status(200).json({
         success: true,
         user: req.user,
+    });
+});
+
+
+
+//Forgot password
+
+module.exports.forgotPassword = asyncHandler(async (req, res) => {
+    const { email } = req.body;
+
+    const user = await User.findOne({ email });
+    // console.log(user);
+
+    if (!user) {
+        return res.status(200).json({
+            success: true,
+            message:
+                "If an account with that email exists, a password reset link has been sent.",
+        });
+    }
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+
+    const hashedToken = crypto
+        .createHash("sha256")
+        .update(resetToken)
+        .digest("hex");
+
+
+    user.passwordResetToken = hashedToken;
+    user.passwordResetExpires = Date.now() + 15 * 60 * 1000;
+
+    await user.save();
+
+
+    const resetUrl = `${process.env.CLIENT_URL}/reset-password/${resetToken}`;
+
+    const html = `
+        <h2>Password Reset Request</h2>
+        
+        <p>You requested to reset your password.</p>
+        
+        <p>
+        <a href="${resetUrl}">Reset Password</a>
+        </p>
+
+        <p>This link expires in 15 minutes.</p>
+
+        <p>If you didn't request this, you can ignore this email.</p>
+    `;
+
+    try {
+        await sendEmail({
+            to: user.email,
+            subject: "Reset Your Password",
+            html,
+        });
+
+        return res.status(200).json({
+            success: true,
+            message:
+                "If an account with that email exists, a password reset link has been sent.",
+        });
+
+    } catch (error) {
+        user.passwordResetToken = undefined;
+        user.passwordResetExpires = undefined;
+
+        await user.save();
+
+        throw new ApiError(
+            500,
+            "Unable to send reset email. Please try again later."
+        );
+    }
+});
+
+
+
+module.exports.resetPassword = asyncHandler(async (req, res) => {
+    const { token } = req.params;
+    const { password } = req.body;
+
+
+    const hashedToken = crypto
+        .createHash("sha256")
+        .update(token)
+        .digest("hex");
+
+
+    const user = await User.findOne({
+        passwordResetToken: hashedToken,
+        passwordResetExpires: { $gt: Date.now() }, //if the token is expired then it will not return the user
+    });
+
+    if (!user) {
+        throw new ApiError(
+            400,
+            "Invalid or expired reset token."
+        );
+    }
+
+    // The 10 is called the salt rounds (or cost factor).
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    user.password = hashedPassword;
+
+    user.passwordResetToken = undefined;
+    user.passwordResetExpires = undefined;
+
+    await user.save();
+
+    return res.status(200).json({
+        success: true,
+        message: "Password reset successfully. You can now log in.",
     });
 });

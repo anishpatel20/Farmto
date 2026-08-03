@@ -13,7 +13,6 @@ router.get("/profile", protect, getProfile);
 
 router.put("/profile", protect,upload.single("image"), updateProfile);
 
-
 router.put("/change-password", protect,changePassword);
 
 router.delete("/delete", protect);
