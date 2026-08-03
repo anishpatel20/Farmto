@@ -31,7 +31,7 @@ export default function ForgetPassword() {
             }, 5000);
 
         } catch (error) {
-            showtoast(error.response?.data?.message || "Something went wrong. Please try again.", "error");
+            showToast(error.response?.data?.message || "Something went wrong. Please try again.", "error");
         }
     };
 
