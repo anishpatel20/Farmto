@@ -130,7 +130,7 @@ export default function ForgetPassword() {
                     </p>
 
                     <Link
-                        to="/login"
+                        to="/auth/login"
                         className="mt-2 inline-block font-semibold text-green-700 hover:text-green-800"
                     >
                         Back to Login
