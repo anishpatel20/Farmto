@@ -17,14 +17,14 @@ export default function Cart() {
 
     useEffect(() => {
         loadCart();
-    }, [removeItem, updateQuantity,user]);
+    }, [removeItem, updateQuantity, user]);
 
 
     const loadCart = async () => {
         try {
             const response = await getCart();
             setCart(response.cart?.items || []);
-        } 
+        }
         catch (error) {
             console.log(error);
             setCart([]);
@@ -42,7 +42,7 @@ export default function Cart() {
 
 
     return (
-        <div>
+        <div className="">
             <div className="p-7">
 
                 <h1 className="text-3xl font-bold flex gap-2">
@@ -68,11 +68,11 @@ export default function Cart() {
 
                                 {cart.length === 0 ? (<p>Your cart is empty.</p>)
                                     : (cart.map((item) => (
-                                        <div key={item.product._id} className="my-2 border-2 border-gray-300 p-3 rounded-2xl flex gap-5">
+                                        <div key={item.product._id} className="my-5 border-2 border-gray-300 p-3 rounded-2xl flex flex-col sm:flex-row gap-5">
 
-                                            <img src={item.product.images[0].url} className="w-36 h-36 rounded-xl object-cover" />
-                                            <div>
-                                                <div className="flex items-center gap-25">
+                                            <img src={item.product.images[0].url} className="w-full sm:w-36 h-36 rounded-xl object-cover" />
+                                            <div className="w-full">
+                                                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10 justify-between">
                                                     <div className="">
                                                         <h2 className="text-xl font-semibold">
                                                             {item.product.productName}

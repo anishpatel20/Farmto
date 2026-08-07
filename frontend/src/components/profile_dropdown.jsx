@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from "../context/AuthContext";// for LogOUt 
 import { UserIcon, HeartIcon, BoxIcon, CartIcon, IndianRupeeIcon, RocketIcon, SettingsIcon, LogoutIcon, FolderOpenIcon } from "lucide-animated";
 
-export default function Profile_Dropdown({ image }) {
+export default function Profile_Dropdown({ image, onClose }) {
 
     const navigate = useNavigate();
 
@@ -21,9 +21,14 @@ export default function Profile_Dropdown({ image }) {
 
     return (
         <div
-            className="absolute right-0 top-12 w-80 rounded-2xl bg-white shadow-2xl border border-gray-200 overflow-hidden px-2"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4
+                       md:absolute md:inset-auto md:z-auto md:right-0 md:top-12 md:bg-transparent md:p-0 md:justify-normal md:items-start"
+            onClick={() => onClose?.()}
         >
+            <div
+                className="w-full max-w-sm md:w-80 max-h-[80vh] md:max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-2xl border border-gray-200 px-2"
+                onClick={(e) => e.stopPropagation()}
+            >
             <div>
                 <div className="flex flex-cols items-center py-2 px-3">
                     <img src={image} alt="Profile Img" className="h-22 w-22 rounded-[50%] object-cover" />
@@ -77,6 +82,7 @@ export default function Profile_Dropdown({ image }) {
                 }
 
             </div>
+            </div>
         </div>
     );
-}   
+}

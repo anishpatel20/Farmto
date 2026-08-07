@@ -91,9 +91,9 @@ export default function register() {
 
 
     return (
-        <div className="min-h-screen bg-cover bg-center flex justify-start mt-[-70px]" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
-            <div className=" grid grid-cols-12 gap-4 w-full bg-gradient-to-r from-black from-0% via-transparent via-50% to-transprant to-100% ">
-                <div className=" ml-10 mt-30 col-span-4">
+        <div className="min-h-screen bg-cover bg-center flex justify-start pt-20 pb-10 pt-[70px] lg:pt-0 mt-[-70px]" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
+            <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 gap-4 w-full bg-gradient-to-r from-black from-0% via-transparent via-50% to-transprant to-100% ">
+                <div className="hidden lg:block ml-10 mt-30 col-span-4">
                     <p className="text-green-700 rounded-lg  p-1 mt-20 border w-85 ">SUSTAINABLE AGRICULTURE PLATFORM</p>
                     <h1 className="mt-10 text-4xl text-white font-semibold">
                         Join the Movement
@@ -107,14 +107,10 @@ export default function register() {
                     <p className=" mt-5 text-white">Create your account and be a part of <br /> a sustainable agriculture ecosystem.</p>
                 </div>
 
-                <div className="col-span-3">
+                <div className="hidden lg:block col-span-3">
                 </div>
 
-
-                {/* <div></div> */}
-                {/* <div></div> */}
-
-                <div className="col-span-5 rounded-4xl bg-white ml-7 w-[90%] min-h-[88%] mt-19 mr-15 flex flex-col items-center p-5" style={{ boxShadow: "5px 5px 12px black" }}>
+                <div className="col-span-1 lg:col-span-5 rounded-4xl bg-white mx-4 lg:ml-7 w-auto lg:w-[90%] min-h-[88%] mt-6 lg:mt-19 lg:mr-15 flex flex-col items-center p-5" style={{ boxShadow: "5px 5px 12px black" }}>
 
                     <div className="text-center">
                         <h1 className="text-3xl font-semibold">Create Account</h1>
@@ -148,7 +144,7 @@ export default function register() {
                         {errors.role && <p className="text-red-600 text-sm mb-2">{errors.role.message}</p>}
 
 
-                        <div className="grid grid-cols-2  gap-4 mb-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2  gap-4 mb-2">
                             <span>
 
                                 <label htmlFor="fullName" className="block text-left mt-2"> <i className="fa-solid fa-user"></i>Full Name</label>
