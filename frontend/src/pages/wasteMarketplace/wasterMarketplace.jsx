@@ -75,9 +75,9 @@ export default function WasteMarketplace() {
 
             {/* Hero Section , search bar and features */}
 
-            <div className="w-full h-115 bg-cover bg-center flex justify-end" style={{ opacity: 0.9, backgroundImage: `url(${wasteMarket_bgi})` }}>
-                <div className="flex flex-col items-start justify-center h-full w-[50%] text-white p-10 ">
-                    <h1 className="text-5xl font-semibold mb-2 flex">
+            <div className="w-full min-h-115 bg-cover bg-center flex justify-end" style={{ opacity: 0.9, backgroundImage: `url(${wasteMarket_bgi})` }}>
+                <div className="flex flex-col items-start justify-center h-full w-full md:w-[50%] text-white p-6 md:p-10 ">
+                    <h1 className="text-3xl md:text-5xl font-semibold mb-2 flex">
                         Waste &nbsp;
                         <p className='text-green-500'>
                             Market
@@ -108,7 +108,7 @@ export default function WasteMarketplace() {
 
                     </div>
 
-                    <div className="mt-6 w-full max-w-5xl rounded-2xl bg-black-950 border border-green-800 backdrop-blur-md h-20 flex items-center justify-between px-6 ">
+                    <div className="mt-6 w-full max-w-5xl rounded-2xl bg-black-950 border border-green-800 backdrop-blur-md flex flex-wrap gap-4 items-center justify-between px-4 md:px-6 py-4 md:h-20 ">
                         <span className="flex items-center justify-center h-full gap-3 text-white text-sm font-semibold">
                             <span >
                                 <i className="fa-solid fa-recycle text-xl text-green-500"></i>
@@ -161,9 +161,9 @@ export default function WasteMarketplace() {
             <div className="w-full">
 
                 {/* Filters */}
-                <div className="flex flex-row  gap-1 bg-green-100">
+                <div className="flex flex-col lg:flex-row gap-1 bg-green-100">
                     {/* filters by categories */}
-                    <div className=" flex ml-10 mt-5 items-center gap-4 overflow-x-auto scrollbar-hide w-full h-20 rounded-lg p-2 mr-5">
+                    <div className=" flex ml-2 md:ml-10 mt-5 items-center gap-4 overflow-x-auto scrollbar-hide w-full h-20 rounded-lg p-2 md:mr-5">
                         {
                             suitableForOptions.map((category) => (
                                 <button 
@@ -180,15 +180,15 @@ export default function WasteMarketplace() {
                     </div>
 
                     {/* fliers by location and sort by date */}
-                    <div className="flex gap-5 items-center mr-15">
+                    <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center mx-2 md:mr-15 mb-4 lg:mb-0">
                         {/* location */}
-                        <div className="flex flex-col">
+                        <div className="flex flex-col w-full sm:w-auto">
                             <label className="mb-1 ml-3 font-medium text-gray-700">Location</label>
 
                             <select
                                 value={location}
                                 onChange={(e) => setLocation(e.target.value)}
-                                className="w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                                className="w-full sm:w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
                             >
                                 {
                                     locations.map((location) => (
@@ -201,13 +201,13 @@ export default function WasteMarketplace() {
                         </div>
 
                         {/* sort by */}
-                        <div className="flex flex-col">
+                        <div className="flex flex-col w-full sm:w-auto">
                             <label className="mb-1 ml-3 font-medium text-gray-700">Sort By</label>
 
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value)}
-                                className="w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
+                                className="w-full sm:w-72 rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-green-600"
                             >
 
                                 {

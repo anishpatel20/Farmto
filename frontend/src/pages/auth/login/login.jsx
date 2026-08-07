@@ -65,10 +65,9 @@ export default function Login() {
 
 
     return (
-        <div className="min-h-screen bg-cover bg-center flex justify-start mt-[-70px]" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
-
-            <div className=" grid grid-cols-1 lg:grid-cols-12 gap-4 w-full bg-gradient-to-r from-black from-0% via-transparent via-50% to-transparent to-100%">
-                <div className=" ml-10 mt-30 col-span-4">
+        <div className="min-h-screen bg-cover bg-center flex justify-start pt-20 pb-10 mt-[-80px]" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full bg-gradient-to-r from-black from-0% via-transparent via-50% to-transprant to-100% ">
+                <div className="hidden lg:block ml-10 mt-30 col-span-4">
                     <p className="text-green-700 rounded-lg  p-1 mt-20 border w-85 ">SUSTAINABLE AGRICULTURE PLATFORM</p>
                     <h1 className="mt-10 text-4xl text-white font-semibold">
                         Connecting
@@ -83,10 +82,10 @@ export default function Login() {
                     <p className=" mt-5 text-white">self freshproduce,reduce waste <br /> and build a greener future.</p>
                 </div>
 
-                <div className="col-span-3">
+                <div className="hidden lg:block col-span-3">
                 </div>
 
-                <div className="col-span-5 rounded-[2rem] bg-white ml-7 min-h-[80%] mt-18 mr-15 flex flex-col items-center shadow-2xl px-16 py-10 ">
+                <div className="col-span-1 lg:col-span-5 rounded-[2rem] bg-white mx-4 lg:ml-7 min-h-[80%] mt-6 lg:mt-18 lg:mr-15 flex flex-col items-center shadow-2xl px-6 sm:px-10 lg:px-16 py-10 ">
 
                     <div className="flex flex-col items-center">
                         <Logo />

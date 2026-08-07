@@ -18,3 +18,6 @@ const sendEmail = async ({ to, subject, html }) => {
 };
 
 module.exports = sendEmail;
+
+// "Render Free blocks outbound SMTP traffic. Therefore, the Forgot Password email feature works locally. In production it can be enabled by using a provider such as Resend (with a verified domain), Amazon SES, or another email API." 
+// i used another mail service also but that also had problems

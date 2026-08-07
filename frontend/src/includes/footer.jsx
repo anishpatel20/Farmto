@@ -8,10 +8,10 @@ export default function Footer() {
 
     return (
         <footer className="w-full">
-            <div className="bg-green-900 text-white h-70  w-[100%] mx-auto bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950  " 
+            <div className="bg-green-900 text-white w-full mx-auto bg-gradient-to-r from-emerald-950 via-green-900 to-emerald-950  " 
             style={{ boxShadow: "5px 5px 12px black" }}>
 
-                <div className="grid grid-cols-5 p-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 p-5">
                     <div className="">
                         <Logo/>
                         <p className="text-[13px] pl-4 pt-2 ">
@@ -40,7 +40,7 @@ export default function Footer() {
 
                     <div>
                         <h3 className="text-green-400 text-lg text-center">MarketPlace</h3>
-                        <div className="pl-15">
+                        <div className="pl-2 md:pl-15">
                             <Footer_link name={"Fresh Produce"} path={"/"}/>
                             <Footer_link name={"Vegetables"}/>
                             <Footer_link name={"Fruits"}/>
@@ -52,7 +52,7 @@ export default function Footer() {
 
                     <div>
                      <h3 className="text-green-400 text-lg text-center">Waste to Feed</h3>
-                        <div className="pl-15">
+                        <div className="pl-2 md:pl-15">
                             <Footer_link name={"Vegetable Waste"}/>
                             <Footer_link name={"Fruit Waste"}/>
                             <Footer_link name={"Crop Residue"}/>
@@ -62,7 +62,7 @@ export default function Footer() {
                 
                     <div>
                         <h3 className="text-green-400 text-lg text-center">Company</h3>
-                        <div className="pl-15">
+                        <div className="pl-2 md:pl-15">
                             <Footer_link name={"About Us"}/>
                             <Footer_link name={"How It Works"}/>
                             <Footer_link name={"Our Imapact"}/>
@@ -72,7 +72,7 @@ export default function Footer() {
 
                     <div>
                         <h3 className="text-green-400 text-lg text-center">Support</h3>
-                        <div className="pl-15">
+                        <div className="pl-2 md:pl-15">
                             <Footer_link name={"Help Desk"}/>
                             <Footer_link name={"FAQs"}/>
                             <Footer_link name={"Shipping & delivery"}/>
