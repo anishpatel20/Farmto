@@ -182,14 +182,15 @@ export default function UpdateProduct() {
   }
 
   return (
-    <div className="grid grid-cols-12 flex flex-col gap-5 p-5">
-      <div className="col-span-9 ">
-        <div className="h-25  rounded-lg shadow-2xl shadow-[1px_1px_4px_black] flex items-center p-5 gap-5">
-          <div className="h-20 w-20 bg-green-100 flex items-center justify-center rounded-[50%]">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 p-5">
+      <title>Update Product - FarmTo</title>
+      <div className="lg:col-span-9 ">
+        <div className="min-h-25 rounded-lg shadow-2xl shadow-[1px_1px_4px_black] flex items-center p-5 gap-5">
+          <div className="h-16 w-16 sm:h-20 sm:w-20 shrink-0 bg-green-100 flex items-center justify-center rounded-[50%]">
             <PlusIcon size={50} />
           </div>
           <div>
-            <h1 className="text-3xl font-semibold">Update Listing</h1>
+            <h1 className="text-xl sm:text-3xl font-semibold">Update Listing</h1>
             <p>Edit your listing details below.</p>
           </div>
         </div>
@@ -201,7 +202,7 @@ export default function UpdateProduct() {
               <p className="text-lg font-bold ">Basic Information</p>
             </div>
 
-            <div className="grid grid-cols-3 pt-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-5">
               <div>
                 <label htmlFor="productName" className="block font-semibold">Product Name</label>
                 <input
@@ -290,7 +291,7 @@ export default function UpdateProduct() {
               <p className="text-lg font-bold ">Pricing </p>
             </div>
 
-            <div className="grid grid-cols-3 mt-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-5">
               <div>
                 <label htmlFor="price" className="block font-semibold">Price per KG (&#8377;)</label>
                 <input
@@ -335,7 +336,7 @@ export default function UpdateProduct() {
               <p className="text-lg font-bold ">Location & Address</p>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 mt-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-7">
               <div>
                 <label htmlFor="state" className="block font-semibold">State</label>
                 <input
@@ -413,8 +414,8 @@ export default function UpdateProduct() {
 
             <div>
               <label>Add clear photos of your product. Good photos get more buyers!</label>
-              <div className="flex gap-2 ">
-                <label className="w-68 h-35 mt-5 border-2 border-dashed border-gray-500 rounded-xl cursor-pointer flex flex-col items-center justify-center hover:border-blue-600">
+              <div className="flex flex-col sm:flex-row gap-2 ">
+                <label className="w-full sm:w-68 h-35 mt-5 shrink-0 border-2 border-dashed border-gray-500 rounded-xl cursor-pointer flex flex-col items-center justify-center hover:border-blue-600">
                   <input
                     type="file"
                     multiple
@@ -427,7 +428,7 @@ export default function UpdateProduct() {
                   <span className="text-xs text-gray-500">JPG, PNG up to 5MB</span>
                 </label>
 
-                <div className="mt-5 flex gap-4 overflow-x-auto ">
+                <div className="mt-5 min-w-0 flex gap-4 overflow-x-auto ">
                   {/* Existing images already on Cloudinary */}
                   {existingImages.map((image, index) => (
                     <div key={`existing-${image.filename || index}`} className="relative w-40 h-35 rounded-xl overflow-hidden">
@@ -474,7 +475,7 @@ export default function UpdateProduct() {
               <p className="mt-1 text-sm text-red-600">{imageError}</p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between">
+            <div className="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <input
                   type="checkbox"
@@ -489,7 +490,7 @@ export default function UpdateProduct() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="h-10 w-50 bg-green-700 text-white rounded-lg flex items-center gap-2 justify-center hover:bg-green-800 disabled:opacity-50"
+                  className="h-10 w-full sm:w-50 bg-green-700 text-white rounded-lg flex items-center gap-2 justify-center hover:bg-green-800 disabled:opacity-50"
                 >
                   <SendIcon size={22} />
                   {submitting ? "Saving..." : "Save Changes"}
@@ -500,7 +501,7 @@ export default function UpdateProduct() {
         </div>
       </div>
 
-      <div className="col-span-3">
+      <div className="lg:col-span-3">
         <div className="bg-green-100 p-7 shadow-[1px_1px_2px_black] rounded-lg">
           <span className="flex items-center gap-3">
             <p className="font-semibold">Tips for a Successful Listing</p>

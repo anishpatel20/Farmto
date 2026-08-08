@@ -39,21 +39,21 @@ export default function Profile_Dropdown({ image, onClose }) {
 
                 </div>
 
-                <Link to="/profile">
+                <Link to="/profile" onClick={() => onClose?.()}>
                     <Menuitem icon={UserIcon} text="My Profile" danger={false} />
                 </Link>
 
-                <Menuitem icon={BoxIcon} text="My Order" danger={false} />
+                <Menuitem icon={BoxIcon} text="My Order" danger={false} onClick={() => onClose?.()} />
 
-                <Link to="/wishlist">
+                <Link to="/wishlist" onClick={() => onClose?.()}>
                     <Menuitem icon={HeartIcon} text="Wishlist" danger={false} />
                 </Link>
 
-                <Link to={"/cart"}>
+                <Link to={"/cart"} onClick={() => onClose?.()}>
                     <Menuitem icon={CartIcon} text="Cart" danger={false} />
                 </Link>
 
-                <Link to="/seller">
+                <Link to="/seller" onClick={() => onClose?.()}>
                     <div className="flex flex-cols justify-between items-center px-3 bg-green-100 text-green-500 border border-green-300 rounded-lg cursor-pointer border border-green-700">
                         <IndianRupeeIcon />
                         <span className="py-2">
@@ -68,17 +68,17 @@ export default function Profile_Dropdown({ image, onClose }) {
                     </div>
                 </Link>
 
-                <Link to="/seller/my-products">
+                <Link to="/seller/my-products" onClick={() => onClose?.()}>
                     <Menuitem icon={FolderOpenIcon} text="My Produts" danger={false} />
                 </Link>
 
-                <Link to="/seller/my-waste-products">
+                <Link to="/seller/my-waste-products" onClick={() => onClose?.()}>
                     <Menuitem icon={FolderOpenIcon} text="My Waste Produts" danger={false} />
                 </Link>
 
                 {/* when user is logged in then only logout btn show */}
                 {user &&
-                    <Menuitem icon={LogoutIcon} text="Log Out" danger={true} onClick={handleLogout} />
+                    <Menuitem icon={LogoutIcon} text="Log Out" danger={true} onClick={() => { onClose?.(); handleLogout(); }} />
                 }
 
             </div>

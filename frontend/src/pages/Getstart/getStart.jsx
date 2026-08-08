@@ -7,8 +7,9 @@ import { HeartIcon, ShieldCheckIcon, HandCoinsIcon, CircleCheckIcon,ArrowRightIc
 export default function GetStart() {
     return (
         <div className="">
-            <div className="min-h-90 pt-10 bg-cover bg-center" style={{ backgroundImage: `url(${window.innerWidth > 768 ? about_bgi:""})` }}>
-                <div className="px-4 sm:px-10 py-10">
+            <title>Get Started with FarmTO</title>
+            <div className="min-h-90 lg:pt-10 bg-cover bg-center" style={{ backgroundImage: `url(${window.innerWidth > 768 ? about_bgi:""})` }}>
+                <div className="px-4 sm:px-10 lg:py-10">
                     <h1 className="text-3xl font-bold">Get Started with</h1>
                     <h1 className="text-3xl text-green-700 font-bold">FarmCycle</h1>
                     <p className="pt-2 lg:w-140">Join out community and be a part of a movement that

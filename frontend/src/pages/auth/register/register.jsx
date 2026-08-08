@@ -92,6 +92,7 @@ export default function register() {
 
     return (
         <div className="min-h-screen bg-cover bg-center flex justify-start pt-20 pb-10 pt-[70px] lg:pt-0 mt-[-70px]" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>
+            <title>Register - FarmTo</title>
             <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 gap-4 w-full bg-gradient-to-r from-black from-0% via-transparent via-50% to-transprant to-100% ">
                 <div className="hidden lg:block ml-10 mt-30 col-span-4">
                     <p className="text-green-700 rounded-lg  p-1 mt-20 border w-85 ">SUSTAINABLE AGRICULTURE PLATFORM</p>

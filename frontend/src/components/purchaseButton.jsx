@@ -23,11 +23,11 @@ export default function PurchaseButton() {
 
 
     return (
-        <div className="flex gap-4 mt-10 mb-10">
+        <div className="flex flex-col sm:flex-row gap-4 mt-10 mb-10">
             <button 
             onClick={handleAddToCart}
             className="
-            flex justify-center items-center w-1/3 h-14 rounded-xl
+            flex justify-center items-center w-full sm:w-1/2 h-14 rounded-xl
                 text-white
                 font-semibold
                 bg-green-600
@@ -39,7 +39,7 @@ export default function PurchaseButton() {
 
             <button className="
             flex items-center justify-center gap-2
-                w-1/3
+                w-full sm:w-1/2
                 h-14
                 rounded-xl
                 border-2

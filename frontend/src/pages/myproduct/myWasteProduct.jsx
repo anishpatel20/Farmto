@@ -75,6 +75,7 @@ export default function MyWasteProducts() {
 
     return (
         <div className="p-10">
+            <title>My Waste Products</title>
             <h1 className="text-3xl font-bold mb-8">My Waste Products</h1>
 
             {WasteProducts.length === 0 ? (

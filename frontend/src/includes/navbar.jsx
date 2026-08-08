@@ -155,7 +155,7 @@ export default function Navbar() {
                                 />
                                 <span className="text-sm">{user.fullName || "My Profile"}</span>
                             </button>
-                            {showMobileProfile && <Profile_Dropdown image={user.profileImage?.url || defaultImage} onClose={() => setShowMobileProfile(false)} />}
+                            {showMobileProfile && <Profile_Dropdown image={user.profileImage?.url || defaultImage} onClose={() => { setShowMobileProfile(false); setMobileOpen(false); }} />}
                         </div>
                     ) : (
                         <Link to="/auth/register" onClick={() => setMobileOpen(false)}>

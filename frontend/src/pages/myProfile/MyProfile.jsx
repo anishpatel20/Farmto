@@ -36,6 +36,7 @@ const MyProfile = () => {
 
     return (
         <div className="max-w-4xl mx-auto py-10 px-4">
+            <title>My Profile - FarmTo</title>
 
             <div className="bg-white rounded-xl shadow-lg shadow-green-700 p-8">
 
