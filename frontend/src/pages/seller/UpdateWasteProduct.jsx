@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { PlusIcon, CloudUploadIcon, SendIcon } from "lucide-animated";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import api from "../../api/axios";
+import { getWasteProductById, updateWasteProduct } from "../../api/wasteProductApi";
 import { useToast } from "../../context/ToastContext";
 import wasteToValue from "../../assets/waste_to_value.jpeg";
 
@@ -57,8 +57,8 @@ export default function UpdateWasteProduct() {
     useEffect(() => {
         const fetchWaste = async () => {
             try {
-                const response = await api.get(`/waste/${id}`);
-                const waste = response.data.waste;
+                const data = await getWasteProductById(id);
+                const waste = data.waste;
 
                 reset({
                     WasteName: waste.WasteName || "",
@@ -166,9 +166,7 @@ export default function UpdateWasteProduct() {
                 formData.append("images", image.file);
             });
 
-            await api.put(`/waste/${id}`, formData, {
-                headers: { "Content-Type": "multipart/form-data" },
-            });
+            await updateWasteProduct(id, formData);
 
             showToast("Waste listing updated successfully");
 
@@ -293,6 +291,7 @@ export default function UpdateWasteProduct() {
                                     placeholder="e.g.,10/KG"
                                     {...register("quantity", {
                                         required: "Quantity required",
+                                        valueAsNumber: true,
                                         min: { value: 1, message: "Minimum quantity is 1" },
                                     })}
                                     className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1"
@@ -342,6 +341,7 @@ export default function UpdateWasteProduct() {
                                     placeholder="e.g.,25"
                                     {...register("price", {
                                         required: "Price required",
+                                        valueAsNumber: true,
                                         min: { value: 1, message: "Invalid price" },
                                     })}
                                     className="border rounded-lg w-[90%] ml-[-10px] h-10 pl-5 mt-1"
@@ -357,6 +357,7 @@ export default function UpdateWasteProduct() {
                                     placeholder="e.g.,25"
                                     {...register("minimumOrder", {
                                         required: "Minimum Order required",
+                                        valueAsNumber: true,
                                         min: { value: 1, message: " Enter the minimumOrder" },
                                     })}
                                     className="border rounded-lg w-[90%] ml-[-10px] h-10 pl-5 mt-1"

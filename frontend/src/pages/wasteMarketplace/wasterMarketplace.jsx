@@ -6,7 +6,7 @@ import { SearchIcon, UserIcon, TruckIcon, CircleDollarSignIcon, BoxesIcon } from
 import { suitableForOptions } from "../../constants/suitableFor";
 import { locations } from "../../constants/location";
 import { sortOptions } from "../../constants/sortOptions";
-import api from "../../api/axios";
+import { getWasteProducts } from "../../api/wasteProductApi";
 
 // import ProductCard from '../../components/ProductCard';
 import WasteProductCard from '../../components/wasteProductCard';
@@ -29,17 +29,15 @@ export default function WasteMarketplace() {
 
     const WasteProducts = async (params = {}) => {
         try {
-            const response = await api.get("/waste", { params });
-            // console.log(response);
-            setwasteProducts(
-                response.data.wastes
-            );
+            const data = await getWasteProducts(params);
+            setwasteProducts(data.wastes || []);
         }
         catch (error) {
             console.log(error);
             setError(
                 "Unable to load products"
             );
+            setwasteProducts([]);
         }
         finally {
             setLoading(false);

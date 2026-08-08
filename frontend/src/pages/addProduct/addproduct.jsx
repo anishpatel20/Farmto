@@ -3,8 +3,8 @@ import { PlusIcon, CloudUploadIcon, SendIcon, FlameIcon } from "lucide-animated"
 import { useState } from "react";
 import IconDetail from "../../components/icon_with_detail";
 import { Link, useNavigate } from "react-router-dom";
-import api from "../../api/axios";
 import { useToast } from "../../context/ToastContext";
+import { addFreshProduct } from "../../api/freshProductApi";
 
 
 export default function AddProduct() {
@@ -187,19 +187,10 @@ export default function AddProduct() {
             });
 
 
-            const response = await api.post(
-                "/fresh-products",
-                formData,
-                {
-                    headers: {
-                        //multipart/form-data enconding type , on this type we can send any type file img,pdf,..
-                        "Content-Type": "multipart/form-data"
-                    }
-                }
-            );
+            await addFreshProduct(formData);
 
 
-            // console.log(response.data);
+            // console.log("Fresh product added");
 
             showToast(
                 "Product added successfully"
@@ -302,6 +293,7 @@ export default function AddProduct() {
                                     {...register("quantity", {
 
                                         required: "Quantity required",
+                                        valueAsNumber: true,
                                         min: {
                                             value: 1,
                                             message: "Minimum quantity is 1"
@@ -391,6 +383,7 @@ export default function AddProduct() {
                                     placeholder="e.g.,25"
                                     {...register("price", {
                                         required: "Price required",
+                                        valueAsNumber: true,
                                         min: {
                                             value: 1,
                                             message: "Invalid price"
@@ -410,6 +403,7 @@ export default function AddProduct() {
                                     placeholder="e.g.,25"
                                     {...register("minimumOrder", {
                                         required: "Minimum Order required",
+                                        valueAsNumber: true,
                                         min: {
                                             value: 1,
                                             message: " Enter the minimumOrder"

@@ -4,7 +4,7 @@ import { MapPinIcon, CircleCheckIcon, SyringeIcon, AtomIcon, ShieldCheckIcon, Ca
 import QuantitySelector from "../../components/QuantitySelector";
 import PurchaseButton from "../../components/purchaseButton";
 import { useState, useEffect } from "react";
-import api from "../../api/axios";
+import { getFreshProductById } from "../../api/freshProductApi";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { useCart } from "../../context/CartContext";
@@ -29,14 +29,9 @@ export default function ProductDetail() {
     useEffect(() => {
         const fetchProducts = async () => {
             try {
-                const response = await api.get(
-                    `/fresh-products/${id}`
-                );
-                // console.log(response);
-                setProduct(
-                    response.data.product
-                );
-                setQuantity(response.data.product.minimumOrder || 1); // set once product arrives
+                const data = await getFreshProductById(id);
+                setProduct(data.product);
+                setQuantity(data.product.minimumOrder || 1); // set once product arrives
 
             }
             catch (error) {

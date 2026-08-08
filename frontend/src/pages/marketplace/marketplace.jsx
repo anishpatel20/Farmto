@@ -7,6 +7,7 @@ import { locations } from "../../constants/location";
 import { sortOptions } from "../../constants/sortOptions";
 import ProductCard from '../../components/ProductCard';
 import { getWishlist } from "../../api/wishlistApi";
+import { getFreshProducts } from "../../api/freshProductApi";
 
 
 import api from "../../api/axios";
@@ -54,10 +55,10 @@ export default function Marketplace() {
 
     const fetchProducts = async (params = {}) => {
         try {
-            const response = await api.get("/fresh-products", { params });
-            // console.log(response);
+            const data = await getFreshProducts(params);
+            // console.log(data);
             setProducts(
-                response.data.products
+                data.products
             );
         }
         catch (error) {

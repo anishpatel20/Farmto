@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../api/axios";
+import { getMyFreshProducts, deleteFreshProduct } from "../api/freshProductApi";
 import { useToast } from "../context/ToastContext";
 import {PlusIcon} from "lucide-animated"
 
@@ -16,8 +16,8 @@ export default function MyProducts() {
     useEffect(() => {
         const fetchMyProducts = async () => {
             try {
-                const response = await api.get("/fresh-products/my-products");
-                setProducts(response.data.products);
+                const data = await getMyFreshProducts();
+                setProducts(data.products);
             } catch (error) {
                 console.log(error);
                 setError("Unable to load your products");
@@ -39,7 +39,7 @@ export default function MyProducts() {
 
         try {
             setDeletingId(id);
-            await api.delete(`/fresh-products/${id}`);
+            await deleteFreshProduct(id);
             setProducts((prev) => prev.filter((product) => product._id !== id));
             showToast(
                 "Product Deleted successfully"

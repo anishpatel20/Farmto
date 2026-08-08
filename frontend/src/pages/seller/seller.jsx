@@ -39,6 +39,10 @@ export default function Seller() {
                     <Link to={"/add-waste-feed"}>
                     <button type="button" className="w-full sm:w-auto text-green-800 py-4 sm:py-7 px-6 sm:px-10 bg-white rounded-2xl font-semibold hover:bg-green-100"> <i className="fa-solid fa-plus"></i> Add Waste Listing</button>
                      </Link>
+
+                    <Link to={"/seller/orders"}>
+                        <button type="button" className="w-full sm:w-auto text-green-800 py-4 sm:py-7 px-6 sm:px-10 bg-white rounded-2xl font-semibold hover:bg-green-100"> <i className="fa-solid fa-plus"></i>View Orders</button>
+                     </Link>
                     </div>
                 </div>
             </div>
