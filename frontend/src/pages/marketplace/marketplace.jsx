@@ -98,7 +98,7 @@ export default function Marketplace() {
 
     return (
         <div className="mb-5">
-
+            <title>Marketplace - FarmTo</title>
             {/* Hero Section , search bar and features */}
 
             <div className="w-full min-h-115 bg-cover bg-center flex justify-end" style={{ opacity: 0.9, backgroundImage: `url(${login_bgi})` }}>

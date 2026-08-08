@@ -15,7 +15,7 @@ export default function () {
 
             <title>Home Page</title>
             {/* <div className="bg-gradient-to-r from-black from-0% via-transparent via-100% to-transparent to-100% w-full"> */}
-            <div className="mt-16 sm:mt-40 px-6 sm:pl-10">
+            <div className="sm:mt-16 sm:mt-40 px-6 sm:pl-10">
                 <div>
                     <p className="text-green-700 font-black">GO GREEN, GORW TOGETHER</p>
                     <h1 className="text-3xl sm:text-4xl font-semibold text-white">From Farm to Kitchen</h1>
@@ -29,7 +29,7 @@ export default function () {
 
                 <div className="mt-10 flex flex-col sm:flex-row gap-6">
                     <Link to={"/marketplace"}>
-                        <div className="text-white h-10 bg-green-600 w-full sm:w-50  flex justify-center items-center rounded-xl " style={{ boxShadow: "5px 5px 12px black" }}>
+                        <div className="text-white h-10 bg-green-600 w-full sm:w-60  flex justify-center items-center rounded-xl " style={{ boxShadow: "5px 5px 12px black" }}>
                             <p>Explore Marketplace  </p>
                             <ArrowRightIcon />
                         </div>

@@ -231,6 +231,7 @@ export default function AddProduct() {
 
     return (
         <div className="grid grid-cols-12 flex flex-col gap-5 p-5">
+            <title>Add New Listing - FarmTo</title>
             <div className="col-span-9 ">
                 <div className="h-25  rounded-lg shadow-2xl shadow-[1px_1px_4px_black] flex items-center p-5 gap-5">
                     <div className="h-20 w-20 bg-green-100 flex items-center justify-center rounded-[50%]">

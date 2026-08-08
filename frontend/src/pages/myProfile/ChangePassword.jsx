@@ -52,7 +52,7 @@ export default function ChangePassword() {
     return (
 
         <div className="max-w-xl mx-auto py-10 px-4">
-
+            <title>Change Password - FarmTo</title>
             <div className="bg-white rounded-xl shadow-lg p-8">
 
                 <div className="flex items-center gap-3 mb-8">

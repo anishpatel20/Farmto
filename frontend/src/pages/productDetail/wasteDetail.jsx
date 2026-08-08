@@ -52,14 +52,14 @@ export default function ProductDetail() {
 
 
     return (
-        <div className="grid grid-cols-12">
-            <div className="col-span-6 px-10 py-10 flex items-center justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 pb-10">
+            <div className="lg:col-span-6 px-4 sm:px-10 py-10 flex items-center justify-center">
                 {wasteProduct && (
-                    <img src={wasteProduct.images?.[0]?.url} alt={wasteProduct.WasteName} className="h-100 w-150 object-cover rounded-4xl shadow-2xl shadow-black transition-transform duration-300 hover:scale-105" />
+                    <img src={wasteProduct.images?.[0]?.url} alt={wasteProduct.WasteName} className="w-full max-w-150 h-auto max-h-100 object-cover rounded-4xl shadow-2xl shadow-black transition-transform duration-300 hover:scale-105" />
                 )}
             </div>
 
-            <div className="col-span-6 mt-10">
+            <div className="lg:col-span-6 px-4 sm:px-0 mt-10">
                 <div className="mb-5">
                     <ProductBages icon={MapPinIcon} text="Farm items" />
                 </div>
@@ -80,8 +80,8 @@ export default function ProductDetail() {
 
                 {(wasteProduct != null) ?
                     (<div>
-                        <h1 className="text-4xl font-bold">{wasteProduct.WasteName}</h1>
-                        <div className="flex mt-2">
+                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">{wasteProduct.WasteName}</h1>
+                        <div className="flex flex-wrap mt-2 gap-y-1">
                             <span className="flex mr-8">
                                 <p>By</p>
                                 &nbsp;
@@ -102,7 +102,7 @@ export default function ProductDetail() {
                             </p>
                             <p className="font-bold text-xl">/Kg</p>
                         </div>
-                        <p className="m-2 text-gray-700 w-[60%]">{wasteProduct.description}</p>
+                        <p className="m-2 text-gray-700 w-full sm:w-[80%] lg:w-[60%]">{wasteProduct.description}</p>
                     </div>
                     )
                     : (
@@ -111,7 +111,7 @@ export default function ProductDetail() {
 
 
 
-                <div className="flex gap-4 mt-7">
+                <div className="flex flex-wrap gap-4 mt-7">
                     <ProductBages icon={CircleCheckIcon} text="100% Natural" />
                     <ProductBages icon={SyringeIcon} text="Chemical Free" />
                     <ProductBages icon={AtomIcon} text="Pesticide Free" />
@@ -133,4 +133,3 @@ export default function ProductDetail() {
         </div>
     );
 }
-

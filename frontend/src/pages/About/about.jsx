@@ -9,7 +9,8 @@ import { HeartIcon, ShieldCheckIcon, HandCoinsIcon, CircleCheckIcon, ArrowRightI
 export default function About() {
     return (
         <div className="">
-            <div className="min-h-120 px-4 sm:px-10 pt-15 pb-12 bg-cover" style={{ backgroundImage: `url(${window.innerWidth > 768 ? about:""})` }}>
+            <title>About FarmTo</title>
+            <div className="min-h-120 px-4 sm:px-10 lg:pt-15 pb-12 bg-cover" style={{ backgroundImage: `url(${window.innerWidth > 768 ? about:""})` }}>
                 <div className="flex text-2xl sm:text-4xl gap-4 font-bold">
                     <h1>About</h1>
                     <h1 className="text-green-700 ">FarmCycle</h1>

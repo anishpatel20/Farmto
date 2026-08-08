@@ -119,6 +119,7 @@ export default function EditProfile() {
 
     return (
         <div className="max-w-4xl mx-auto py-10 px-4">
+            <title>Edit Profile - FarmTo</title>
 
             <div className="bg-white shadow-lg rounded-xl p-8">
 

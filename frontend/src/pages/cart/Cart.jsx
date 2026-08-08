@@ -43,6 +43,7 @@ export default function Cart() {
 
     return (
         <div className="">
+            <title>Cart</title>
             <div className="p-7">
 
                 <h1 className="text-3xl font-bold flex gap-2">
