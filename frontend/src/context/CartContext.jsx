@@ -24,7 +24,7 @@ export const CartProvider = ({ children }) => {
         try {
             const response = await getCart();
             setCart(response.cart?.items || []);
-            setcartlength(response.cart?.items.length)
+            setcartlength(response.cart?.items?.length || 0);
         }
         catch (error) {
             console.log(error);

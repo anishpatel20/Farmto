@@ -1,25 +1,35 @@
 import { useEffect, useState } from "react";
 import { CartIcon, DeleteIcon, HeartIcon } from "lucide-animated";
 import { getCart } from "../../api/cartApi";
-import { Link } from "react-router-dom";
+import { Link,useNavigate  } from "react-router-dom";
 import QuantitySelector from "../../components/QuantitySelector";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
+
+import { createOrder } from "../../api/orderApi";
 
 
 export default function Cart() {
 
     const { user } = useAuth();
+    const { showToast } = useToast();
+    const navigate = useNavigate();
+
     const [cart, setCart] = useState([]);
     const [loading, setLoading] = useState(true);
     const { removeItem, updateQuantity, subtotal, deliveryFee, tax, total } = useCart();
 
+    // State for placing order
+    const [placingOrder, setPlacingOrder] = useState(false);
+    const [orderError, setOrderError] = useState("");
 
     useEffect(() => {
         loadCart();
     }, [removeItem, updateQuantity, user]);
 
 
+    // Load cart items getCart() from backend and set to cart state
     const loadCart = async () => {
         try {
             const response = await getCart();
@@ -32,6 +42,37 @@ export default function Cart() {
             setLoading(false);
         }
     };
+
+
+
+    // Place order
+    const handlePlaceOrder = async () => {
+        try {
+            setPlacingOrder(true);
+            setOrderError("");
+
+            const response = await createOrder();
+            console.log("Order placed:", response);
+
+            // Reload cart after order is created
+            await loadCart();
+
+            showToast("Order placed successfully!", "success");
+            
+            navigate("/orders");
+
+
+        } catch (error) {
+            console.error("Failed to place order:", error);
+            setOrderError(
+                error.response?.data?.message ||
+                "Failed to place order"
+            );
+        } finally {
+            setPlacingOrder(false);
+        }
+    };
+
 
     if (loading) {
         return <h1 className="p-10 flex justify-center items-center text-3xl font-bold">Loading...</h1>;
@@ -174,8 +215,12 @@ export default function Cart() {
                                     <span className="text-green-700">₹{total.toLocaleString("en-IN")}</span>
                                 </div>
 
-                                <button className="w-full mt-5 rounded-xl bg-green-600 py-3 font-semibold text-white hover:bg-green-700">
-                                    Proceed To Checkout
+                                <button
+                                    onClick={handlePlaceOrder}
+                                    disabled={placingOrder}
+                                    className="w-full mt-5 rounded-xl bg-green-600 py-3 font-semibold text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    {placingOrder ? "Placing Order..." : "Proceed To Checkout"}
                                 </button>
                             </div>
 
@@ -206,6 +251,11 @@ export default function Cart() {
                 }
 
             </div>
+            {orderError && (
+                <p className="mt-3 text-sm text-red-600 text-center">
+                    {orderError}
+                </p>
+            )}
         </div>
     );
 

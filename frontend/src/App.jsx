@@ -32,6 +32,11 @@ import ChangePassword from './pages/myProfile/ChangePassword.jsx';
 import ForgetPassword from './pages/auth/forgetPassword.jsx';
 import ResetPassword from './pages/auth/ResetPassword.jsx';
 
+import MyOrders from "./pages/orders/MyOrders";
+import OrderDetails from "./pages/orders/OrderDetails";
+import SellerOrders from "./pages/orders/sellerOrderApi";
+
+
 
 import ScrollToTop from './components/ScrollToTop.jsx';
 
@@ -68,19 +73,48 @@ function AppContent() {
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/waste-marketplace" element={<WasteMarketplace />} />
 
+
+          {/* My Orders */}
+          <Route
+            path="/orders"
+            element={
+              <PrivateRoute>
+                <MyOrders />
+              </PrivateRoute>
+            } />
+
+          <Route
+            path="/orders/:id"
+            element={
+              <PrivateRoute>
+                <OrderDetails />
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/seller/orders"
+            element={
+              <PrivateRoute>
+                <SellerOrders />
+              </PrivateRoute>
+            }
+          />
+
+
           {/*  forgot password route */}
           <Route path="/forgot-password" element={<ForgetPassword />} />
 
           {/*  reset password route */}
           <Route path="/reset-password/:token" element={<ResetPassword />} />
 
+          {/* Profile and its changes */}
           <Route path="/profile"
             element={
               <PrivateRoute >
                 <MyProfile />
               </PrivateRoute>
             } />
-
 
 
           <Route path="/profile/edit" element={
@@ -96,7 +130,7 @@ function AppContent() {
           } />
 
 
-
+          {/* add product */}
           <Route path="/add-product" element={
 
             // due to role="farmer" only seller can visit this page

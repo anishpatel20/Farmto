@@ -43,7 +43,9 @@ export default function Profile_Dropdown({ image, onClose }) {
                     <Menuitem icon={UserIcon} text="My Profile" danger={false} />
                 </Link>
 
-                <Menuitem icon={BoxIcon} text="My Order" danger={false} onClick={() => onClose?.()} />
+                <Link to="/orders" onClick={() => onClose?.()}>
+                    <Menuitem icon={BoxIcon} text="My Order" danger={false} />
+                </Link>
 
                 <Link to="/wishlist" onClick={() => onClose?.()}>
                     <Menuitem icon={HeartIcon} text="Wishlist" danger={false} />
