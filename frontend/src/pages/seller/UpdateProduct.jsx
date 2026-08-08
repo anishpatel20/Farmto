@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { PlusIcon, CloudUploadIcon, SendIcon } from "lucide-animated";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import api from "../../api/axios";
+import { getFreshProductById, updateFreshProduct } from "../../api/freshProductApi";
 import { useToast } from "../../context/ToastContext";
 
 export default function UpdateProduct() {
@@ -51,8 +51,8 @@ export default function UpdateProduct() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await api.get(`/fresh-products/${id}`);
-        const product = response.data.product;
+        const data = await getFreshProductById(id);
+        const product = data.product;
 
         reset({
           productName: product.productName || "",
@@ -156,9 +156,7 @@ export default function UpdateProduct() {
 
 
       // Update API call 
-      await api.put(`/fresh-products/${id}`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+      await updateFreshProduct(id, formData);
 
       showToast("Product updated successfully");
 
@@ -241,6 +239,7 @@ export default function UpdateProduct() {
                   placeholder="e.g.,10/KG"
                   {...register("quantity", {
                     required: "Quantity required",
+                    valueAsNumber: true,
                     min: { value: 1, message: "Minimum quantity is 1" },
                   })}
                   className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1"
@@ -300,6 +299,7 @@ export default function UpdateProduct() {
                   placeholder="e.g.,25"
                   {...register("price", {
                     required: "Price required",
+                    valueAsNumber: true,
                     min: { value: 1, message: "Invalid price" },
                   })}
                   className="border rounded-lg w-[90%] ml-[-10px] h-10 pl-5 mt-1"
@@ -315,6 +315,7 @@ export default function UpdateProduct() {
                   placeholder="e.g.,25"
                   {...register("minimumOrder", {
                     required: "Minimum Order required",
+                    valueAsNumber: true,
                     min: { value: 1, message: " Enter the minimumOrder" },
                   })}
                   className="border rounded-lg w-[90%] ml-[-10px] h-10 pl-5 mt-1"

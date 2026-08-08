@@ -3,8 +3,8 @@ import { PlusIcon, CloudUploadIcon, SendIcon, FlameIcon } from "lucide-animated"
 import { useState } from "react";
 import IconDetail from "../../components/icon_with_detail";
 import { Link, useNavigate } from "react-router-dom";
-import api from "../../api/axios";
 import { useToast } from "../../context/ToastContext";
+import { addWasteProduct } from "../../api/wasteProductApi";
 import wasteToValue from "../../assets/waste_to_value.jpeg"
 
 
@@ -109,15 +109,7 @@ export default function AddWasteFeed() {
                 formData.append("images", image.file);
             });
 
-            const response = await api.post(
-                "/waste",
-                formData,
-                {
-                    headers: {
-                        "Content-Type": "multipart/form-data"
-                    }
-                }
-            );
+            await addWasteProduct(formData);
 
             showToast("Waste listing added successfully");
 
@@ -277,6 +269,7 @@ export default function AddWasteFeed() {
                                     {...register("quantity", {
 
                                         required: "Quantity required",
+                                        valueAsNumber: true,
                                         min: {
                                             value: 1,
                                             message: "Minimum quantity is 1"
@@ -350,6 +343,7 @@ export default function AddWasteFeed() {
                                     placeholder="e.g.,25"
                                     {...register("price", {
                                         required: "Price required",
+                                        valueAsNumber: true,
                                         min: {
                                             value: 1,
                                             message: "Invalid price"
@@ -369,6 +363,7 @@ export default function AddWasteFeed() {
                                     placeholder="e.g.,25"
                                     {...register("minimumOrder", {
                                         required: "Minimum Order required",
+                                        valueAsNumber: true,
                                         min: {
                                             value: 1,
                                             message: " Enter the minimumOrder"

@@ -4,7 +4,7 @@ import { MapPinIcon, CircleCheckIcon, SyringeIcon, AtomIcon, ShieldCheckIcon } f
 import QuantitySelector from "../../components/QuantitySelector";
 import PurchaseButton from "../../components/purchaseButton";
 import { useState, useEffect } from "react";
-import api from "../../api/axios";
+import { getWasteProductById } from "../../api/wasteProductApi";
 import { useAuth } from "../../context/AuthContext";
 
 
@@ -24,14 +24,9 @@ export default function ProductDetail() {
     useEffect(() => {
         const fetchProducts = async () => {
             try {
-                const response = await api.get(
-                    `/waste/${id}`
-                );
-                // console.log(response);
-                setwasteProduct(
-                    response.data.waste
-                );
-                setQuantity(response.data.waste.minimumOrder || 1); // set once product arrives
+                const data = await getWasteProductById(id);
+                setwasteProduct(data.waste);
+                setQuantity(data.waste.minimumOrder || 1); // set once product arrives
 
             }
             catch (error) {

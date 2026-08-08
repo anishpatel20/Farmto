@@ -12,7 +12,7 @@ const MyOrders = () => {
         const fetchOrders = async () => {
             try {
                 setLoading(true);
-
+                
                 const response = await getMyOrders();
 
                 setOrders(response.orders || []);

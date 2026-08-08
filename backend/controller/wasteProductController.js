@@ -19,7 +19,12 @@ exports.addWaste = asyncHandler(async (req, res) => {
         }
     }
 
-    const wasteData = req.body;
+    const wasteData = {
+        ...req.body,
+        quantity: Number(req.body.quantity),
+        price: Number(req.body.price),
+        minimumOrder: Number(req.body.minimumOrder),
+    };
     const waste = await WasteProduct.create({
         ...wasteData,
         owner: req.user._id,
@@ -186,7 +191,10 @@ exports.updateWaste = asyncHandler(async (req, res) => {
     }
 
     const updatedData = {
-        ...req.body
+        ...req.body,
+        ...(req.body.quantity !== undefined && { quantity: Number(req.body.quantity) }),
+        ...(req.body.price !== undefined && { price: Number(req.body.price) }),
+        ...(req.body.minimumOrder !== undefined && { minimumOrder: Number(req.body.minimumOrder) }),
     };
 
     // Existing images kept from frontend

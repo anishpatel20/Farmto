@@ -36,7 +36,12 @@ exports.addProduct = asyncHandler(async (req, res) => {
 
 
     // console.log(req.body);
-    const productData = req.body;
+    const productData = {
+        ...req.body,
+        quantity: Number(req.body.quantity),
+        price: Number(req.body.price),
+        minimumOrder: Number(req.body.minimumOrder),
+    };
     //adding Product data into mongodb
     const product = await FreshProduct.create({
         // this is the object
@@ -201,7 +206,10 @@ exports.updateProduct = asyncHandler(async (req, res) => {
 
     // Update normal fields
     const updatedData = {
-        ...req.body
+        ...req.body,
+        ...(req.body.quantity !== undefined && { quantity: Number(req.body.quantity) }),
+        ...(req.body.price !== undefined && { price: Number(req.body.price) }),
+        ...(req.body.minimumOrder !== undefined && { minimumOrder: Number(req.body.minimumOrder) }),
     };
 
 
