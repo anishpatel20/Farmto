@@ -22,7 +22,7 @@ import Seller from './pages/seller/seller.jsx';
 import About from './pages/About/about.jsx';
 import HowItWorks from "./pages/company/HowItWorks";
 import GetStart from './pages/Getstart/getStart.jsx';
-import OurImpact from './pages/company/OurImpact.jsx';
+import OurImpact from './pages/company/ourImpact.jsx';
 import ContactUs from './pages/company/ContactUs.jsx';
 import HelpDesk from "./pages/support/HelpDesk";
 import FAQs from "./pages/support/FAQs";
@@ -220,7 +220,7 @@ function AppContent() {
           <Route path="/help-desk" element={<HelpDesk />}/>
           <Route path="/faqs" element={<FAQs />}/>
           <Route path="/terms" element={<TermsAndConditions />}/>
-          <Route path="/privacy"element={<PrivacyPolicy />}/>
+          <Route path="/privacy" element={<PrivacyPolicy />}/>
 
 
           <Route path="/product/:id" element={<ProductDetail />} />
