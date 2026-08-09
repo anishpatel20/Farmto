@@ -1,6 +1,7 @@
 import login_bgi from '../../assets/login_bgi.png';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom"; // using for,get the category from the URL query parameters
 import { SearchIcon, UserIcon, TruckIcon, CircleDollarSignIcon, BoxesIcon } from "lucide-animated";
 import { categories } from "../../constants/categories";
 import { locations } from "../../constants/location";
@@ -18,16 +19,33 @@ import api from "../../api/axios";
 
 export default function Marketplace() {
     const [search, setSearch] = useState("");
-    
+
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [location, setLocation] = useState("All Locations");
     const [sortBy, setSortBy] = useState("Newest");
+
+
+    // Get the category from the URL query parameters
+    const [searchParams, setSearchParams] = useSearchParams();
+    const urlCategory = searchParams.get("category");
+
     
+    // Sync selectedCategory with URL query parameter so links work
+    useEffect(() => {
+        if (urlCategory) {
+            setSelectedCategory(urlCategory);
+        } else {
+            setSelectedCategory("All");
+        }   
+    }, [urlCategory]);
+
+
+
     // Products from backend
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    
+
     //for check the current user , wishlist have which product in this we store the id
     const [wishlistIds, setWishlistIds] = useState([]);
 

@@ -18,8 +18,17 @@ import AddWasteFeed from './pages/addWasteFeed/addWasteFeed.jsx';
 import ProductDetail from './pages/productDetail/productDetail.jsx';
 import WasteDetail from './pages/productDetail/wasteDetail.jsx';
 import Seller from './pages/seller/seller.jsx';
+
 import About from './pages/About/about.jsx';
+import HowItWorks from "./pages/company/HowItWorks";
 import GetStart from './pages/Getstart/getStart.jsx';
+import OurImpact from './pages/company/OurImpact.jsx';
+import ContactUs from './pages/company/ContactUs.jsx';
+import HelpDesk from "./pages/support/HelpDesk";
+import FAQs from "./pages/support/FAQs";
+import TermsAndConditions from "./pages/support/TermsAndConditions";
+import PrivacyPolicy from "./pages/support/PrivacyPolicy";
+
 import MyProducts from "./pages/myproduct/myproduct.jsx";
 import UpdateProduct from './pages/seller/UpdateProduct.jsx';
 import UpdateWasteProduct from './pages/seller/UpdateWasteProduct.jsx';
@@ -32,9 +41,11 @@ import ChangePassword from './pages/myProfile/ChangePassword.jsx';
 import ForgetPassword from './pages/auth/forgetPassword.jsx';
 import ResetPassword from './pages/auth/ResetPassword.jsx';
 
+
 import MyOrders from "./pages/orders/MyOrders";
 import OrderDetails from "./pages/orders/OrderDetails";
 import SellerOrders from "./pages/orders/sellerOrderApi";
+
 
 
 
@@ -203,6 +214,15 @@ function AppContent() {
 
           <Route path="/getStart" element={<GetStart />} />
           <Route path="/about" element={<About />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/our-impact" element={<OurImpact />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/help-desk" element={<HelpDesk />}/>
+          <Route path="/faqs" element={<FAQs />}/>
+          <Route path="/terms" element={<TermsAndConditions />}/>
+          <Route path="/privacy"element={<PrivacyPolicy />}/>
+
+
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/waste/:id" element={<WasteDetail />} />
 
