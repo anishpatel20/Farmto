@@ -1,4 +1,3 @@
-import footer_link from "../components/footer_link";
 import Logo from "../components/logo";
 import { FacebookIcon,TwitterIcon,InstagramIcon,LinkedinIcon,YoutubeIcon ,ChevronRightIcon } from "lucide-animated";
 import Footer_link from "../components/footer_link";
@@ -41,11 +40,11 @@ export default function Footer() {
                     <div>
                         <h3 className="text-green-400 text-lg text-center">MarketPlace</h3>
                         <div className="pl-2 md:pl-15">
-                            <Footer_link name={"Fresh Produce"} path={"/"}/>
-                            <Footer_link name={"Vegetables"}/>
-                            <Footer_link name={"Fruits"}/>
-                            <Footer_link name={"Grains & Cereals"}/>
-                            <Footer_link name={"All Categories"}/>
+                            <Footer_link name={"Fresh Produce"} path={"/marketplace"}/>
+                            <Footer_link name={"Vegetables"} path={"/marketplace?category=Vegetables"}/>
+                            <Footer_link name={"Fruits"} path={"/marketplace?category=Fruits"}/>
+                            <Footer_link name={"Grains & Cereals"} path={"/marketplace?category=Grains"}/>
+                            <Footer_link name={"All Categories"} path={"/marketplace"}/>
 
                         </div>
                     </div>
@@ -53,31 +52,31 @@ export default function Footer() {
                     <div>
                      <h3 className="text-green-400 text-lg text-center">Waste to Feed</h3>
                         <div className="pl-2 md:pl-15">
-                            <Footer_link name={"Vegetable Waste"}/>
-                            <Footer_link name={"Fruit Waste"}/>
-                            <Footer_link name={"Crop Residue"}/>
-                            <Footer_link name={"Feed Request"}/>
+                            <Footer_link name={"Vegetable Waste"} path={"/waste-marketplace"}/>
+                            <Footer_link name={"Fruit Waste"}  path={"/waste-marketplace"}/>
+                            <Footer_link name={"Crop Residue"} path={"/waste-marketplace"}/>
+                            <Footer_link name={"Feed Request"} path={"/waste-marketplace"}/>
                         </div>
                     </div>
                 
                     <div>
                         <h3 className="text-green-400 text-lg text-center">Company</h3>
                         <div className="pl-2 md:pl-15">
-                            <Footer_link name={"About Us"}/>
-                            <Footer_link name={"How It Works"}/>
-                            <Footer_link name={"Our Imapact"}/>
-                            <Footer_link name={"Contact Us"}/>
+                            <Footer_link name={"About Us"} path={"/about"}/>
+                            <Footer_link name={"How It Works"} path="/how-it-works"/>
+                            <Footer_link name={"Our Imapact"} path="/our-impact"/>
+                            <Footer_link name={"Contact Us"} path="/contact-us"/>
                         </div>
                     </div>
 
                     <div>
                         <h3 className="text-green-400 text-lg text-center">Support</h3>
-                        <div className="pl-2 md:pl-15">
-                            <Footer_link name={"Help Desk"}/>
-                            <Footer_link name={"FAQs"}/>
+                        <div className="pl-2 md:pl-15"> 
+                            <Footer_link name={"Help Desk"} path="/help-desk"/>
+                            <Footer_link name={"FAQs"}  path="/faqs"/>
                             <Footer_link name={"Shipping & delivery"}/>
-                            <Footer_link name={"Terms & Conditions"}/>
-                            <Footer_link name={"Privacy policy"}/>
+                            <Footer_link name={"Terms & Conditions"}  path="/terms"/>
+                            <Footer_link name={"Privacy policy"}  path="/privacy"/>
                         </div>
                     </div>
                 </div>

@@ -52,7 +52,7 @@ export default function register() {
         // Remove confirm_password before sending
         // Takes out (extracts) confirm_password.
         // Puts everything else into a new object called payload.
-        const { confirm_password,remember, ...payload } = data;
+        const { confirm_password, remember, ...payload } = data;
 
         try {
             const response = await api.post("/auth/register", payload);
@@ -72,15 +72,13 @@ export default function register() {
                         type: "manual",
                         message: errorData.message,
                     });
-                } 
-                else 
-                    {
+                }
+                else {
                     SetServerError(errorData.message || "Registration failed");
                 }
 
-            } 
-            else
-            {
+            }
+            else {
                 SetServerError("Something went wrong. Please try again.");
             }
         }
@@ -219,7 +217,11 @@ export default function register() {
 
 
                         <input type="checkbox" id="remember" {...register("remember")} className="mt-2" />
-                        <label htmlFor="remember" className="mt-2 ml-1 text-sm">I agree to the Terms & Conditions and Privacy Policy</label>
+                        <label htmlFor="remember" className="mt-2 ml-1 text-sm text-green-700">
+                            <Link to={"/terms"}>
+                            I agree to the Terms & Conditions and Privacy Policy
+                            </Link>
+                        </label>
                         {errors.remember && <p className="text-red-600 text-sm mt-1">{errors.remember.message}</p>}
                         {/* <br /> */}
 
