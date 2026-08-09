@@ -220,7 +220,7 @@ function AppContent() {
           <Route path="/help-desk" element={<HelpDesk />}/>
           <Route path="/faqs" element={<FAQs />}/>
           <Route path="/terms" element={<TermsAndConditions />}/>
-          <Route path="/privacy"element={<PrivacyPolicy />}/>
+          <Route path="/privacy" element={<PrivacyPolicy />}/>
 
 
           <Route path="/product/:id" element={<ProductDetail />} />
