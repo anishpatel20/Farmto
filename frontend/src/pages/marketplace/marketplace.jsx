@@ -9,6 +9,7 @@ import { sortOptions } from "../../constants/sortOptions";
 import ProductCard from '../../components/ProductCard';
 import { getWishlist } from "../../api/wishlistApi";
 import { getFreshProducts } from "../../api/freshProductApi";
+import { useAuth } from "../../context/AuthContext";
 
 
 import api from "../../api/axios";
@@ -18,6 +19,7 @@ import api from "../../api/axios";
 
 
 export default function Marketplace() {
+    const { user, loading: authLoading } = useAuth();
     const [search, setSearch] = useState("");
 
     const [selectedCategory, setSelectedCategory] = useState("All");
@@ -29,14 +31,14 @@ export default function Marketplace() {
     const [searchParams, setSearchParams] = useSearchParams();
     const urlCategory = searchParams.get("category");
 
-    
+
     // Sync selectedCategory with URL query parameter so links work
     useEffect(() => {
         if (urlCategory) {
             setSelectedCategory(urlCategory);
         } else {
             setSelectedCategory("All");
-        }   
+        }
     }, [urlCategory]);
 
 
@@ -67,8 +69,15 @@ export default function Marketplace() {
     };
 
     useEffect(() => {
+        if (authLoading) return;
+
+        if (!user) {
+            setWishlistIds([]);
+            return;
+        }
+
         loadWishlist();
-    }, []);
+    }, [user,authLoading]);
 
 
     const fetchProducts = async (params = {}) => {
@@ -271,21 +280,21 @@ export default function Marketplace() {
 
                 {/* Listings */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {loading &&
-                        <p>
-                            Loading products...
-                        </p>
-                    }
+                    {loading && (
+                        <div className="col-span-full flex justify-center items-center py-10">
+                            <div className="w-25 h-25 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
+                        </div>
+                    )}
 
-                    {error &&
-                        <p className="text-red-600">
+                    {error && (
+                        <p className="col-span-full text-center text-red-600">
                             {error}
                         </p>
-                    }
+                    )}
 
 
                     {/* Card Design */}
-                    {products.map((product) => (
+                    {!loading && !error && products.map((product) => (
                         <Link key={product._id} to={`/product/${product._id}`}>
                             <ProductCard product={product} isWishlisted={wishlistIds.includes(product._id)} />
                         </Link>

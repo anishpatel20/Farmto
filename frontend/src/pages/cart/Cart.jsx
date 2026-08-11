@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { CartIcon, DeleteIcon, HeartIcon } from "lucide-animated";
 import { getCart } from "../../api/cartApi";
-import { Link,useNavigate  } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import QuantitySelector from "../../components/QuantitySelector";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
@@ -58,7 +58,7 @@ export default function Cart() {
             await loadCart();
 
             showToast("Order placed successfully!", "success");
-            
+
             navigate("/orders");
 
 
@@ -75,7 +75,10 @@ export default function Cart() {
 
 
     if (loading) {
-        return <h1 className="p-10 flex justify-center items-center text-3xl font-bold">Loading...</h1>;
+        return (
+        <div className="col-span-full flex justify-center items-center py-10">
+            <div className="w-25 h-25 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
+        </div>);
     }
 
 

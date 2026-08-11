@@ -58,6 +58,17 @@ module.exports.createOrder = asyncHandler(async (req, res) => {
         );
     }
 
+     for (const item of cart.items) {
+        const newQty = item.product.quantity - item.quantity;
+        item.product.quantity = newQty;
+        if(newQty === 0)
+        {
+            item.product.status = "sold";
+        }
+        await item.product.save();
+    }
+
+
     const order = await Order.create({
         buyer: buyerId,
         items: orderItems,
