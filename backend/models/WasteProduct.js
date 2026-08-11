@@ -171,10 +171,10 @@ const wasteProductSchema = new mongoose.Schema(
     status:{
         type:String,
         enum:[
-            "Available",
-            "Sold"
+            "available",
+            "sold"
         ],
-        default:"Available"
+        default:"available"
     }
 },
 {

@@ -99,6 +99,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
                 </div>
 
 
+                {product && product.status === "available"?
                 <div className="p-2">
                     <button type="button" onClick={(e) => {
                         e.preventDefault();
@@ -110,10 +111,22 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
                         } else {
                             handleAddToCart();
                         }
-                    }} className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5">
+                    }} 
+                    className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5"
+                    >
                         🛒Add to Cart
                     </button>
                 </div>
+                :
+                <div className="p-2">
+                    <button type="button" 
+                    className="text-red-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5"
+                    onClick={()=>showToast("When product is availabe you have been notified")}
+                    >
+                        Sold out
+                    </button>
+                </div>
+                }
 
 
 

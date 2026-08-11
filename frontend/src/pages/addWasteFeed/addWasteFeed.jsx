@@ -27,7 +27,7 @@ export default function AddWasteFeed() {
             quantity: "",
             collectionDate: "",
             description: "",
-
+            status: "Available",
             price: "",
             minimumOrder: "",
             priceType: "fixed",

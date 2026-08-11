@@ -101,8 +101,8 @@ export default function MyProducts() {
 
                             <p className="mt-2">
                                 Status:{" "}
-                                <span className="ml-2 text-green-600 font-semibold">
-                                    {product.status}
+                                <span className={`ml-2 font-semibold ${product.status === "available" ? "text-green-600" : "text-red-600"}`}>
+                                    {product.status === "available" ? "Available" : "Sold"}
                                 </span>
                             </p>
 

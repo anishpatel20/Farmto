@@ -8,6 +8,7 @@ export const getWasteProducts = async (params = {}) => {
         "/waste",
         { params }
     );
+    // console.log(response.data);
 
     return response.data;
 

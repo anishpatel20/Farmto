@@ -25,6 +25,7 @@ exports.addWaste = asyncHandler(async (req, res) => {
         price: Number(req.body.price),
         minimumOrder: Number(req.body.minimumOrder),
     };
+    
     const waste = await WasteProduct.create({
         ...wasteData,
         owner: req.user._id,
@@ -43,6 +44,7 @@ exports.addWaste = asyncHandler(async (req, res) => {
 // GET ALL WASTE
 // Search + Filter + Sort
 exports.getAllWaste = asyncHandler(async (req, res) => {
+
     const {
         search,
         suitableFor,
@@ -50,8 +52,9 @@ exports.getAllWaste = asyncHandler(async (req, res) => {
         sort
     } = req.query;
 
+
     let query = {
-        status: "Available"
+        status: 'available',
     };
 
     // Search
@@ -62,7 +65,7 @@ exports.getAllWaste = asyncHandler(async (req, res) => {
     }
 
     // Category filter
-    if (suitableFor &&suitableFor !== "All"
+    if (suitableFor && suitableFor !== "All"
     ) {
         query.suitableFor = suitableFor;
     }
@@ -105,6 +108,7 @@ exports.getAllWaste = asyncHandler(async (req, res) => {
             "fullName email"
         )
         .sort(sortQuery);
+
 
     res.status(200).json({
         success: true,

@@ -27,6 +27,7 @@ export default function UpdateWasteProduct() {
             quantity: "",
             collectionDate: "",
             description: "",
+            status: "available",
             price: "",
             minimumOrder: "",
             priceType: "fixed",
@@ -68,6 +69,7 @@ export default function UpdateWasteProduct() {
                     quantity: waste.quantity || "",
                     collectionDate: waste.collectionDate?.slice(0, 10) || "",
                     description: waste.description || "",
+                    status: waste.status || "available",
                     price: waste.price || "",
                     minimumOrder: waste.minimumOrder || "",
                     priceType: waste.priceType || "fixed",
@@ -145,6 +147,7 @@ export default function UpdateWasteProduct() {
             formData.append("quantity", data.quantity);
             formData.append("collectionDate", data.collectionDate);
             formData.append("description", data.description);
+            formData.append("status", data.status);
 
             formData.append("price", data.price);
             formData.append("minimumOrder", data.minimumOrder);
@@ -309,6 +312,15 @@ export default function UpdateWasteProduct() {
                                 />
                                 <p className="mt-1 text-sm text-red-600">{errors.collectionDate?.message}</p>
                             </div>
+
+                            <select
+                                id="status"
+                                {...register("status", { required: "Status is required" })}
+                                className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1"
+                            >
+                                <option value="available">Available</option>
+                                <option value="sold">Sold</option>
+                            </select>
                         </div>
 
                         <div className="mt-5">
