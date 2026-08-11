@@ -7,7 +7,7 @@ import { useCart } from "../context/CartContext";
 
 export default function ProductCard({ product, isWishlisted: initialWishlisted }) {
     const { showToast } = useToast();
-    const { user } = useAuth();
+    const { user , loading: authLoading } = useAuth();
     const { addToCart } = useCart();
 
     // console.log(product);
@@ -18,7 +18,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
         setIsWishlisted(initialWishlisted);
     }, [initialWishlisted]);
 
-
+    const isOwner = user?._id && product?.owner?._id ? user._id === product.owner._id : false;
     const handleWishlist = async (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -55,8 +55,9 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
     };
 
 
+
     const handleAddToCart = async () => {
-        
+
         try {
             await addToCart(product?._id, product.minimumOrder);
             showToast("Product added to cart 🛒");
@@ -72,8 +73,7 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
     return (
         <div className="relative w-full max-w-80 h-140 mt-5 border border-gray-300 rounded-lg mx-auto sm:ml-5 flex flex-col justify-between hover:shadow-2xl transition-shadow shadow-green-700 duration-300 transition-transform duration-300 hover:scale-105">
             <img src={images[0].url} alt={productName} className="w-full min-h-60 object-cover rounded-t-lg" />
-
-            {user && product && user?._id !== product?.owner?._id && (
+            {user && product && !isOwner && (
                 <button
                     onClick={handleWishlist}
                     className="absolute top-3 right-3 bg-white rounded-full p-2 shadow"
@@ -99,35 +99,34 @@ export default function ProductCard({ product, isWishlisted: initialWishlisted }
                 </div>
 
 
-                {product && product.status === "available"?
-                <div className="p-2">
-                    <button type="button" onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        if (!user) {
-                            showToast("Please login first");
-                        } else if (user?._id === product?.owner._id) {
-                            showToast("Owner of this product is you!!!");
-                        } else {
-                            handleAddToCart();
-                        }
-                    }} 
-                    className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5"
-                    >
-                        🛒Add to Cart
-                    </button>
-                </div>
-                :
-                <div className="p-2">
-                    <button type="button" 
-                    className="text-red-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5"
-                    onClick={()=>showToast("When product is availabe you have been notified")}
-                    >
-                        Sold out
-                    </button>
-                </div>
+                {product && product.status === "available" ?
+                    <div className="p-2">
+                        <button type="button" onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (!user) {
+                                showToast("Please login first");
+                            } else if (user?._id === product?.owner._id) {
+                                showToast("Owner of this product is you!!!");
+                            } else {
+                                handleAddToCart();
+                            }
+                        }}
+                            className="bg-green-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5"
+                        >
+                            🛒Add to Cart
+                        </button>
+                    </div>
+                    :
+                    <div className="p-2">
+                        <button type="button"
+                            className="text-red-500 w-full text-white py-2 px-4 rounded-lg hover:bg-green-600 mb-5"
+                            onClick={() => showToast("When product is availabe you have been notified")}
+                        >
+                            Sold out
+                        </button>
+                    </div>
                 }
-
 
 
             </div>

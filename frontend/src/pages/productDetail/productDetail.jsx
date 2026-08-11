@@ -133,13 +133,20 @@ export default function ProductDetail() {
                     <ProductBages icon={ShieldCheckIcon} text="Farm Fresh" />
                 </div>
 
-                {user && product && user._id !== product.owner._id && (
+                {product && (
+                    <div className="flex flex wrap mt-3 text-lg">
+                        <p className="mr-2">Available Quantity:</p>
+                        <p className="font-semibold text-green-600">{product.quantity}</p>
+                    </div>
+                )}
+                
+                {user && product && user._id !== product.owner?._id && (
                     <>
                         <QuantitySelector
                             quantity={quantity}
                             setQuantity={setQuantity}
                         />
-
+                
                         <div className="flex flex-col sm:flex-row gap-4 mt-10 mb-10">
                             <button
                                 onClick={handleAddToCart}

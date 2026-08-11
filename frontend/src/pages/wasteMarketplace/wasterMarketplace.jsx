@@ -67,6 +67,10 @@ export default function WasteMarketplace() {
         });
     };
 
+    if(loading){
+
+    }
+
 
     return (
         <div className="">
@@ -224,9 +228,20 @@ export default function WasteMarketplace() {
 
                 {/* Listings */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {loading && (
+                        <div className="col-span-full flex justify-center items-center py-10">
+                            <div className="w-25 h-25 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
+                        </div>
+                    )}
+
+                    {error && (
+                        <p className="col-span-full text-center text-red-600">
+                            {error}
+                        </p>
+                    )}
 
                     {/* Card Design */}
-                    {wasteProducts.map((product) => (
+                    {!loading && !error && wasteProducts.map((product) => (
                         <Link key={product._id} to={`/waste/${product._id}`}>
                             <WasteProductCard product={product} />
                         </Link>
