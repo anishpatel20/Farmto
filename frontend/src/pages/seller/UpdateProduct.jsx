@@ -268,7 +268,23 @@ export default function UpdateProduct() {
                 />
                 <p className="mt-1 text-sm text-red-600">{errors.expiryDate?.message}</p>
               </div>
+
+              <div>
+                <label htmlFor="status" className="block mt-5 font-semibold">Status</label>
+                <select
+                  id="status"
+                  {...register("status", { required: "Status is required" })}
+                  className="border rounded-lg w-[80%] ml-[-10px] h-10 pl-5 mt-1"
+                >
+                  <option value="available">Available</option>
+                  <option value="Sold">Sold</option>
+                  <option value="expired">Expired</option>
+                </select>
+                <p className="mt-1 text-sm text-red-600">{errors.status?.message}</p>
+              </div>
+
             </div>
+
 
             <div className="mt-5">
               <label htmlFor="description" className="font-semibold">Description</label>

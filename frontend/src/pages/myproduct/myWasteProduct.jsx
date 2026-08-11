@@ -102,8 +102,8 @@ export default function MyWasteProducts() {
 
                             <p className="mt-2">
                                 Status:{" "}
-                                <span className="ml-2 text-green-600 font-semibold">
-                                    {WasteProduct.status}
+                                <span className={`ml-2 font-semibold ${WasteProduct.status=== "available" ?"text-green-600" : "text-red-600"}`}>
+                                    {WasteProduct.status=== "available" ? "Available" : "Sold"}
                                 </span>
                             </p>
 
