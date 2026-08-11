@@ -17,17 +17,12 @@ export const AuthProvider = ({ children }) => {
 
     // console.log(user);      // for testing 
 
-    // Runs once when the app starts.
-    useEffect(() => {
-        checkAuth();
-    }, []);
-
-
     const checkAuth = async () => {
         try {
             const response = await api.get("/auth/me");
             setUser(response.data.user); // user data come form bakend and store into the setUser
         }
+
         catch (error) {
             setUser(null);
         }
@@ -36,6 +31,12 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    // Runs once when the app starts.
+    useEffect(() => {
+        checkAuth();
+    }, []);
+
+    
     //Login api
     const login = async (credentials) => {
         const response = await api.post("/auth/login", credentials);
@@ -46,18 +47,15 @@ export const AuthProvider = ({ children }) => {
 
     //Logout APi 
     const logout = async () => {
-        try 
-        {
+        try {
             await api.post("/auth/logout");
         }
 
-        catch (error) 
-        {
+        catch (error) {
             console.error("Logout request failed:", error);
-        } 
-        
-        finally 
-        {
+        }
+
+        finally {
             setUser(null);
         }
     };

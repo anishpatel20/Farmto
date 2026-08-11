@@ -41,7 +41,8 @@ export default function Login() {
             await login(payload); // goes through context now, so user state updates
             
             // No localStorage.setItem("token", ...)
-            navigate("/");
+            // navigate("/");
+            window.location.href = "/marketplace";
             
         } catch (error) {
             if (error.response) {
