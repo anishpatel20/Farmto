@@ -88,6 +88,7 @@ export default function Cart() {
     return (
         <div className="">
             <title>Cart</title>
+            {cart.length > 0 && (
             <div className="p-7">
 
                 <h1 className="text-3xl font-bold flex gap-2">
@@ -98,7 +99,7 @@ export default function Cart() {
                     {cart.length} Items in your cart
                 </p>
 
-            </div>
+            </div>)}
 
 
 
