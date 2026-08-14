@@ -72,10 +72,10 @@ export const CartProvider = ({ children }) => {
     };
 
 
-    // Total Price
+    // Total Price (guard against missing product or quantity)
     const subtotal = cart.reduce(
         (total, item) =>
-            total + item.product.price * item.quantity,
+            total + (item?.product?.price || 0) * (item?.quantity || 0),
         0
     );
 
